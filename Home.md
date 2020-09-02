@@ -12,6 +12,8 @@ This section will be described.
 
 This tool is packed as a Docker image. You need to download the Docker image and run in the Docker environment.
 
+See details in [[Download and Install]] page.
+
 
 # 1. Start analysis
 

@@ -19,7 +19,7 @@ See details in [[Download and Install]] page.
 See details in [[Usage]] pasge.
 
 
-# 1. Getting start
+# 1. Getting started
 
 * [[Entry 1. Gene list]]
 * [[Entry 2. GWAS Catalog Trait]]

@@ -21,6 +21,8 @@ See details in [[Download and Install]] page.
 * [[Entry 2. SNP Rsid list]]
 * [[Entry 3. Gene list]]
 
-# 2. Functional annotations
+# 2. Analysis
 
-# 3. Summary tables and additional analysis
+* [[Analysis 1. Functional annotations]]
+* [[Analysis 2. Summary table]]
+* [[Analysis 3. Additional analysis]]

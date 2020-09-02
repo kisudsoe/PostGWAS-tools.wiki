@@ -26,3 +26,7 @@ See details in [[Download and Install]] page.
 * [[Analysis 1. Functional annotations]]
 * [[Analysis 2. Summary table]]
 * [[Analysis 3. Additional analysis]]
+
+# Additional information
+
+* db_gwas: [[postGWAS DBs]]

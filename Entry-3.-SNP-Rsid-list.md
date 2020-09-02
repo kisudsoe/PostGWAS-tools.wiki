@@ -1,6 +1,8 @@
-# Prepare Seed SNPs BED (hg19) file
+You can start analysis either "option 1" or "option 2".
 
-Prepare input txt file format including 'Rsid' Column:
+# (Option 1) Prepare Seed SNPs BED (hg19) file from Rsid list
+
+From the downloaded GWAS Catalog data or your own interested SNPs, prepare input txt file format including 'Rsid' Column:
 
 `<...> <Rsid> <...>`
 
@@ -27,6 +29,27 @@ Merged table          = [1] 132   5
 Write TSV file: ./data/20.08-Preterm_birth/gwas_biomart_132.tsv
 Write BED file: ./data/20.08-Preterm_birth/gwas_biomart_132.bed
 Job done: 2020-08-12 17:09:03 for 47.9 sec
+```
+
+
+# (Option 2) Prepare Seed SNPs BED (hg19) file from GWAS Catalog file
+
+Using the downloaded GWAS Catalog file, SNPs are needed to filter by the P-value criteria.
+
+```CMD
+docker run --rm -v "your\project\folder\path:/data" ^
+  kisudsoe/postgwas /bin/sh -c ^
+  Rscript postgwas-exe.r ^
+  --gwas filter ^
+  --base db_gwas/EFO0001359_2020-02-19.tsv ^
+  --out project ^
+  --p.criteria 5e-8
+```
+```
+** Run function gwas_filt:
+ gwas dim              = [1] 330  38
+ gwas (5e-08)          = [1] 192  38
+Write gwas filter:      /data/project /gwas_5e-08_152.tsv
 ```
 
 

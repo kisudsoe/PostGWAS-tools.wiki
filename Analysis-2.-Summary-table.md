@@ -75,7 +75,7 @@ Write a CSV file: /data/20.08-PHD3/summary_gwas.csv
 Job done: 2020-08-21 02:35:36 for 26.6 sec
 ```
 
-![Annotation heatmap](https://github.com/kisudsoe/PostGWAS-tools/blob/master/img/Fig%204.%20Annotation%20result.png)
+![Annotation heatmap](https://github.com/kisudsoe/PostGWAS-tools/blob/master/img/Fig%204a.%20Annotation%20result.png)
 
 
 # Venn analysis
@@ -92,6 +92,9 @@ docker run --rm ^
 ```
 Figure draw: /data/20.08-PHD3/venn_snp_encode_tfbs_195_snp_roadmap_enh_merge_245.png
 ```
+
+![Enh-Tfbs](https://github.com/kisudsoe/PostGWAS-tools/blob/master/img/Fig%204b.%20Enh-Tfbs.png)
+
 
 Generate Enhancer SNPs BED file.
 
@@ -122,5 +125,8 @@ Euler fit is done.
 
 Figure draw: /data/20.08-PHD3/venn_Enhancer-TFBS_53_snp_regulome2b_51.png
 ```
+
+![Enh-Tfbs-RegulomeDB-GTEx](https://github.com/kisudsoe/PostGWAS-tools/blob/master/img/Fig%204c.%20Enh-Tfbs-RegulomeDB-GTEx.png)
+
 
 Move to [[Analysis 3. Additional analysis]].

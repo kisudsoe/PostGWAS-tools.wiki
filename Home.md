@@ -7,7 +7,7 @@ The last update of this document is on `9/2/2020`.
 
 # Download and Install
 
-This tool is packed as a Docker image. You need to download the Docker image and run in the Docker environment.
+This program is provided as a Docker image. You need to download the Docker image and run in the Docker environment.
 
 See details in [[Download and Install]] page.
 

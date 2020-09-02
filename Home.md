@@ -1,14 +1,21 @@
 # PostGWAS-tools
 
+This is a Wiki for PostGWAS-tools.
+
 
 # Quickstart
 
 This section will be described.
 
 
-# Start analysis
+# Download and Install
 
-* Entry 1: GWAS Catalog phenotype
-* Entry 2: SNP Rsid list
-* Entry 3: Gene list
+This tool is packed as a Docker image. You need to download the Docker image and run in the Docker environment.
+
+
+# 1. Start analysis
+
+* Entry 1. GWAS Catalog phenotype
+* Entry 2. SNP Rsid list
+* Entry 3. Gene list
 

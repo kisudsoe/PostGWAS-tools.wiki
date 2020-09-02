@@ -2,6 +2,7 @@
 
 Ref: https://www.snp-nexus.org/v4/7aa26925/
 
+Through using SNP-nexus, you can get the CDS mutation information and so on.
 
 # SNPsea
 

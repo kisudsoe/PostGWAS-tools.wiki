@@ -4,8 +4,6 @@ This is a Wiki for PostGWAS-tools.
 
 The last update of this document is on `9/2/2020`.
 
-![Work flow](https://github.com/kisudsoe/PostGWAS-tools/blob/master/img/Fig%201.%20workflow.png)
-
 
 # Download and Install
 
@@ -14,7 +12,9 @@ This tool is packed as a Docker image. You need to download the Docker image and
 See details in [[Download and Install]] page.
 
 
-# Usage of this program
+# Usage
+
+![Work flow](https://github.com/kisudsoe/PostGWAS-tools/blob/master/img/Fig%201.%20workflow.png)
 
 See details in [[Usage]] pasge.
 

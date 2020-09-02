@@ -27,7 +27,7 @@ docker pull kisudsoe/postgwas:latest
 
 Download `db_gwas.zip`: DB files from google drive share point:
 
-* [db_gwas.zip](https://drive.google.com/file/d/1D6CVKi7-83a-g6Gd8X0UhVrYHCcph-wl/view?usp=sharing)
+* [db_gwas.zip](https://drive.google.com/file/d/1D6CVKi7-83a-g6Gd8X0UhVrYHCcph-wl/view?usp=sharing): see details of [[postGWAS DBs]]
 * Uncompress and place the db files into your project folder.
 
 ## In Linux:

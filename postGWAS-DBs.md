@@ -50,6 +50,8 @@ Job done: 2020-02-27 17:01:53 for 9.2 sec
 
 # RegulomeDB
 
+## Download data
+
 Downloading category scores for SNPs by evidences such as eQTL, TF binding, matched TF motif, matched DNase Footprint, and DNase peak from the RegulomeDB. Default filtering criteria is **score ≥2b**.
 
 Downloading files:
@@ -84,7 +86,122 @@ Job done: 2020-02-27 17:07:17 for 34.7 sec
 ```
 
 
+## Filter enhancer data
+
+Filtering the Roadmap data by "Enhancers" (e.g., 13_EnhA1, 14_EnhA2, 15_EnhAF, 16_EnhW1, 17_EnhW2, 18_EnhAc). This process might take ~3 min.
+
+The roadmap annotation code information is [here](https://egg2.wustl.edu/roadmap/web_portal/imputed.html).
+
+```CMD
+Rscript postgwas-exe.r ^
+  --dbfilt roadmap ^
+  --base db_gwas/roadmap ^
+  --out db_gwas ^
+  --enh TRUE
+```
+```
+** Run function: db_filter.r/roadmap_filt...
+Reading files..
+ 10/129 being processed.
+ ...
+Error in gzfile(file, "rb") : cannot open the connection
+In addition: Warning messages:
+1: package 'plyr' was built under R version 3.6.2
+2: package 'data.table' was built under R version 3.6.2
+3: package 'numbers' was built under R version 3.6.2
+4: In gzfile(file, "rb") :
+cannot open compressed file 'db_gwas/roadmap/E060_25_imputed12marks_dense.bed.rds', probable reason 'No such file or directory'
+db_gwas/roadmap/E060_25_imputed12marks_dense.bed.rds - file not found.
+Error in gzfile(file, "rb") : cannot open the connection
+In addition: Warning message:
+In gzfile(file, "rb") :
+cannot open compressed file 'db_gwas/roadmap/E064_25_imputed12marks_dense.bed.rds', probable reason 'No such file or directory'
+db_gwas/roadmap/E064_25_imputed12marks_dense.bed.rds - file not found.
+...
+120/129 being processed.
+Finished reading and filtering 129 files.
+
+Write file: db_gwas/roadmap_enh.bed
+Job done: 2020-02-27 23:57:08 for 2.5 min
+```
+
+
+## Enhancer total
+
+```CMD
+Rscript postgwas-exe.r ^
+  --dbfilt	 roadmap ^
+  --base	 db_gwas/roadmap ^
+  --out		 db_gwas
+```
+```
+** Run function: db_filter.r/roadmap_filt...
+Reading files..
+ 10/129 being processed.
+ 20/129 being processed.
+ 30/129 being processed.
+ 40/129 being processed.
+ 50/129 being processed.
+Error in gzfile(file, "rb") : cannot open the connection
+In addition: Warning message:
+In gzfile(file, "rb") :
+cannot open compressed file 'db_gwas/roadmap/E060_25_imputed12marks_dense.bed.rds', probable reason 'No such file or directory'
+db_gwas/roadmap/E060_25_imputed12marks_dense.bed.rds - file not found.
+ 60/129 being processed.
+Error in gzfile(file, "rb") : cannot open the connection
+In addition: Warning message:
+In gzfile(file, "rb") :
+cannot open compressed file 'db_gwas/roadmap/E064_25_imputed12marks_dense.bed.rds', probable reason 'No such file or directory'
+db_gwas/roadmap/E064_25_imputed12marks_dense.bed.rds - file not found.
+ 70/129 being processed.
+ 80/129 being processed.
+ 90/129 being processed.
+ 100/129 being processed.
+ 110/129 being processed.
+ 120/129 being processed.
+Finished reading and filtering 129 files.
+
+Write file: db_gwas/roadmap_enh.bed
+Job done: 2020-04-11 19:17:57 for 6 min
+```
+
+## Enhancer in each cell type
+
+```CMD
+Rscript postgwas-exe.r ^
+  --dbfilt roadmap ^
+  --base db_gwas/roadmap ^
+  --out  db_gwas/roadmap_enh ^
+  --enh  TRUE ^
+  --sep  TRUE
+```
+```
+** Run function: db_filter.r/roadmap_filt...
+Directory generated: db_gwas/roadmap_enh
+Reading files..
+ 10/129 being processed.
+ ...
+Error in gzfile(file, "rb") : cannot open the connection
+In addition: Warning message:
+In gzfile(file, "rb") :
+cannot open compressed file 'db_gwas/roadmap/E060_25_imputed12marks_dense.bed.rds', probable reason 'No such file or directory'
+db_gwas/roadmap/E060_25_imputed12marks_dense.bed.rds - file not found.
+Error in gzfile(file, "rb") : cannot open the connection
+In addition: Warning message:
+In gzfile(file, "rb") :
+cannot open compressed file 'db_gwas/roadmap/E064_25_imputed12marks_dense.bed.rds', probable reason 'No such file or directory'
+db_gwas/roadmap/E064_25_imputed12marks_dense.bed.rds - file not found.
+ ...
+ 120/129 being processed.
+Finished processing 129 files.
+
+Job done: 2020-03-03 22:04:51 for 3.1 min
+```
+
+
 # Gtex
+
+## Download data
 
 GTEx v8 includes 17,382 samples of 54 tissues from 948 donors. See [README_eQTL_v8.txt](https://storage.googleapis.com/gtex_analysis_v8/single_tissue_qtl_data/README_eQTL_v8.txt) for description of GTEx file format.
 
@@ -125,6 +242,32 @@ Annotation file, rows= 46569704 cols= 8
 GTEx annotation, rows= 71478479 cols= 9
 Saving a compiled RDS file..  db_gwas/gtex/Gtex_Analysis_v8_eQTL_rsid.rds
 Job done: 2020-02-27 19:07:32 for 52.9 min
+```
+
+
+## Filter data by p-value <5e-8
+
+```CMD
+Rscript postgwas-exe.r ^
+  --dbfilt gtex ^
+  --base db_gwas/gtex/Gtex_Analysis_v8_eQTL_rsid.rds ^
+  --out db_gwas ^
+  --pval 5e-8
+```
+```
+** Run function: db_filter.r/gtex_filt...
+P-value threshold     = [1] 5e-08
+GTEx data, dim        = [1] 71478479        9
+gtex_sig.pval_nominal
+Min.   :0.000e+00
+1st Qu.:0.000e+00
+Median :8.100e-13
+Mean   :3.518e-09
+3rd Qu.:9.148e-10
+Max.   :5.000e-08
+GTEx <5e-08, dim      =[1] 30613850        9
+Write file: db_gwas/gtex_signif_5e-08.rds
+Job done: 2020-02-28 00:15:35 for 2.9 min
 ```
 
 
@@ -251,3 +394,25 @@ For downloading hg19 gene body regions:
    * Create one BED record per: **Whole Gene**
 3. Then download the file by click the "**get BED**" button.
    * Set the file name as `db_gwas/ucsc_tbBrowser_ensGene_wholeGene_hg19.bed`
+
+## Filtering UCSC annotations
+
+Compiling promoter/gene/cds regions
+
+```CMD
+Rscript postgwas-exe.r ^
+  --dbfilt ucsc ^
+  --base db_gwas/ucsc_tbBrowser_ensGene_CDS_hg19.bed db_gwas/ucsc_tbBrowser_ensGene_wholeGene_hg19.bed db_gwas/ucsc_tbBrowser_ensGene_Up2K_hg19.bed ^
+  --out db_gwas
+```
+```
+** Run function: db_filter.r/lncrna_overlap... ready
+Read CDS file, dim            = [1] 753667      6
+Read Gene file, dim           = [1] 204940     12
+Read Promoter file, dim       = [1] 204940      6
+
+Generate tags... 1.. 2.. 3.. done
+Compile the three UCSC data... [1] 1163547       4
+Write a BED file: db_gwas/ucsc_annot.bed
+Job done: 2020-03-19 21:23:11 for 1.2 min
+```

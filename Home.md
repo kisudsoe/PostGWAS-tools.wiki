@@ -3,11 +3,6 @@
 This is a Wiki for PostGWAS-tools.
 
 
-# Quickstart
-
-This section will be described.
-
-
 # Download and Install
 
 This tool is packed as a Docker image. You need to download the Docker image and run in the Docker environment.

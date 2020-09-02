@@ -1,4 +1,4 @@
-Hello!
+# Hello!
 
 This is a Wiki for PostGWAS-tools.
 

@@ -1,6 +1,25 @@
 # Quick run
 
-Quick run by `ann-analysis.sh` file in local:
+Set up the `ann-analysis.sh` file. For example:
+
+```bash
+WORK_DIR="/data/20.08-PHD3"
+BASE_BED=$WORK_DIR"/gwas_biomart_1569.bed"
+SH_FILE="dist_20.08-PHD3.sh"
+
+ANN_PATH="/data/db_gwas"
+ROAD_FILE=$ANN_PATH"/roadmap_meta.tsv"
+REG_DIR=$ANN_PATH"/regulome"
+LNC_DIR=$ANN_PATH"/lncrna"
+GTEX_RDS=$ANN_PATH"/gtex_signif_5e-08_Ensgid_dt.rds"
+
+ANN_GWAS=$WORK_DIR"gwas_biomart_fill_1569.tsv"
+ANN_GTEX=$WORK_DIR"gtex_signif_1159.tsv"
+```
+
+Run `ann-analysis.sh` file:
+
+`NOTE` Don't change your project folder path as '/data' part to other names.
 
 ```bash
 docker run --rm -v "your\project\folder\path:/data" kisudsoe/postgwas /bin/sh -c "bash /data/ann-20.08-PHD3.sh"
@@ -13,9 +32,16 @@ docker run --rm -v "your\project\folder\path:/data" kisudsoe/postgwas /bin/sh -c
 ```
 
 
-# Step by step
+# Run function step by step
 
 Below this description is for step by step analysis.
 
-This step will be described soon.
-
+* [[1-1. Measuring distance by bedtools]]: Using `bedtools`, measuring the distance from query SNPs to the epigenomic annotations. Automatic generate bash script and run it
+* [[1-2. UCSC tags separation]]: Separating `ucsc_annot` into `cds`, `proximal promoter`, `whole gene tags`.
+* [[1-3. Roadmap merge & cell type]]: Annotating merged enhancers and cell type-specific enhancers by following meta-information, `db_gwas/roadmap_meta.tsv`
+* [[1-4. RegulomeDB]]: Annotating RoadmapDB ≥2b evidences to SNPs
+* [[1-5. lncRNASNP2]]: Annotating lncRNA to SNPs
+* [[1-6. GTEx eQTLs]]: Annotating tissue-specific eQTL gene association to SNPs
+* [[1-7. ENCODE Tfbs]]: Annotating TF binding motifs to SNPs
+* [[1-8. Roadmap enhancer union]]: Union the cell type-specific Roadmap enhancers as general
+* [[1-9. GTEx eQTLs union]]: Union the tissue type-specific eQTLs as general

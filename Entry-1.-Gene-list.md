@@ -162,4 +162,4 @@ Write TSV file: /ukb/20.08-PHD3/input_snp_71.tsv
 Job done: 2020-08-20 03:09:36 for 2.4 sec
 ```
 
-Using the result snp list file, move to [[Entry 2. SNP Rsid list]]
+Using the result snp list file, move to [[Entry 3. SNP Rsid list]]

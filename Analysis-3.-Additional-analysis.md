@@ -120,6 +120,8 @@ Run again:
 docker run -v "C:\Users\kisud\OneDrive\Suh's Lab\Postgwas_v3:/data" kisudsoe/postgwas /bin/sh -c "cd /data/util-snpsea && ./bin/snpsea-barplot out/20.08-PHD3-GTEx"
 ```
 
+![SNPsea](https://github.com/kisudsoe/PostGWAS-tools/blob/master/img/Fig5.%20SNPsea.png)
+
 
 # LD block plot
 

@@ -75,6 +75,8 @@ Write a CSV file: /data/20.08-PHD3/summary_gwas.csv
 Job done: 2020-08-21 02:35:36 for 26.6 sec
 ```
 
+![Annotation heatmap](https://github.com/kisudsoe/PostGWAS-tools/blob/master/img/Fig%204.%20Annotation%20result.png)
+
 
 # Venn analysis
 

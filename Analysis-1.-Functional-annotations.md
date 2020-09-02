@@ -22,13 +22,13 @@ Run `ann-analysis.sh` file:
 `NOTE` Don't change your project folder path as '/data' part to other names.
 
 ```bash
-docker run --rm -v "your\project\folder\path:/data" kisudsoe/postgwas /bin/sh -c "bash /data/ann-20.08-PHD3.sh"
+docker run --rm -v "your\project\folder\path:/data" kisudsoe/postgwas /bin/sh -c "bash /data/ann-analysis.sh"
 ```
 
 Get union lits
 
 ```bash
-docker run --rm -v "your\project\folder\path:/data" kisudsoe/postgwas /bin/sh -c "bash /data/ann-20.08-PHD3.sh"
+docker run --rm -v "your\project\folder\path:/data" kisudsoe/postgwas /bin/sh -c "bash /data/ann-analysis.sh"
 ```
 
 

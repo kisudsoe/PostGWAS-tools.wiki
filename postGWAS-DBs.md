@@ -1,4 +1,4 @@
-This is a description for downloading DB data names as `db_gwas`.
+This is a description of `db_gwas` data.
 
 # Roadmap Epigenome
 

@@ -1,6 +1,8 @@
-# PostGWAS-tools
+Hello!
 
 This is a Wiki for PostGWAS-tools.
+
+The last update of this document is on `9/2/2020`.
 
 
 # Download and Install

@@ -1,0 +1,124 @@
+# Generating summary tables
+
+Set up the `summ-analysis.sh` file. For example:
+
+```bash
+WORK_DIR="/data/20.08-PHD3"
+ANN_GWAS=$WORK_DIR"/gwas_biomart_fill_1569.tsv"
+ANN_GTEX=$WORK_DIR"/gtex_signif_1159.tsv"
+```
+
+Run `summ-analysis.sh` file:
+
+```bash
+docker run --rm -v "your\project\folder\path:/data" \
+  kisudsoe/postgwas /bin/sh -c "bash /data/summ-20.08-PHD3.sh"
+```
+```
+** Run function: db_venn.r/summ_ann... ready
+58 Files/folders input.
+1 /data/20.08-PHD3/gtex_eqtl/snp_gtex_Adipose_Subcutaneous_974.bed
+2 /data/20.08-PHD3/gtex_eqtl/snp_gtex_Adipose_Visceral_Omentum_748.bed
+3 /data/20.08-PHD3/gtex_eqtl/snp_gtex_Adrenal_Gland_467.bed
+4 /data/20.08-PHD3/gtex_eqtl/snp_gtex_Artery_Aorta_709.bed
+5 /data/20.08-PHD3/gtex_eqtl/snp_gtex_Artery_Coronary_564.bed
+6 /data/20.08-PHD3/gtex_eqtl/snp_gtex_Artery_Tibial_856.bed
+7 /data/20.08-PHD3/gtex_eqtl/snp_gtex_Brain_Amygdala_50.bed
+8 /data/20.08-PHD3/gtex_eqtl/snp_gtex_Brain_Anterior_cingulate_cortex_BA24_334.bed
+9 /data/20.08-PHD3/gtex_eqtl/snp_gtex_Brain_Caudate_basal_ganglia_313.bed
+10 /data/20.08-PHD3/gtex_eqtl/snp_gtex_Brain_Cerebellar_Hemisphere_566.bed
+...
+50 /data/20.08-PHD3/gtex_eqtl/snp_union_gtex_eqtl_1159.bed
+51 /data/20.08-PHD3/summary/snp_encode_tfbs_195.bed
+52 /data/20.08-PHD3/summary/snp_lncrnasnp_45.bed
+53 /data/20.08-PHD3/summary/snp_regulome2b_51.bed
+54 /data/20.08-PHD3/summary/snp_roadmap_enh_merge_245.bed
+55 /data/20.08-PHD3/summary/snp_ucsc_cds_25.bed
+56 /data/20.08-PHD3/summary/snp_ucsc_proximalPromoter_200.bed
+57 /data/20.08-PHD3/summary/snp_ucsc_wholeGene_1211.bed
+58 /data/20.08-PHD3/summary/snp_union_roadmap_over_245.bed
+Total 58 file(s) is/are input.
+
+** Run function: db_venn.r/venn_bed...
+Read 58 files
+
+[Message] Can't plot Venn diagram for more than 5 sets.
+
+
+[Message] Can't plot Euler plot.
+** Back to function: db_venn.r/summ...
+Returned union list dim = [1] 1506   62
+[PASS] uni_save = FALSE
+
+ENCODE dim = [1] 2574   13
+Merge dim = [1] 1192   61
+Extract snp-tfbs pair = [1] 195   2
+Write a CSV file: /data/20.08-PHD3/summary_encode.csv
+
+Nearest gene dim = [1] 1747    9
+Search biomaRt... 77.. parsing.. 69.. done
+Sub-merge = [1] 1747    5
+Extract snp-gene pair = [1] 1569    2
+Merge dim = [1] 1747   63
+Write a CSV file: /data/20.08-PHD3/summary_nearest.csv
+
+GTEx dim = [1] 43236     7
+Search biomaRt... 60.. parsing.. 59.. done
+Merge dim = [1] 43236    67
+Extract snp-eGene pair = [1] 1159    2
+Write a CSV file: /data/20.08-PHD3/summary_gtex.csv
+
+GWAS dim = [1] 1569    8
+Merge dim = [1] 1569   69
+Write a CSV file: /data/20.08-PHD3/summary_gwas.csv
+
+Job done: 2020-08-21 02:35:36 for 26.6 sec
+```
+
+
+# Venn analysis
+
+Enhancer SNPs from Roadmap & ENCODE
+
+```CMD
+docker run --rm ^
+  -v "your\project\folder\path:/data" ^
+  kisudsoe/postgwas Rscript /src/venn_analysis.r --fig ^
+  --base /data/20.08-PHD3/summary/snp_encode_tfbs_195.bed /data/20.08-PHD3/summary/snp_roadmap_enh_merge_245.bed ^
+  --out  /data/20.08-PHD3
+```
+```
+Figure draw: /data/20.08-PHD3/venn_snp_encode_tfbs_195_snp_roadmap_enh_merge_245.png
+```
+
+Generate Enhancer SNPs BED file.
+
+Enhancer SNPs & RegulomeDB & GTEx eQTLs
+
+```CMD
+docker run --rm ^
+  -v "your\project\folder\path:/data" ^
+  kisudsoe/postgwas Rscript /src/venn_analysis.r --fig ^
+  --base /data/20.08-PHD3/Enhancer-TFBS_53.bed /data/20.08-PHD3/summary/snp_regulome2b_51.bed /data/20.08-PHD3/gtex_eqtl/snp_union_gtex_eqtl_1159.bed ^
+  --out  /data/20.08-PHD3
+```
+```
+​      original fitted residuals regionError
+
+A            7      7         0       0.000
+B            3      3         0       0.000
+C         1078   1078         0       0.002
+A&B          2      0         2       0.002
+A&C         35     35         0       0.000
+B&C         37     37         0       0.000
+A&B&C        9      9         0       0.000
+
+diagError: 0.002
+stress:    0
+
+Euler fit is done.
+
+Figure draw: /data/20.08-PHD3/venn_Enhancer-TFBS_53_snp_regulome2b_51.png
+```
+
+Move to [[Analysis 3. Additional analysis]]

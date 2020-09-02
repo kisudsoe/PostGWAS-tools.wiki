@@ -1,0 +1,129 @@
+# SNP-nexus
+
+Ref: https://www.snp-nexus.org/v4/7aa26925/
+
+
+# SNPsea
+
+## Windows
+Download and unzip the ready-to-use program:
+* [util-snpsea](https://drive.google.com/file/d/1EMlk-hmK6mulFYIq7TYaOqZWyvRcP6MB/view?usp=sharing)
+
+## Linux
+
+```bash
+wget https://drive.google.com/file/d/1EMlk-hmK6mulFYIq7TYaOqZWyvRcP6MB/view?usp=sharing
+mkdir snpsea
+unzip util-snpsea.zip -d snpsea
+```
+
+## Prepare data and run
+
+Prepare GWAS file `20.08-PHD3_1569.gwas` by following below format:
+
+```
+<CHR>  <POS>  <SNP>
+chr1   10000  rs100
+```
+
+Prepare bash file `20.08-PHD3.sh` to run SNPsea.
+
+```bash
+#!/usr/bin/env bash
+
+options=(
+    --snps              gwas/20.08-PHD3_1569.gwas
+    --gene-matrix       FANTOM2014.gct.gz
+    --gene-intervals    NCBIgenes2013.bed.gz
+    --snp-intervals     TGP2011.bed.gz
+    --null-snps         Lango2010.txt.gz
+    --out               out/20.08-PHD3-FANTOM
+    --slop              10e3
+    --threads           8
+    --null-snpsets      0
+    --min-observations  100
+    --max-iterations    1e7
+)
+
+# Run SNPsea.
+./bin/snpsea ${options[*]}
+
+# Create a horizontal bar plot of condition p-values.
+./bin/snpsea-barplot out/20.08-PHD3-FANTOM
+
+
+options=(
+    --snps              gwas/20.08-PHD3_1569.gwas
+    --gene-matrix       GeneAtlas2004.gct.gz
+    --gene-intervals    NCBIgenes2013.bed.gz
+    --snp-intervals     TGP2011.bed.gz
+    --null-snps         Lango2010.txt.gz
+    --out               out/20.08-PHD3-GA2004
+    --slop              10e3
+    --threads           8
+    --null-snpsets      0
+    --min-observations  100
+    --max-iterations    1e7
+)
+
+# Run SNPsea.
+./bin/snpsea ${options[*]}
+
+# Create a horizontal bar plot of condition p-values.
+./bin/snpsea-barplot out/20.08-PHD3-GA2004
+
+
+options=(
+    --snps              gwas/20.08-PHD3_1569.gwas
+    --gene-matrix       GTEx_v8_gene_median_tpm.gct.gz
+    --gene-intervals    Ensemblgenes2020.bed.gz
+    --snp-intervals     TGP2011.bed.gz
+    --null-snps         Lango2010.txt.gz
+    --out               out/20.08-PHD3-GTEx
+    --slop              10e3
+    --threads           8
+    --null-snpsets      0
+    --min-observations  100
+    --max-iterations    1e7
+)
+
+# Run SNPsea.
+./bin/snpsea ${options[*]}
+
+# Create a horizontal bar plot of condition p-values.
+./bin/snpsea-barplot out/20.08-PHD3-GTEx
+```
+
+Run SNPsea through Docker image
+
+```CMD
+docker run -v "C:\Users\kisud\OneDrive\Suh's Lab\Postgwas_v3:/data" kisudsoe/postgwas /bin/sh -c "cd /data/util-snpsea && bash ./20.08-PHD3.sh"
+```
+
+`ISSUE` GTEx "condition_pvalues.txt" file have error on last row `Whole` -> `Whole Blood`. Then Run snpsea-barplot:
+
+```CMD
+docker run -v "C:\Users\kisud\OneDrive\Suh's Lab\Postgwas_v3:/data" kisudsoe/postgwas /bin/sh -c "cd /data/util-snpsea && ./bin/snpsea-barplot out/20.08-PHD3-GTEx"
+```
+
+Change figure size for GTEx at `bin/snpsea-barplot`:
+
+```CMD
+width = float(20) # 10 (GA, FANTOM) -> 20 (gtex)
+top = int(60)     # 20 (GA, FANTOM) -> 60 (gtex)
+```
+
+Run again:
+
+```CMD
+docker run -v "C:\Users\kisud\OneDrive\Suh's Lab\Postgwas_v3:/data" kisudsoe/postgwas /bin/sh -c "cd /data/util-snpsea && ./bin/snpsea-barplot out/20.08-PHD3-GTEx"
+```
+
+
+# LD block plot
+
+LocusZoom, Ref: http://locuszoom.org/
+
+GWAS Catalog, Ref: https://www.ebi.ac.uk/gwas/variants/rs75418188
+
+UCSC browser hg18

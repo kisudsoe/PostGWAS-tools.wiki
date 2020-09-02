@@ -18,7 +18,7 @@ See details in [[Download and Install]] page.
 # 1. Start analysis
 
 * [[Entry 1. Gene list]]
-* [[Entry 2. GWAS Catalog phenotype]]
+* [[Entry 2. GWAS Catalog Trait]]
 * [[Entry 3. SNP Rsid list]]
 
 # 2. Analysis

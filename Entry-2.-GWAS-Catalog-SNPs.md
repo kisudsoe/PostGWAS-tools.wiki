@@ -42,3 +42,5 @@ docker run --rm -v "your\project\folder\path:/data" ^
   --base /data/20.08-Preterm_birth/gwascatalog/MONDO_0012511-preterm_premature_rupture_of_the_membranes.tsv ^
   --out  /data/20.08-Preterm_birth/gwascatalog
 ```
+
+Move to [[Entry 3. SNP Rsid list]]

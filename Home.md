@@ -15,13 +15,13 @@ See details in [[Download and Install]] page.
 See details in [[Usage]] pasge.
 
 
-# 1. Start analysis
+# 1. Getting start
 
 * [[Entry 1. Gene list]]
 * [[Entry 2. GWAS Catalog Trait]]
 * [[Entry 3. SNP Rsid list]]
 
-# 2. Analysis
+# 2. Running analysis
 
 * [[Analysis 1. Functional annotations]]
 * [[Analysis 2. Summary table]]

@@ -32,7 +32,7 @@ Download `db_gwas.zip`: DB files from google drive share point:
 
 ## In Linux:
 
-gdown, Ref: https://medium.com/@acpanjan/download-google-drive-files-using-wget-3c2c025a8b99
+Using pip gdown function, Ref: https://medium.com/@acpanjan/download-google-drive-files-using-wget-3c2c025a8b99
 
 ```bash
 yum -y install python-pip

@@ -29,4 +29,4 @@ See details in [[Download and Install]] page.
 
 # Additional information
 
-* db_gwas: [[postGWAS DBs]]
+* About db_gwas: [[postGWAS DBs]]

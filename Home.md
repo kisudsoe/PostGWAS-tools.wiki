@@ -15,6 +15,11 @@ This tool is packed as a Docker image. You need to download the Docker image and
 See details in [[Download and Install]] page.
 
 
+# Usage of this program
+
+See details in [[Usage]] pasge.
+
+
 # 1. Start analysis
 
 * [[Entry 1. Gene list]]

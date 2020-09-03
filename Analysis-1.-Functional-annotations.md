@@ -34,6 +34,9 @@ docker run --rm -v "your\project\folder\path:/data" kisudsoe/postgwas /bin/sh -c
 ![Summary](https://github.com/kisudsoe/PostGWAS-tools/blob/master/img/Fig%202.%20Summary.png)
 
 
+Move to [[Analysis 2. Summary table]].
+
+
 # (Optional) Run function step by step
 
 Below this description is for step by step analysis.
@@ -47,5 +50,3 @@ Below this description is for step by step analysis.
 * [[Suppl 7. ENCODE Tfbs]]: Annotating TF binding motifs to SNPs
 * [[Suppl 8. Roadmap enhancer union]]: Union the cell type-specific Roadmap enhancers as general
 * [[Suppl 9. GTEx eQTLs union]]: Union the tissue type-specific eQTLs as general
-
-Move to [[Analysis 2. Summary table]].

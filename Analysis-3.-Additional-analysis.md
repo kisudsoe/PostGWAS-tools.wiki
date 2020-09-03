@@ -6,6 +6,10 @@ Through using SNP-nexus, you can get the CDS mutation information and so on.
 
 # SNPsea
 
+* Ref: http://pubs.broadinstitute.org/mpg/snpsea/
+* Github repo: https://github.com/slowkow/snpsea
+* Slowikowski, K. et al. SNPsea: an algorithm to identify cell types, tissues, and pathways affected by risk loci. Bioinformatics (2014). doi [10.1093/bioinformatics/btu326](https://doi.org/10.1093/bioinformatics/btu326)
+
 ## Windows
 Download and unzip the ready-to-use program:
 * [util-snpsea](https://drive.google.com/file/d/1EMlk-hmK6mulFYIq7TYaOqZWyvRcP6MB/view?usp=sharing)

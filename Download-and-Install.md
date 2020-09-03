@@ -11,18 +11,18 @@ In Oracle VM Virtual Box Manager -> Settings (default machine) -> Shared Folders
 
 * Don't forget to check `Auto-mount` and `Make Permanent` options
 
-Example: Transient Folders `C:\Users\kisud\OneDrive\Suh's Lab\Postgwas_v3` path named as `Postgwas_v3`
+Example: Transient Folders `your/project/folder/path` path named as `Postgwas_v3`
 
 ```CMD
 docker-machine restart # Run first time only
 
 # option 1: Run postgwas-env image
-docker run -it -v "C:\Users\kisud\OneDrive\Suh's Lab\Postgwas_v3:/postgwas/data" ^
+docker run -it -v "your/project/folder/path:/postgwas/data" ^
   kisudsoe/postgwas-env:latest ^
   /bin/bash
 
 # option 2: Run postgwas image
-docker run -it -v "C:\Users\kisud\OneDrive\Suh's Lab\Postgwas_v3:/postgwas/data" ^
+docker run -it -v "your/project/folder/path:/postgwas/data" ^
   kisudsoe/postgwas:latest ^
   /bin/bash
 ```

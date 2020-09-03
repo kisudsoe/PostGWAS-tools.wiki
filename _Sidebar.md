@@ -18,4 +18,4 @@
 
 # Additional info.
 
-* [[postGWAS DBs]]
+* [[db_gwas]]

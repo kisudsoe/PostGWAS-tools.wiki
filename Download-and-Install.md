@@ -10,7 +10,7 @@ dockerd
 docker version
 ```
 
-`ISSUE` If you got a message: `Is the docker daemon running?`, run these codes in bash:
+`ISSUE` If you got a message, `Is the docker daemon running?`, run these codes in bash:
 ```bash
 sudo systemctl start docker
 sudo service docker start

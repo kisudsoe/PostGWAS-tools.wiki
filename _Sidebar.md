@@ -16,6 +16,6 @@
 * [[Analysis 2. Summary table]]
 * [[Analysis 3. Additional analysis]]
 
-# Additional
+# Additional info.
 
 * [[postGWAS DBs]]

@@ -1,6 +1,8 @@
 # SNP-nexus
 
-Ref: https://www.snp-nexus.org/v4/7aa26925/
+Ref: https://www.snp-nexus.org/v4/
+
+SNPnexus is a web-based variant annotation tool designed to simplify and assist in the selection and prioritisation of known and novel genomic alterations. SNPnexus does not require any installation or registration and is free to use for everyone.
 
 Through using SNP-nexus, you can get the CDS mutation information and so on.
 

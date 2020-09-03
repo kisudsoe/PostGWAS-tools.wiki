@@ -2,6 +2,10 @@ This is a description of `db_gwas` data.
 
 # Roadmap Epigenome
 
+The RoadMAP project provides epigenome annotations such as 12-mark/127-reference epigenome/25-state Imputation Based Chromatin State Model by using ChromHMM algorithm (Ernst and Kellis, 2012, Nature Methods, pmid 22373907).
+
+## Download data
+
 Downloading the [127 cell type](https://github.com/mdozmorov/genomerunner_web/wiki/Roadmap-cell-types)-specific Roadmap **ChmmModels** BED files (**hg19**) to designated out folder. This process takes about ~35 min depending on your internet speed.
 
 ```CMD
@@ -25,66 +29,6 @@ Convert: db_gwas/roadmap/E129_25_imputed12marks_dense.bed
 File write: db_gwas/roadmap/E129_25_imputed12marks_dense.bed.rds
 Job done: 2020-02-27 16:46:38 for 34.3 min
 ```
-
-
-# ENCODE Tfbs
-
-Downloading `wgEncodeRegTfbsClusteredV3.bed.gz` file (81 MB) which is regulatory transcription factor binding site (Reg-TFBS) cluster data from ENCODE.
-
-```CMD
-Rscript postgwas-exe.r ^
-  --dbdown encode ^
-  --out db_gwas/encode
-```
-```
-** Run function: db_download.r/encode_down...
-Directory generated: db_gwas/encode
-trying URL 'http://hgdownload.cse.ucsc.edu/goldenpath/hg19/encodeDCC/wgEncodeRegTfbsClustered/wgEncodeRegTfbsClusteredV3.bed.gz'
-Content type 'application/x-gzip' length 84986946 bytes (81.0 MB)
-downloaded 81.0 MB
-
-db_gwas/encode/wgEncodeRegTfbsClusteredV3.bed.gz
-Job done: 2020-02-27 17:01:53 for 9.2 sec
-```
-
-
-# RegulomeDB
-
-## Download data
-
-Downloading category scores for SNPs by evidences such as eQTL, TF binding, matched TF motif, matched DNase Footprint, and DNase peak from the RegulomeDB. Default filtering criteria is **score ≥2b**.
-
-Downloading files:
-
-* `RegulomeDB.dbSNP132.Category1.txt.gz` (2 MB)
-* `RegulomeDB.dbSNP132.Category2.txt.gz` (39.3 MB)
-* (optional) total dataset `RegulomeDB.dbSNP141.txt.gz` (2.8 GB)
-
-```CMD
-Rscript postgwas-exe.r ^
-  --dbdown regulome ^
-  --out db_gwas/regulome
-```
-```
-** Run function: db_download.r/regulome_down...
-Directory exists: db_gwas/regulome
-Download RegulomeDB data
-
-trying URL 'http://legacy.regulomedb.org/downloads/RegulomeDB.dbSNP132.Category1.txt.gz'
-Content type 'application/gzip' length 2096454 bytes (2.0 MB)
-downloaded 2.0 MB
-
-[1] 39432     5
-File write: db_gwas/regulome/dbSNP132.Category1.txt.gz.rds
-trying URL 'http://legacy.regulomedb.org/downloads/RegulomeDB.dbSNP132.Category2.txt.gz'
-Content type 'application/gzip' length 41253483 bytes (39.3 MB)
-downloaded 39.3 MB
-
-[1] 407796      5
-File write: db_gwas/regulome/dbSNP132.Category2.txt.gz.rds
-Job done: 2020-02-27 17:07:17 for 34.7 sec
-```
-
 
 ## Filter enhancer data
 
@@ -197,6 +141,68 @@ Finished processing 129 files.
 
 Job done: 2020-03-03 22:04:51 for 3.1 min
 ```
+
+
+# ENCODE Tfbs
+
+Downloading `wgEncodeRegTfbsClusteredV3.bed.gz` file (81 MB) which is regulatory transcription factor binding site (Reg-TFBS) cluster data from ENCODE.
+
+```CMD
+Rscript postgwas-exe.r ^
+  --dbdown encode ^
+  --out db_gwas/encode
+```
+```
+** Run function: db_download.r/encode_down...
+Directory generated: db_gwas/encode
+trying URL 'http://hgdownload.cse.ucsc.edu/goldenpath/hg19/encodeDCC/wgEncodeRegTfbsClustered/wgEncodeRegTfbsClusteredV3.bed.gz'
+Content type 'application/x-gzip' length 84986946 bytes (81.0 MB)
+downloaded 81.0 MB
+
+db_gwas/encode/wgEncodeRegTfbsClusteredV3.bed.gz
+Job done: 2020-02-27 17:01:53 for 9.2 sec
+```
+
+
+# RegulomeDB
+
+## Download data
+
+Downloading category scores for SNPs by evidences such as eQTL, TF binding, matched TF motif, matched DNase Footprint, and DNase peak from the RegulomeDB. Default filtering criteria is **score ≥2b**.
+
+Downloading files:
+
+* `RegulomeDB.dbSNP132.Category1.txt.gz` (2 MB)
+* `RegulomeDB.dbSNP132.Category2.txt.gz` (39.3 MB)
+* (optional) total dataset `RegulomeDB.dbSNP141.txt.gz` (2.8 GB)
+
+```CMD
+Rscript postgwas-exe.r ^
+  --dbdown regulome ^
+  --out db_gwas/regulome
+```
+```
+** Run function: db_download.r/regulome_down...
+Directory exists: db_gwas/regulome
+Download RegulomeDB data
+
+trying URL 'http://legacy.regulomedb.org/downloads/RegulomeDB.dbSNP132.Category1.txt.gz'
+Content type 'application/gzip' length 2096454 bytes (2.0 MB)
+downloaded 2.0 MB
+
+[1] 39432     5
+File write: db_gwas/regulome/dbSNP132.Category1.txt.gz.rds
+trying URL 'http://legacy.regulomedb.org/downloads/RegulomeDB.dbSNP132.Category2.txt.gz'
+Content type 'application/gzip' length 41253483 bytes (39.3 MB)
+downloaded 39.3 MB
+
+[1] 407796      5
+File write: db_gwas/regulome/dbSNP132.Category2.txt.gz.rds
+Job done: 2020-02-27 17:07:17 for 34.7 sec
+```
+
+
+
 
 
 # Gtex

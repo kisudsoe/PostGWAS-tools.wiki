@@ -92,7 +92,7 @@ Job done: 2020-08-21 14:52:41 for 1.2 sec
 
 Run `--heat` function to draw slope heatmap by tissues:
 
-`ISSUE` Error to save image.. why? See `GTEx heatmap.ipynb` and `gtex-exe.r`
+`ISSUE` There is a bug to save image.. See `GTEx heatmap.ipynb` and `gtex-exe.r`
 
 ```CMD
 Rscript gtex-exe.r --heat --geneage 20.08-PHD3/age_bonf0.05_ann.rds --out 20.08-PHD3

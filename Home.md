@@ -14,7 +14,7 @@ See details in [[Download and Install]] page.
 
 # Usage
 
-See details in [[Usage]] pasge.
+See details in [[Usage]] page.
 
 
 # 1. Getting started

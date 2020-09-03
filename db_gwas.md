@@ -145,6 +145,8 @@ Job done: 2020-03-03 22:04:51 for 3.1 min
 
 # ENCODE Tfbs
 
+The ENCODE ChIP-seq for regulatory transcription factor binding site (Reg-TFBS) cluster data can downloaded wgEncodeRegTfbsClusteredV3 data from [UCSC FTP](http://hgdownload.cse.ucsc.edu/goldenpath/hg19/encodeDCC/wgEncodeRegTfbsClustered/) (68 MB) or [bioconductor data ("wgEncodeTfbsV3")](https://www.bioconductor.org/packages/devel/bioc/vignettes/ChIPpeakAnno/inst/doc/ChIPpeakAnno.html).
+
 Downloading `wgEncodeRegTfbsClusteredV3.bed.gz` file (81 MB) which is regulatory transcription factor binding site (Reg-TFBS) cluster data from ENCODE.
 
 ```CMD
@@ -168,7 +170,9 @@ Job done: 2020-02-27 17:01:53 for 9.2 sec
 
 ## Download data
 
-Downloading category scores for SNPs by evidences such as eQTL, TF binding, matched TF motif, matched DNase Footprint, and DNase peak from the RegulomeDB. Default filtering criteria is **score ≥2b**.
+The [RegulomeDB](https://www.regulomedb.org/regulome-search) provides [category scores](https://www.regulomedb.org/regulome-help/) for SNPs by evidence
+
+Downloading category scores for SNPs by evidence such as eQTL, TF binding, matched TF motif, matched DNase Footprint, and DNase peak from the RegulomeDB. The default filtering criteria is **score ≥2b**.
 
 Downloading files:
 
@@ -207,9 +211,11 @@ Job done: 2020-02-27 17:07:17 for 34.7 sec
 
 # Gtex
 
+The [Genotype-Tissue Expression (GTEx)](https://gtexportal.org/home/) project is a public resource to study tissue-specific gene expression and its regulation by eQTLs.
+
 ## Download data
 
-GTEx v8 includes 17,382 samples of 54 tissues from 948 donors. See [README_eQTL_v8.txt](https://storage.googleapis.com/gtex_analysis_v8/single_tissue_qtl_data/README_eQTL_v8.txt) for description of GTEx file format.
+GTEx v8 includes 17,382 samples of 54 tissues from 948 donors. See [README_eQTL_v8.txt](https://storage.googleapis.com/gtex_analysis_v8/single_tissue_qtl_data/README_eQTL_v8.txt) for a description of GTEx file format. [GTEx download homepage link](https://gtexportal.org/home/datasets)
 
 ```CMD
 # Converting gtex data takes ~1 hr
@@ -253,6 +259,8 @@ Job done: 2020-02-27 19:07:32 for 52.9 min
 
 ## Filter data by p-value <5e-8
 
+[Nominal p-values](https://gtexportal.org/home/documentationPage) from GTEx data were generated for each variant-gene pair by testing the alternative hypothesis that the slope of a linear regression model between genotype and expression deviates from 0.
+
 ```CMD
 Rscript postgwas-exe.r ^
   --dbfilt gtex ^
@@ -279,7 +287,11 @@ Job done: 2020-02-28 00:15:35 for 2.9 min
 
 # lncRNASNP2
 
-In lncRNASNP2, 141,353 human lncRNAs and 10,205,295 SNPs were archived.
+Human SNPs located in long non-coding RNAs (lncRNAs) are archived in [lncRNASNP2 database](http://bioinfo.life.hust.edu.cn/lncRNASNP#!/). In lncRNASNP2, 141,353 human lncRNAs and 10,205,295 SNPs were archived. You can download these data at the [download page](http://bioinfo.life.hust.edu.cn/lncRNASNP#!/download):
+
+* `lncRNASNP2_snplist.txt.gz` - **SNP list** includes the list of human SNPs in lncRNASNP database.
+* `lncrnas.txt.gz` - **lncRNA list** includes the list of human lncRNAs in lncRNASNP database.
+* `lncrna-diseases_experiment.txt.gz` - **Experimental validated lncRNA-associated diseases** includes all experiment validated lncRNA-associated diseases.
 
 ```CMD
 Rscript postgwas-exe.r ^

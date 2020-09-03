@@ -1,4 +1,4 @@
-You can start analysis either "option 1" or "option 2".
+You can start analysis from either "option 1" or "option 2".
 
 # (Option 1) Prepare Seed SNPs BED (hg19) file from Rsid list
 

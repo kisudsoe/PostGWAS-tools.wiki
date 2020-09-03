@@ -31,7 +31,7 @@ Get union lits
 docker run --rm -v "your\project\folder\path:/data" kisudsoe/postgwas /bin/sh -c "bash /data/ann-analysis.sh"
 ```
 
-![Summary](https://github.com/kisudsoe/PostGWAS-tools/blob/master/img/Fig%202.%20Summary.png)
+![Summary](https://github.com/kisudsoe/PostGWAS-tools/blob/master/img/Fig%203.%20New%20summary.png)
 
 
 Move to [[Analysis 2. Summary table]].

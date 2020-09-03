@@ -33,4 +33,4 @@ See details in [[Usage]] pasge.
 
 # Additional information
 
-* About db_gwas: [[postGWAS DBs]]
+* About [[db_gwas]]

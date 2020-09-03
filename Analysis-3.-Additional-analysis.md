@@ -39,13 +39,17 @@ Prepare bash file `20.08-PHD3.sh` to run SNPsea.
 ```bash
 #!/usr/bin/env bash
 
+GWAS_INPUT="gwas/20.08-PHD3_1569.gwas"
+OUT_DIR="out/20.08-PHD3"
+
+
 options=(
-    --snps              gwas/20.08-PHD3_1569.gwas
+    --snps              $GWAS_INPUT
     --gene-matrix       FANTOM2014.gct.gz
     --gene-intervals    NCBIgenes2013.bed.gz
     --snp-intervals     TGP2011.bed.gz
     --null-snps         Lango2010.txt.gz
-    --out               out/20.08-PHD3-FANTOM
+    --out               "$OUT_DIR"-FANTOM
     --slop              10e3
     --threads           8
     --null-snpsets      0
@@ -57,16 +61,16 @@ options=(
 ./bin/snpsea ${options[*]}
 
 # Create a horizontal bar plot of condition p-values.
-./bin/snpsea-barplot out/20.08-PHD3-FANTOM
+./bin/snpsea-barplot "$OUT_DIR"-FANTOM
 
 
 options=(
-    --snps              gwas/20.08-PHD3_1569.gwas
+    --snps              $GWAS_INPUT
     --gene-matrix       GeneAtlas2004.gct.gz
     --gene-intervals    NCBIgenes2013.bed.gz
     --snp-intervals     TGP2011.bed.gz
     --null-snps         Lango2010.txt.gz
-    --out               out/20.08-PHD3-GA2004
+    --out               "$OUT_DIR"-GA2004
     --slop              10e3
     --threads           8
     --null-snpsets      0
@@ -78,16 +82,16 @@ options=(
 ./bin/snpsea ${options[*]}
 
 # Create a horizontal bar plot of condition p-values.
-./bin/snpsea-barplot out/20.08-PHD3-GA2004
+./bin/snpsea-barplot "$OUT_DIR"-GA2004
 
 
 options=(
-    --snps              gwas/20.08-PHD3_1569.gwas
+    --snps              $GWAS_INPUT
     --gene-matrix       GTEx_v8_gene_median_tpm.gct.gz
     --gene-intervals    Ensemblgenes2020.bed.gz
     --snp-intervals     TGP2011.bed.gz
     --null-snps         Lango2010.txt.gz
-    --out               out/20.08-PHD3-GTEx
+    --out               "$OUT_DIR"-GTEx
     --slop              10e3
     --threads           8
     --null-snpsets      0
@@ -99,7 +103,7 @@ options=(
 ./bin/snpsea ${options[*]}
 
 # Create a horizontal bar plot of condition p-values.
-./bin/snpsea-barplot out/20.08-PHD3-GTEx
+./bin/snpsea-barplot "$OUT_DIR"-GTEx
 ```
 
 Run SNPsea through Docker image

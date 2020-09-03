@@ -1,6 +1,6 @@
-# Hello!
+# PostGWAS-tools
 
-This is a Wiki for PostGWAS-tools.
+![Work flow](https://github.com/kisudsoe/PostGWAS-tools/blob/master/img/Fig%201.%20workflow.png)
 
 The last update of this document is on `9/2/2020`.
 
@@ -13,8 +13,6 @@ See details in [[Download and Install]] page.
 
 
 # Usage
-
-![Work flow](https://github.com/kisudsoe/PostGWAS-tools/blob/master/img/Fig%201.%20workflow.png)
 
 See details in [[Usage]] pasge.
 

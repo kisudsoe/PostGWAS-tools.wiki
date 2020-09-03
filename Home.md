@@ -12,6 +12,13 @@ This program is provided as a Docker image. You need to download the Docker imag
 See details in [[Download and Install]] page.
 
 
+## Test Docker image
+
+```CMD
+docker run kisudsoe/postgwas:latest Rscript postgwas-exe.r --help
+```
+
+
 # Usage
 
 See details in [[Usage]] page.

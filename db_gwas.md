@@ -2,7 +2,7 @@ This is a description of `db_gwas` data.
 
 # Roadmap Epigenome
 
-The RoadMAP project provides epigenome annotations such as 12-mark/127-reference epigenome/25-state Imputation Based Chromatin State Model by using ChromHMM algorithm (Ernst and Kellis, 2012, Nature Methods, pmid 22373907).
+The [RoadMAP project](https://egg2.wustl.edu/roadmap/web_portal/imputed.html) provides epigenome annotations such as [12-mark/127-reference epigenome/25-state Imputation Based Chromatin State Model](https://egg2.wustl.edu/roadmap/data/byFileType/chromhmmSegmentations/ChmmModels/imputed12marks/jointModel/final/) by using ChromHMM algorithm (Ernst and Kellis, 2012, Nature Methods, pmid 22373907).
 
 ## Download data
 

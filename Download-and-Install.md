@@ -16,15 +16,8 @@ Example: Transient Folders `c:\your\project\folder\path` path named as `project`
 ```CMD
 docker-machine restart # Run first time only
 
-# option 1: Run postgwas-env image
 docker run -it -v "/project:/data" ^
-  kisudsoe/postgwas-env:latest ^
-  /bin/bash
-
-# option 2: Run postgwas image
-docker run -it -v "/project:/data" ^
-  kisudsoe/postgwas:latest ^
-  /bin/bash
+  kisudsoe/postgwas:latest /bin/bash
 ```
 
 

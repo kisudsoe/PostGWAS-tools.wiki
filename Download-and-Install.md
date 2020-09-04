@@ -3,7 +3,7 @@
 * [Docker for Windows Pro/Mac OS/Linux](https://docs.docker.com/get-docker/)
 * [Docker toolbox for Windows Home](https://docs.docker.com/toolbox/toolbox_install_windows/)
 
-## Setting a Share folder on Docker toolbox
+## Setting a Share folder for Docker toolbox
 
 `ISSUE` Docker toolbox - Mount local volume to container, Ref: https://headsigned.com/posts/mounting-docker-volumes-with-docker-toolbox-for-windows/
 

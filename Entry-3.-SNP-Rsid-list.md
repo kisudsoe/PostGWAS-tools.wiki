@@ -9,8 +9,7 @@ From the downloaded GWAS Catalog data or your own interested SNPs, prepare input
 Run `--dbdown genebed` function to get coordinate of SNPs:
 
 ```CMD
-docker run --rm -v "your\project\folder\path:/data" ^
-  kisudsoe/postgwas /bin/sh -c ^
+docker run --rm -v "your\project\folder\path:/data" kisudsoe/postgwas ^
   Rscript postgwas-exe.r ^
   --dbdown genebed ^
   --base   /data/20.08-Preterm_birth/input_snp_149.tsv ^

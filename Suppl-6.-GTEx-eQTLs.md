@@ -6,7 +6,8 @@ docker run --rm ^
   --dbfilt  gtex_ovl ^
   --base    /data/20.08-Preterm_birth/gwas_hg19_biomart_2613.bed ^
   --out     /data/20.08-Preterm_birth ^
-  --gtex    /data/db_gwas/gtex_signif_5e-08_Ensgid_dt.rds
+  --gtex    /data/db_gwas/db_gwas.db
+# --gtex    /data/db_gwas/gtex_signif_5e-08_Ensgid_dt.rds
 ```
 ```
 ** Run function: db_filter.r/gtex_overlap...   Your memory size = [1] Inf

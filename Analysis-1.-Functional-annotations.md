@@ -11,7 +11,6 @@ ANN_PATH="/data/db_gwas"
 ROAD_FILE=$ANN_PATH"/roadmap_meta.tsv"
 REG_DIR=$ANN_PATH"/regulome"
 LNC_DIR=$ANN_PATH"/lncrna"
-#GTEX_RDS=$ANN_PATH"/gtex_signif_5e-08_Ensgid_dt.rds"
 GTEX_RDS=$ANN_PATH"/db_gwas.db"
 
 ANN_GWAS=$WORK_DIR"gwas_biomart_fill_1569.tsv"

@@ -1,5 +1,11 @@
 # Quick run
 
+Copy `ann-analysis.sh` file in the image to your working directory.
+
+```CMD
+docker run --rm -v "your\project\folder\path:/data" kisudsoe/postgwas /bin/sh -c "cp /ann-analysis.sh /data"
+```
+
 Set up the `ann-analysis.sh` file. For example:
 
 ```bash

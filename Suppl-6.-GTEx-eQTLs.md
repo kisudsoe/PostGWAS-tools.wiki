@@ -7,6 +7,7 @@ docker run --rm ^
   --base    /data/20.08-Preterm_birth/gwas_hg19_biomart_2613.bed ^
   --out     /data/20.08-Preterm_birth ^
   --gtex    /data/db_gwas/db_gwas.db
+
 # --gtex    /data/db_gwas/gtex_signif_5e-08_Ensgid_dt.rds
 ```
 ```

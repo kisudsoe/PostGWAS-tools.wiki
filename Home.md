@@ -1,8 +1,8 @@
 # PostGWAS-tools
 
-![Work flow](https://github.com/kisudsoe/PostGWAS-tools/blob/master/img/Fig%201.%20workflow.png)
+Last update: `9/8/2020`
 
-The last update of this document is on `9/2/2020`.
+![Work flow](https://github.com/kisudsoe/PostGWAS-tools/blob/master/img/Fig%201.%20workflow.png)
 
 
 # Download and Install

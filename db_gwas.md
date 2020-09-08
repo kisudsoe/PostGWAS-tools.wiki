@@ -288,6 +288,8 @@ Job done: 2020-02-28 00:15:35 for 2.9 min
 
 Tutorial, Ref: https://www.datacamp.com/community/tutorials/sqlite-in-r
 
+Below code is contained at `src/snippet-sqlite.r`.
+
 ```R
 library(dplyr)
 library(RSQLite)

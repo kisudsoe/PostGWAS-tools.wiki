@@ -19,9 +19,6 @@ ROAD_FILE=$ANN_PATH"/roadmap_meta.tsv"
 REG_DIR=$ANN_PATH"/regulome"
 LNC_DIR=$ANN_PATH"/lncrna"
 GTEX_RDS=$ANN_PATH"/db_gwas.db"
-
-ANN_GWAS=$WORK_DIR"gwas_biomart_fill_1569.tsv"
-ANN_GTEX=$WORK_DIR"gtex_signif_1159.tsv"
 ```
 
 Run `ann-analysis.sh` file:

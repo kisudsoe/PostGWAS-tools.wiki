@@ -3,7 +3,8 @@
 Copy `summ-analysis.sh` file in the image to your working directory.
 
 ```CMD
-docker run --rm -v "your\project\folder\path:/data" kisudsoe/postgwas /bin/sh -c "cp /summ-analysis.sh /data"
+docker run --rm -v "your\project\folder\path:/data" ^
+  kisudsoe/postgwas /bin/sh -c "cp /summ-analysis.sh /data"
 ```
 
 Set up the `summ-analysis.sh` file. For example:

@@ -3,7 +3,8 @@
 Copy `ann-analysis.sh` file in the image to your working directory.
 
 ```CMD
-docker run --rm -v "your\project\folder\path:/data" kisudsoe/postgwas /bin/sh -c "cp /ann-analysis.sh /data"
+docker run --rm -v "your\project\folder\path:/data" ^
+  kisudsoe/postgwas /bin/sh -c "cp /ann-analysis.sh /data"
 ```
 
 Set up the `ann-analysis.sh` file. For example:
@@ -27,14 +28,16 @@ Run `ann-analysis.sh` file:
 
 `NOTE` Don't change your project folder path as '/data' part to other names.
 
-```bash
-docker run --rm -v "your\project\folder\path:/data" kisudsoe/postgwas /bin/sh -c "bash /data/ann-analysis.sh"
+```CMD
+docker run --rm -v "your\project\folder\path:/data" ^
+  kisudsoe/postgwas /bin/sh -c "bash /data/ann-analysis.sh"
 ```
 
 Get union lits
 
-```bash
-docker run --rm -v "your\project\folder\path:/data" kisudsoe/postgwas /bin/sh -c "bash /data/ann-analysis.sh"
+```CMD
+docker run --rm -v "your\project\folder\path:/data" ^
+  kisudsoe/postgwas /bin/sh -c "bash /data/ann-analysis.sh"
 ```
 
 ![Summary](https://github.com/kisudsoe/PostGWAS-tools/blob/master/img/Fig%203.%20New%20summary.png)

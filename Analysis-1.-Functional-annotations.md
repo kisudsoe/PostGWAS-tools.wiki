@@ -40,8 +40,7 @@ docker run --rm -v "your\project\folder\path:/data" ^
   kisudsoe/postgwas /bin/sh -c "bash /data/ann-analysis.sh"
 ```
 
-From the generated log files, you can make a summary figure like this:
-(SNPsea results and Venn diagram will generate at [[Analysis 3. Additional analysis]])
+From the generated log files, you can make a summary figure like this (SNPsea results and Venn diagram will generate at [[Analysis 3. Additional analysis]]):
 
 ![Summary](https://github.com/kisudsoe/PostGWAS-tools/blob/master/img/Fig%203.%20New%20summary.png)
 

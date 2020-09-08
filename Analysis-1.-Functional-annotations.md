@@ -21,16 +21,9 @@ LNC_DIR=$ANN_PATH"/lncrna"
 GTEX_RDS=$ANN_PATH"/db_gwas.db"
 ```
 
-Run `ann-analysis.sh` file:
+Run `ann-analysis.sh` file to get Get union lits:
 
 `NOTE` Don't change your project folder path as '/data' part to other names.
-
-```CMD
-docker run --rm -v "your\project\folder\path:/data" ^
-  kisudsoe/postgwas /bin/sh -c "bash /data/ann-analysis.sh"
-```
-
-Get union lits
 
 ```CMD
 docker run --rm -v "your\project\folder\path:/data" ^

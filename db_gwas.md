@@ -284,6 +284,33 @@ Write file: db_gwas/gtex_signif_5e-08.rds
 Job done: 2020-02-28 00:15:35 for 2.9 min
 ```
 
+## Convert rds to SQL db file
+
+Tutorial, Ref: https://www.datacamp.com/community/tutorials/sqlite-in-r
+
+```R
+library(dplyr)
+library(RSQLite)
+
+f_rds = 'db_gwas/gtex_signif_5e-08_Ensgid_dt.rds'
+f_db = 'db_gwas/db_gwas.db'
+
+# Read gtex file
+gtex = readRDS(f_rds) %>% as.data.frame
+dim(gtex) %>% print
+
+# Generate gtex.db file
+conn = dbConnect(SQLite(),f_db)
+dbWriteTable(conn,"gtex",gtex)
+
+# Check db list
+dbListTables(conn)
+dbGetQuery(conn, "SELECT * FROM gtex LIMIT 10")
+
+# Close the database connection
+dbDisconnect(conn)
+```
+
 
 # lncRNASNP2
 

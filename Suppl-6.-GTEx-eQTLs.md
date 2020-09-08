@@ -11,18 +11,17 @@ docker run --rm ^
 # --gtex    /data/db_gwas/gtex_signif_5e-08_Ensgid_dt.rds
 ```
 ```
-** Run function: db_filter.r/gtex_overlap...   Your memory size = [1] Inf
+** Run function: db_filter.r/gtex_overlap...
 ready
 Input GWAS SNPs N = 2613
-Read, gtex_signif_5e-08_Ensgid_dt.rds = [1] 30613850        7
-Overlapped eQTL-gene pairs = [1] 12796
-eQTLs N = [1] 815
-Associated eGenes = [1] 0
+SNP query to db_gwas.db = [1] 12796     7
+  eQTLs N = [1] 815
+  Associated eGenes = [1] 44
 
 Write file: /data/20.08-Preterm_birth/gtex_signif_815.tsv
 Generating BED files at "/data/20.08-Preterm_birth/gtex_eqtl" for 38 tissues.. done
 
-Job done: 2020-08-13 01:16:37 for 4.8 min
+Job done: 2020-09-08 04:56:18 for 4.3 min
 ```
 
 Move to either of these pages:

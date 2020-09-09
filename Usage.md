@@ -39,7 +39,9 @@ Running functions with "--help" argument prints [Function] usage information.
 
 
 
-## --gwas: src/gwas_catalog.r
+## Function: --gwas
+
+Source: `src/gwas_catalog.r`
 
 ```bash
 gwas_catalog, v2020-06-26
@@ -71,7 +73,9 @@ Required arguments:
 
 
 
-## --ldlink: src/gwas_ldlink.r
+## Function: --ldlink
+
+Source: `src/gwas_ldlink.r`
 
 ```bash
 gwas_ldlink, v2020-06-26
@@ -106,7 +110,9 @@ Required arguments:
 
 
 
-## --dbdown: src/db_download.r
+## Function: --dbdown
+
+Source: `src/db_download.r`
 
 ```bash
 db_download, v2020-07-22
@@ -146,7 +152,9 @@ Function-specific arguments:
 
 
 
-## --bedtools: src/bedtools.r
+## Function: --bedtools
+
+Source: `src/bedtools.r`
 
 ```bash
 bedtools, v2020-07-22
@@ -168,7 +176,9 @@ Global arguments:
 
 
 
-## --dbfilt: src/db_filter.r
+## Function: --dbfilt
+
+Source: `src/db_filter.r`
 
 ```bash
 db_filter, v2020-07-23
@@ -231,7 +241,9 @@ Required arguments:
 
 
 
-## --dbvenn: src/db_venn.r
+## Function: --dbvenn
+
+Source: `src/db_venn.r`
 
 ```bash
 db_venn, v2020-07-22
@@ -285,7 +297,9 @@ Required arguments:
 
 
 
-## --dbgene: src/db_gene.r
+## Function: --dbgene
+
+Source: `src/db_gene.r`
 
 ```bash
 Version: v2020-04-29

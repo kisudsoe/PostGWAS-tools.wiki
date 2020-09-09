@@ -6,37 +6,37 @@
 Version: 2020-07-22
 
 Usage:
-    Rscript postgwas-exe.r --gwas <Function> --base <base file(s)> --out <out folder> [options:--p.criteria]
+    Rscript postgwas-exe.r --gene   <Function>
+    Rscript postgwas-exe.r --gwas   <Function> --base <base file(s)> --out <out folder> [options:--p.criteria]
     Rscript postgwas-exe.r --ldlink <Function> --base <base file(s)> --out <out folder> [options:--popul --r2 --dprime]
-    Rsciprt postgwas-exe.r --bedtools bash --base <base file> --out <out folder>
-    Rscript postgwas-exe.r --dbdown <Function> --out <out folder> [option:--hg]
+    Rsciprt postgwas-exe.r --utils  <Function> --base <base file>    --out <out folder>
+    Rscript postgwas-exe.r --dbdown <Function> --out  <out folder> [option:--hg]
     Rscript postgwas-exe.r --dbfilt <Function> --base <base file/folder> --out <out folder> [option:--hg]
     Rscript postgwas-exe.r --dbvenn <Function> --base <base file/folder> --out <out folder> [optioons:--sub_dir,--uni_save,--ann_gwas,--ann_encd,--ann_near,--ann_eqtl]
     ...
 
     
 Function calls:
-    --gwas      A function for GWAS Catalog data.
-    --ldlink    A function for LDlink data.
-    --bedtools 
-    --dbdown    A function for downloading databases.
-    --dbfilt    A function for filtering data.
-    --dbvenn    A function for venn analysis.
-    --dbgene    A function for gene analysis.
-    --dbcomp    A function for PCA analysis for datasets.
+    --gwas    A function for GWAS Catalog data.
+    --ldlink  A function for LDlink data.
+    --utils   A function for utils such as gene  generating bedtools bash file.
+    --dbdown  A function for downloading databases.
+    --dbfilt  A function for filtering data.
+    --dbvenn  A function for venn analysis.
+    --dbgene  A function for gene analysis.
+    --dbcomp  A function for PCA analysis for datasets.
 
 Global arguments:
-    --base      <Base input file path>
-                This is mendatory.
-    --out       <Out folder path>
-                This is mendatory.
-    --debug     <default: FALSE>
-                TRUE/FALSE: Rich description for debugging.
-                This is optional.
+    --base    <Base input file path>
+              This is mendatory.
+    --out     <Out folder path>
+              This is mendatory.
+    --debug   <default: FALSE>
+              TRUE/FALSE: Rich description for debugging.
+              This is optional.
 
 Running functions with "--help" argument prints [Function] usage information.
 ```
-
 
 
 ## Function: --gwas
@@ -44,31 +44,32 @@ Running functions with "--help" argument prints [Function] usage information.
 Source: `src/gwas_catalog.r`
 
 ```bash
-gwas_catalog, v2020-06-26
+gwas_catalog, v2020-08-11
 This is a function for GWAS Catalog data.
 
 Usage:
     Rscript postgwas-exe.r --gwas trait --base <base TSV file> --out <out folder>
     Rscript postgwas-exe.r --gwas gene --base <base TSV file> --out <out folder>
     Rscript postgwas-exe.r --gwas study --base <base TSV file> --out <out folder>
-    Rscript postgwas-exe.r --filter trait --base <base TSV file> --out <out folder> --p.criteria 5e-8
+    Rscript postgwas-exe.r --gwas trait gene study --base <base TSV file> --out <out folder>
+    Rscript postgwas-exe.r --gwas filter --base <base TSV file> --out <out folder> --p.criteria 5e-8
 
 
 Functions:
-    trait   Generating pivot table for traits.
-    gene    Generating pivot table for genes.
-    study   Generating summary table for studies.
-    filter  Filtering SNPs by P-values.
+    trait       Generating pivot table for traits.
+    gene        Generating pivot table for genes.
+    study       Generating summary table for studies.
+    filter      Filtering SNPs by P-values.
 
 Global arguments:
-    --base  <EFO0001359.tsv>
-            An input base TSV file downloaded from GWAS Catalog is mendatory.
-    --out   <Default:data folder>
-            Out files target directory path that is mendatory. Default is "data" folder.
+    --base      <EFO0001359.tsv>
+                An input base TSV file downloaded from GWAS Catalog is mendatory.
+    --out       <Default:data folder>
+                Out files target directory path that is mendatory. Default is "data" folder.
 
 Required arguments:
     --p.criteria <5e-8>
-            An argument for "--pivot filt". Default is 5e-8.
+                An argument for "--pivot filt". Default is 5e-8.
 ```
 
 
@@ -83,31 +84,34 @@ This is a function for LDlink data.
 
 Usage:
     Rscript postgwas-exe.r --ldlink down --base <base file> --out <out folder> --popul <CEU TSI FIN GBR IBS ...>
-    Rscript postgwas-exe.r --ldlink filter --base <base file> <ldlink dir path> --out <out folder> --r2 0.6 --dprime 1
-    Rscript postgwas-exe.r --ldlink filter --base <base file> --out <out folder> --r2 0.5
+    Rscript postgwas-exe.r --ldlink filter --base <base file> --ldlink <ldlink dir path> --out <out folder> --r2 0.6 --dprime 1
     Rscript postgwas-exe.r --ldlink bed --base <base file> --out <out folder>
+    Rscript postgwas-exe.r --ldlink chkbiomart --out <out folder>
 
 
 Functions:
-    down     This is a function for LDlink data download.
-    filter   This is a function for LDlink data filter.
-    bed      This is a function for generating two BED files (hg19 and hg38).
+    down        This is a function for LDlink data download.
+    filter      This is a function for LDlink data filter.
+    bed         This is a function for generating two BED files (hg19 and hg38).
+    chkbiomart  Check biomart lists.
 
 Global arguments:
-    --base   <EFO0001359.tsv>
-             One base TSV file is mendatory.
-             A TSV file downloaded from GWAS catalog for "down" and "filter" functions.
-             A TSV file processed from "filter" function for "bed" function.
-    --out    <default: data>
-             Out folder path is mendatory. Default is "data" folder.
+    --base      <EFO0001359.tsv>
+                One base TSV file is mendatory.
+                A TSV file downloaded from GWAS catalog for "down" and "filter" functions.
+                A TSV file processed from "filter" function for "bed" function.
+    --out       <default: data>
+                Out folder path is mendatory. Default is "data" folder.
 
 Required arguments:
-    --popul  <CEU TSI FIN GBR IBS ...>
-             An argument for the "--ldlink ddown". One or more population option have to be included.
-    --r2     An argument for the "--ldlink filter". Set a criteria for r2 over.
-    --dprime An argument for the "--ldlink filter". Set a criteria for dprime over.
-```
+    --popul     <CEU TSI FIN GBR IBS ...>
+                An argument for the "--ldlink ddown". One or more population option have to be included.
+    --r2        An argument for the "--ldlink filter". Set a criteria for r2 over.
+    --dprime    An argument for the "--ldlink filter". Set a criteria for dprime over.
 
+Optional argument:
+    --mirror    An argument for the "--ldlink filter". Set a biomaRt host server.
+```
 
 
 ## Function: --dbdown
@@ -152,28 +156,43 @@ Function-specific arguments:
 
 
 
-## Function: --bedtools
+## Function: --utils
 
-Source: `src/bedtools.r`
+Source: `src/utils.r`
 
 ```bash
-bedtools, v2020-07-22
-This is a function call for generating bedtools command.
+utils, v2020-08-01
+This is a function call for utils such as generating bedtools command.
 
 Usage:
-    Rscript postgwas-exe.r --bedtools bash --base <base file> --out <out folder>
+    Rscript postgwas-exe.r --utils genetraits --gwas <gwas file> --phewas <phewas file> --out <out folder>
+    Rscript postgwas-exe.r --utils gene --base <base file> --trait <trait file> --out <out folder>
+    Rscript postgwas-exe.r --utils bash --base <base file> --ann <anntation folder> --out <out folder>
 
 
 Function:
-    bash    Generating bash command scripts to run bedtools
+    genetraits  Preparing GWAS and PheWAS traits as rsid-trait-gene relationships.
+    gene        Finding traits and their risk SNPs from input gene list.
+    bash        Generating bash command scripts to run bedtools.
 
 Global arguments:
-    --base  <base file path>
-            Mendatory. For bash function.
-    --out   <out folder path>
-            Mendatory. For bash function.
-```
+    --base      <base file path>
+                Mendatory. For bash function.
+    --out       <out folder path>
+                Mendatory. For bash function.
 
+Required arguments:
+    --ann       <Functional annotation folder path>
+                Mendatory. For bash function.
+    --gwas      <GWAS file path>
+                Mendatory. For genetraits function.
+    --phewas    <PheWAS file path>
+                Mendatory. For genetraits function.
+    --age       <age-related traits meta file path>
+                Mendatory. For genetraits function.
+    --trait     <Trait file path>
+                Mendatory. For gene function.
+```
 
 
 ## Function: --dbfilt
@@ -189,6 +208,9 @@ Usage:
     Rscript postgwas-exe.r --dbfilt roadmap --base <base file(s)> --out <out folder> --enh TRUE
     Rscript postgwas-exe.r --dbfilt roadmap --base <base file(s)> --out <out folder> --enh FALSE
     Rscript postgwas-exe.r --dbfilt roadmap --base <base file(s)> --out <out folder> --enh TRUE --sep TRUE
+    ...
+    Rscript postgwas-exe.r --dbfilt gtex_ovl --base <base file> --gtex <GTEx RDS file> --out <out folder>
+    Rscript postgwas-exe.r --dbfilt gtex_ovl --base <base file> --gtex <GTEx RDS file> --out <out folder> --tissue <optional:GTEx tissue name>
 
 
 Functions:
@@ -230,7 +252,7 @@ Required arguments:
                 If input as "tags", This option allows to generate seperated output files by the tags.
     --pval      <p-value threshold>
                 A required argument for the "gtex" function to filter significant eQTLs.
-    --gtex      <Filtered GTEx RDS file path>
+    --gtex      <Filtered GTEx RDS or SQL DB file path>
                 A required argument for the "gtex_ovl" function to overlap GWAS SNPs with GTEx data.
     --tissue    <GTEx tissue name>
                 An optional argument for the "gtex_ovl" function to filter a specific tissue.
@@ -240,16 +262,16 @@ Required arguments:
 ```
 
 
-
 ## Function: --dbvenn
 
 Source: `src/db_venn.r`
 
 ```bash
-db_venn, v2020-07-22
+db_venn, v2020-08-13
 This is a function call for venn analysis of filtered DB data.
 
-Usage: Rscript postgwas-exe.r --dbvenn <function> --base <base files> --out <out folder> --fig <figure out folder>
+Usage:
+	Rscript postgwas-exe.r --dbvenn summ --base <base files> --out <out folder> --fig <figure out folder> --subdir TRUE --uni_save TRUE
 
 Functions:
 	venn        Venn analysis of rsids.

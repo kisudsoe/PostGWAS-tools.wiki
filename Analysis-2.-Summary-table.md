@@ -7,7 +7,7 @@ docker run --rm -v "your\project\folder\path:/data" ^
   kisudsoe/postgwas /bin/sh -c "cp /summ-analysis.sh /data"
 ```
 
-Edit the `summ-analysis.sh` file. For example:
+Edit the `summ-analysis.sh` file for your analysis. For example:
 
 * `ANN_GWAS` = Put path of entry 3 file here
 * `ANN_GTEX` = Put path of result from analysis 1 here

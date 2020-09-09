@@ -9,8 +9,8 @@ docker run --rm -v "your\project\folder\path:/data" ^
 
 Edit the `summ-analysis.sh` file for your analysis. For example:
 
-* `ANN_GWAS` = Put path of entry 3 file here
-* `ANN_GTEX` = Put path of result from analysis 1 here
+* `ANN_GWAS` = Put file path achieved from `entry 3` step here
+* `ANN_GTEX` = Put file path achieved from `analysis 1` step here
 
 ```bash
 WORK_DIR="/data/20.08-PHD3"

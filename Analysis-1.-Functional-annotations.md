@@ -8,7 +8,9 @@ docker run --rm -v "your\project\folder\path:/data" ^
 ```
 
 Edit the `ann-analysis.sh` file contents for your analysis.
+
 `NOTE` Please put SH_FILE name as composed by prefix **dist_** + subdir name of your `WORK_DIR` + ***.sh*
+
 For example:
 
 ```bash

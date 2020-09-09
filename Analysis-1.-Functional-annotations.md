@@ -7,7 +7,7 @@ docker run --rm -v "your\project\folder\path:/data" ^
   kisudsoe/postgwas /bin/sh -c "cp /ann-analysis.sh /data"
 ```
 
-Set up the `ann-analysis.sh` file. For example:
+Edit the `ann-analysis.sh` file contents for your analysis. For example:
 
 ```bash
 WORK_DIR="/data/20.08-PHD3"

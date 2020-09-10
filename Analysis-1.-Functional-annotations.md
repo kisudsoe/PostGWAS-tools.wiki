@@ -17,12 +17,10 @@ For example:
 WORK_DIR="/data/20.08-PHD3"
 BASE_BED=$WORK_DIR"/gwas_biomart_1569.bed"
 SH_FILE="dist_20.08-PHD3.sh"
-
 ANN_PATH="/data/db_gwas"
+
 ROAD_FILE=$ANN_PATH"/roadmap_meta.tsv"
 REG_DIR=$ANN_PATH"/regulome"
-LNC_DIR=$ANN_PATH"/lncrna"
-GTEX_RDS=$ANN_PATH"/db_gwas.db"
 ```
 
 Run `ann-analysis.sh` file to get Get union lits:

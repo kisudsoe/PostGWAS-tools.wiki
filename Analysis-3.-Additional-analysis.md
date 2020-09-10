@@ -36,7 +36,7 @@ Prepare GWAS file `20.08-PHD3_1569.gwas` by following below format:
 chr1   10000  rs100
 ```
 
-Prepare bash file `20.08-PHD3.sh` to run SNPsea.
+Edit bash file `20.08-PHD3.sh` and change proper name. For example:
 
 ```bash
 #!/usr/bin/env bash

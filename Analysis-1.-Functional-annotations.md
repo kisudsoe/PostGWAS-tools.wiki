@@ -9,7 +9,7 @@ docker run --rm -v "your\project\folder\path:/data" ^
 
 Edit the `ann-analysis.sh` file contents for your analysis.
 
-* The input BASE_BED file has to be sorted by variant positions.
+* The input `BASE_BED` file has to be sorted by variant positions.
 * `SH_FILE` = prefix "dist_" + subdir name of your `WORK_DIR` + ".sh"
 
 For example:

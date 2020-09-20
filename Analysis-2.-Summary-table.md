@@ -24,6 +24,9 @@ Run `summ-analysis.sh` file:
 docker run --rm -v "your\project\folder\path:/data" \
   kisudsoe/postgwas /bin/sh -c "bash /data/summ-20.08-PHD3.sh"
 ```
+
+Check result and log file.
+
 ```
 ** Run function: db_venn.r/summ_ann... ready
 58 Files/folders input.

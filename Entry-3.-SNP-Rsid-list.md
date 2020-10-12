@@ -36,8 +36,7 @@ Job done: 2020-08-12 17:09:03 for 47.9 sec
 Using the downloaded GWAS Catalog file, SNPs are needed to filter by the P-value criteria.
 
 ```CMD
-docker run --rm -v "your\project\folder\path:/data" ^
-  kisudsoe/postgwas /bin/sh -c ^
+docker run --rm -v "your\project\folder\path:/data" kisudsoe/postgwas ^
   Rscript postgwas-exe.r ^
   --gwas filter ^
   --base db_gwas/EFO0001359_2020-02-19.tsv ^
@@ -152,8 +151,8 @@ Write file: /data/20.08-Preterm_birth/gwas_biomart_2613.tsv
 `NOTE` Before you run this function, you should fill the `NA` coordinates in hg19 columns as much as you can.
 
 ```CMD
-docker run --rm -v "your\project\folder\path:/data" ^
-  kisudsoe/postgwas Rscript postgwas-exe.r ^
+docker run --rm -v "your\project\folder\path:/data" kisudsoe/postgwas ^
+  Rscript postgwas-exe.r ^
   --ldlink  bed ^
   --base    /data/20.08-Preterm_birth/gwas_biomart_ld_2613.tsv ^
   --out     /data/20.08-Preterm_birth

@@ -75,7 +75,11 @@ Select populations from 7 studies of 3 traits
 6. **Zhang G (28877031)**: European
 7. **Zhang H (25599974)**: European, African American, Hispanic
 
-Download from LDlink DB by calculating with AMR, EUR populations
+Download from LDlink DB by calculating with AMR, EUR populations.
+
+`NOTE` LDlink downloading takes a long time. If your query number is over 200, please split the query and submit separately.
+
+`NOTE` If you get "error: Concurrent API requests restricted", please hold a moment (10 min ~ 1 hr), and try again.
 
 ```CMD
 # To avoid invalid cross-device link error...

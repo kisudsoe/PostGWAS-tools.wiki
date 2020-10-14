@@ -81,6 +81,8 @@ Download from LDlink DB by calculating with AMR, EUR populations.
 
 `NOTE` If you get "error: Concurrent API requests restricted", please hold a moment (10 min ~ 1 hr), and try again.
 
+`NOTE` You have to be sure one Rsid at one row. For example, `rs123; rs456; rs789` have to be split into three different rows.
+
 ```CMD
 # To avoid invalid cross-device link error...
 docker run --rm -v "your\project\folder\path:/data" ^

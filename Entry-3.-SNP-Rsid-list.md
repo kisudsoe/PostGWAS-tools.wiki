@@ -104,6 +104,10 @@ Job done: 2020-08-12 19:23:05 for 25.3 min
 
 Filtering LD data by R2 >0.6
 
+`NOTE` If you got an error from Ensembl biomaRt annotation, you can disable the option by using `--srch_bio FALSE`. The default is TRUE.
+
+`NOTE` If you don't need LD block calculation, you can disable the option by using `--blk_idx FALSE`. The default is TRUE.
+
 ```CMD
 docker run --rm -v "your\project\folder\path:/data" ^
   kisudsoe/postgwas Rscript postgwas-exe.r ^

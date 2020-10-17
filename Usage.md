@@ -79,7 +79,7 @@ Required arguments:
 Source: `src/gwas_ldlink.r`
 
 ```bash
-gwas_ldlink, v2020-06-26
+gwas_ldlink, v2020-10-16
 This is a function for LDlink data.
 
 Usage:
@@ -111,6 +111,8 @@ Required arguments:
 
 Optional argument:
     --mirror    An argument for the "--ldlink filter". Set a biomaRt host server.
+    --blk_idx   An argument for the "--ldlink filter". Add LD block calculation by TRUE.
+    --srch_bio  An argument for the "--ldlink filter". Add Ensembl biomaRt annotation by TRUE.
 ```
 
 

@@ -22,7 +22,7 @@ Run `summ-analysis.sh` file:
 
 ```bash
 docker run --rm -v "your\project\folder\path:/data" \
-  kisudsoe/postgwas /bin/sh -c "bash /data/summ-20.08-PHD3.sh"
+  kisudsoe/postgwas /bin/sh -c "bash /data/summ-analysis.sh"
 ```
 
 Check result and log file.
@@ -66,29 +66,29 @@ Returned union list dim = [1] 1506   62
 ENCODE dim = [1] 2574   13
 Merge dim = [1] 1192   61
 Extract snp-tfbs pair = [1] 195   2
-Write a CSV file: /data/20.08-PHD3/summary_encode.csv
+Write a TSV file: /data/20.08-PHD3/summary_encode.tsv
 
 Nearest gene dim = [1] 1747    9
 Search biomaRt... 77.. parsing.. 69.. done
 Sub-merge = [1] 1747    5
 Extract snp-gene pair = [1] 1569    2
 Merge dim = [1] 1747   63
-Write a CSV file: /data/20.08-PHD3/summary_nearest.csv
+Write a TSV file: /data/20.08-PHD3/summary_nearest.tsv
 
 GTEx dim = [1] 43236     7
 Search biomaRt... 60.. parsing.. 59.. done
 Merge dim = [1] 43236    67
 Extract snp-eGene pair = [1] 1159    2
-Write a CSV file: /data/20.08-PHD3/summary_gtex.csv
+Write a TSV file: /data/20.08-PHD3/summary_gtex.tsv
 
 GWAS dim = [1] 1569    8
 Merge dim = [1] 1569   69
-Write a CSV file: /data/20.08-PHD3/summary_gwas.csv
+Write a TSV file: /data/20.08-PHD3/summary_gwas.tsv
 
 Job done: 2020-08-21 02:35:36 for 26.6 sec
 ```
 
-From the result csv file, you can make a heatmap plot like below:
+From the result tsv file, you can make a heatmap plot like below:
 
 ![Annotation heatmap](https://github.com/kisudsoe/PostGWAS-tools/blob/master/img/Fig%204a.%20Annotation%20result.png)
 

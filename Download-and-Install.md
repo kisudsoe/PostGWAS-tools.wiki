@@ -41,7 +41,7 @@ sudo service docker start
 docker pull kisudsoe/postgwas:latest
 ```
 
-## In Windows:
+## In Windows/Mac:
 
 Download `db_gwas.zip`: DB files from google drive share point:
 

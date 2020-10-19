@@ -21,7 +21,7 @@ ANN_GTEX=$WORK_DIR"/gtex_signif_1159.tsv"
 Run `summ-analysis.sh` file:
 
 ```bash
-docker run --rm -v "your\project\folder\path:/data" \
+docker run --rm -v "your\project\folder\path:/data" ^
   kisudsoe/postgwas /bin/sh -c "bash /data/summ-analysis.sh"
 ```
 

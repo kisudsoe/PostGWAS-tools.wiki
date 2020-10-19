@@ -1,4 +1,4 @@
-# Install Docker
+# 1. Install Docker
 
 * [Docker for Windows Pro/Mac OS/Linux](https://docs.docker.com/get-docker/)
 * [Docker toolbox for Windows Home](https://docs.docker.com/toolbox/toolbox_install_windows/)
@@ -35,13 +35,14 @@ sudo service docker start
 ```
 
 
-# Download Docker image
+# 2. Download Docker image
 
 ```Bash
 docker pull kisudsoe/postgwas:latest
 ```
 
-# Download database files
+
+# 3. Download database files
 
 ## In Windows/Mac:
 

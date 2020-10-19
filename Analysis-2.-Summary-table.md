@@ -111,9 +111,9 @@ Figure draw: /data/20.08-PHD3/venn_snp_encode_tfbs_195_snp_roadmap_enh_merge_245
 ![Enh-Tfbs](https://github.com/kisudsoe/PostGWAS-tools/blob/master/img/Fig%204b.%20Enh-Tfbs.png)
 
 
-Generate Enhancer SNPs BED file.
+Manually generate Roadmap Enhancer & Encode TFBS overlapped SNPs BED file.
 
-Enhancer SNPs & RegulomeDB & GTEx eQTLs
+Then, Run below code to generate Venn diagram for SNPs from Enhancer-TFBS / RegulomeDB / GTEx eQTLs.
 
 ```CMD
 docker run --rm ^

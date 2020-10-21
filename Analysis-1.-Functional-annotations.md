@@ -37,6 +37,8 @@ From the generated log files `log_*.txt`, you can make a summary figure like thi
 
 ![Summary](https://github.com/kisudsoe/PostGWAS-tools/blob/master/img/Fig%203.%20New%20summary.png)
 
+![Summary2](https://github.com/kisudsoe/PostGWAS-tools/blob/master/img/Fig%203-1.%20New%20summary%202.png)
+
 
 Move to [[Analysis 2. Summary table]].
 

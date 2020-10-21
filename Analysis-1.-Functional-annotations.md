@@ -35,7 +35,11 @@ docker run --rm -v "your\project\folder\path:/data" ^
 
 From the generated log files `log_*.txt`, you can make a summary figure like this (Venn diagram and SNPsea results will generate at [[Analysis 2. Summary table]] and [[Analysis 3. Additional analysis]], respectively):
 
+Summary diagram example 1:
+
 ![Summary](https://github.com/kisudsoe/PostGWAS-tools/blob/master/img/Fig%203.%20New%20summary.png)
+
+Summary diagram example 2:
 
 ![Summary2](https://github.com/kisudsoe/PostGWAS-tools/blob/master/img/Fig%203-1.%20New%20summary%202.png)
 

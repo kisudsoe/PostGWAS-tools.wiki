@@ -147,7 +147,7 @@ Job done: 2020-03-03 22:04:51 for 3.1 min
 
 The ENCODE ChIP-seq for regulatory transcription factor binding site (Reg-TFBS) cluster data can downloaded wgEncodeRegTfbsClusteredV3 data from [UCSC FTP](http://hgdownload.cse.ucsc.edu/goldenpath/hg19/encodeDCC/wgEncodeRegTfbsClustered/) (68 MB) or [bioconductor data ("wgEncodeTfbsV3")](https://www.bioconductor.org/packages/devel/bioc/vignettes/ChIPpeakAnno/inst/doc/ChIPpeakAnno.html).
 
-Downloading `wgEncodeRegTfbsClusteredV3.bed.gz` file (81 MB) which is regulatory transcription factor binding site (Reg-TFBS) cluster data from ENCODE.
+Downloading `wgEncodeRegTfbsClusteredV3.bed.gz` file (81 MB) which is regulatory transcription factor binding site (Reg-TFBS) cluster data measuring ChIP-seq of 161 TFs by ENCODE project.
 
 ```CMD
 Rscript postgwas-exe.r ^

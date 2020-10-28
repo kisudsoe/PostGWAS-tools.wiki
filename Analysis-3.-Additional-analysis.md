@@ -142,4 +142,4 @@ LocusZoom, Ref: http://locuszoom.org/
 
 GWAS Catalog, Ref: https://www.ebi.ac.uk/gwas/variants/rs75418188
 
-UCSC browser hg18
+UCSC browser hg18 - Hapmap project

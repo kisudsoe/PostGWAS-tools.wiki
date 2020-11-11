@@ -6,8 +6,8 @@
 
 # 1. Getting started
 
-* [[Entry 1. Gene list]]
-* [[Entry 2. GWAS Catalog Trait]]
+* [[Entry 1 (Option 1). GWAS Catalog Trait]]
+* [[Entry 1 (Option 2). Gene list]]
 * [[Entry 3. SNP Rsid list]]
 
 # 2. Running analysis

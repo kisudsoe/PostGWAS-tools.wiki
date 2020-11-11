@@ -43,4 +43,4 @@ docker run --rm -v "your\project\folder\path:/data" ^
   --out  /data/20.08-Preterm_birth/gwascatalog
 ```
 
-Move to [[Entry 3. SNP Rsid list]]
+Move to [[Entry - SNP Rsid list]]

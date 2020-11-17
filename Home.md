@@ -26,9 +26,9 @@ See details in [[Usage]] page.
 
 # 1. Getting started
 
-* [[Entry 1. Gene list]]
-* [[Entry 2. GWAS Catalog Trait]]
-* [[Entry 3. SNP Rsid list]]
+* [[Option 1. GWAS Catalog Trait]]
+* [[Option 2. Gene list]]
+* [[Entry - SNP Rsid list]]
 
 # 2. Running analysis
 

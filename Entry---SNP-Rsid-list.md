@@ -84,12 +84,13 @@ Download from LDlink DB by calculating with AMR, EUR populations.
 `NOTE` The query have to have three columns: 'Rsid', 'Pops', and 'File'.
 
 ```
-Rsid	Pops	File
-rs10014469	EUR	rs10014469 EUR.txt
-rs10043829	EUR	rs10043829 EUR.txt
-rs10044001	EUR	rs10044001 EUR.txt
-
+Rsid        Pops     File
+rs10014469  EUR      rs10014469 EUR.txt
+rs10043829  EUR AFR  rs10043829 EUR AFR.txt
+rs10044001  EUR      rs10044001 EUR.txt
 ```
+
+
 
 ```CMD
 # To avoid invalid cross-device link error...

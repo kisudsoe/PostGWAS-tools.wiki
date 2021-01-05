@@ -81,13 +81,21 @@ Download from LDlink DB by calculating with AMR, EUR populations.
 
 `NOTE` If you get "error: Concurrent API requests restricted", please hold a moment (10 min ~ 1 hr), and try again.
 
-`NOTE` You have to be sure one Rsid at one row. For example, `rs123; rs456; rs789` have to be split into three different rows.
+`NOTE` The query have to have three columns: 'Rsid', 'Pops', and 'File'.
+
+```
+Rsid	Pops	File
+rs10014469	EUR	rs10014469 EUR.txt
+rs10043829	EUR	rs10043829 EUR.txt
+rs10044001	EUR	rs10044001 EUR.txt
+
+```
 
 ```CMD
 # To avoid invalid cross-device link error...
 docker run --rm -v "your\project\folder\path:/data" ^
   kisudsoe/postgwas /bin/sh -c ^
-  "mkdir /data/20.08-Preterm_birth/ldlink && Rscript postgwas-exe.r --ldlink down --base /data/20.08-Preterm_birth/gwas_biomart_132.tsv --out /ldlink --popul AMR EUR --token [your token]"
+  "mkdir /data/20.08-Preterm_birth/ldlink && Rscript postgwas-exe.r --ldlink down --base /data/20.08-Preterm_birth/gwas_biomart_132.tsv --out /ldlink --token [your token]"
 ```
 ```
 ** Run function ldlink_down... ready

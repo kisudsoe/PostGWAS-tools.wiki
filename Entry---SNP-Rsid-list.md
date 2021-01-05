@@ -90,7 +90,7 @@ rs10043829  EUR AFR  rs10043829 EUR AFR.txt
 rs10044001  EUR      rs10044001 EUR.txt
 ```
 
-
+Run `--ldlink down` function for downloading ld linked proxy snps.
 
 ```CMD
 # To avoid invalid cross-device link error...

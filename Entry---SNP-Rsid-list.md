@@ -57,7 +57,7 @@ To expand the seed SNPs to the neighbor SNPs within the LD block, LS associated 
 
 `NOTE` 1000 Genome project populations:
 
-| Population            | Subpopulations              |
+| Population (ALL)            | Subpopulations              |
 | --------------------- | --------------------------- |
 | AFR African           | YRI LWK GWD MSL ESN ASW ACB |
 | AMR Ad Mixed American | MXL PUR CLM PEL             |

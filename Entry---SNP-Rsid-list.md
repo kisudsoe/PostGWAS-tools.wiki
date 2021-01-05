@@ -96,7 +96,7 @@ Run `--ldlink down` function for downloading ld linked proxy snps.
 # To avoid invalid cross-device link error...
 docker run --rm -v "your\project\folder\path:/data" ^
   kisudsoe/postgwas /bin/sh -c ^
-  "mkdir /data/20.08-Preterm_birth/ldlink && Rscript postgwas-exe.r --ldlink down --base /data/20.08-Preterm_birth/gwas_biomart_132.tsv --out /ldlink --token [your token]"
+  "mkdir /data/20.08-Preterm_birth/ldlink && Rscript postgwas-exe.r --ldlink down --base /data/20.08-Preterm_birth/gwas_biomart_132.tsv --out /data/ldlink --token [your token]"
 ```
 ```
 ** Run function ldlink_down... ready

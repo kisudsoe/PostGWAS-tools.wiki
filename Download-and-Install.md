@@ -2,24 +2,6 @@
 
 * [Docker for Windows/Mac OS/Linux](https://docs.docker.com/get-docker/)
 
-## Setting a Share folder for Docker toolbox
-
-`ISSUE` Docker toolbox - Mount local volume to container, Ref: https://headsigned.com/posts/mounting-docker-volumes-with-docker-toolbox-for-windows/
-
-In Oracle VM Virtual Box Manager -> Settings (default machine) -> Shared Folders -> Add new shared folder.
-
-* Don't forget to check `Auto-mount` and `Make Permanent` options
-
-Example: Transient Folders `c:\your\project\folder\path` path named as `project`
-
-```CMD
-docker-machine restart # Run first time only
-
-docker run -it -v "/project:/data" ^
-  kisudsoe/postgwas:latest /bin/bash
-```
-
-
 ## Check Docker version
 
 ```bash

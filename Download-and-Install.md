@@ -1,7 +1,6 @@
 # 1. Install Docker
 
-* [Docker for Windows Pro/Mac OS/Linux](https://docs.docker.com/get-docker/)
-* [Docker toolbox for Windows Home](https://docs.docker.com/toolbox/toolbox_install_windows/)
+* [Docker for Windows/Mac OS/Linux](https://docs.docker.com/get-docker/)
 
 ## Setting a Share folder for Docker toolbox
 

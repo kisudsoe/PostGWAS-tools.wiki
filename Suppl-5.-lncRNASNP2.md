@@ -6,7 +6,7 @@ docker run --rm -v "your\project\folder\path:/data" ^
   --dbfilt  lnc_ovl ^
   --base    /data/20.08-Preterm_birth/gwas_hg19_biomart_2613.bed ^
   --out     /data/20.08-Preterm_birth ^
-  --lncrna  /data/db_gwas/lncrna
+  --lncrna  /data/db_gwas/db_gwas.db
 ```
 ```
 ** Run function: db_filter.r/lncrna_overlap... Ready

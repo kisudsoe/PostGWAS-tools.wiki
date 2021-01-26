@@ -81,10 +81,10 @@ Download from LDlink DB by calculating with AMR, EUR populations.
 
 `NOTE` If you get "error: Concurrent API requests restricted", please hold a moment (10 min ~ 1 hr), and try again.
 
-`NOTE` The query have to have three columns: 'Rsid', 'Pops', and 'File'.
+`NOTE` The query have to have three columns: 'Rsid', 'Pops', and 'File'. And save as `Tab` delimited text format.
 
 ```
-Rsid        Pops     File
+<Rsid>      <Pops>   <File>
 rs10014469  EUR      rs10014469 EUR.txt
 rs10043829  EUR AFR  rs10043829 EUR AFR.txt
 rs10044001  EUR      rs10044001 EUR.txt

@@ -1,6 +1,6 @@
 # 1. Install Docker
 
-* [Docker for Windows/Mac OS/Linux](https://docs.docker.com/get-docker/)
+* [Docker desktop for Windows/Mac OS/Linux](https://docs.docker.com/get-docker/)
 
 ## Check Docker version
 

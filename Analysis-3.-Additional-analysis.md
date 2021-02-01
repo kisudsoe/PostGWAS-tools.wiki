@@ -10,6 +10,7 @@ Through using SNP-nexus, you can get the CDS mutation information and so on.
 # Ensembl Variant Effect Predictor (VEP)
 
 Ref (hg19): http://grch37.ensembl.org/Homo_sapiens/Tools/VEP?db=core
+
 Identifiers: https://useast.ensembl.org/info/genome/variation/prediction/predicted_data.html#consequence_type_table
 
 Through Ensembl VEP, you can get various mutation residing information.

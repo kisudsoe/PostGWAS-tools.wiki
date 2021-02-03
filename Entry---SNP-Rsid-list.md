@@ -55,7 +55,7 @@ Write gwas filter:      /data/project /gwas_5e-08_152.tsv
 
 To expand the seed SNPs to the neighbor SNPs within the LD block, LD associated SNPs from the seed SNPs are downloaded from the LDlink DB (Machiela et al, 2015, Bioinformatics, pmid 26139635).
 
-`NOTE` 1000 Genome project populations:
+`NOTE` 1000 Genome project populations: See details at https://www.internationalgenome.org/category/population/
 
 | Population (ALL)            | Subpopulations              |
 | --------------------- | --------------------------- |

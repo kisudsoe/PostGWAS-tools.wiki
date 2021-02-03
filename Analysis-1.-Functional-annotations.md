@@ -24,7 +24,7 @@ ROAD_FILE=$ANN_PATH"/roadmap_meta.tsv"
 REG_DIR=$ANN_PATH"/regulome"
 ```
 
-Run `ann-analysis.sh` file to get Get union lits:
+Run `ann-analysis.sh` file to get union lits:
 
 `NOTE` Don't change your project folder path as '/data' part to other names.
 

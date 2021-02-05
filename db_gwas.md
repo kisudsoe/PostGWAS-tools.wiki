@@ -166,6 +166,28 @@ db_gwas/encode/wgEncodeRegTfbsClusteredWithCellsV3.bed.gz
 Job done: 2021-02-05 17:20:46 for 7.4 sec
 ```
 
+## Split ENCODE BED files by cells
+
+To prepare a dataset for enrichment analysis, the downloaded ENCODE TFBS BED file is needed to be splited.
+
+```bash
+Rscript src/enrich.r --splittfbs \
+    --tfbs db_gwas/wgEncodeRegTfbsClusteredWithCellsV3.bed \
+    --out db_gwas/encode_bed
+```
+```
+** Run split_tfbs function in enrich.r **
+
+* ENCODE TFBS table = [1] 4380443       6
+* 91 unique cell types are found.
+
+1 A549: 380569 regions, filtering [..........] row = 380569, TFs = 24. Save: db/tfbs_cell/A549.bed; Job process: 2.7 min
+2 AG04449:      49378 regions, filtering [..........] row = 49378, TFs = 1. Save: db/tfbs_cell/AG04449.bed; Job process: 23.2 sec
+...
+90 WERI-Rb-1:   49892 regions, filtering [..........] row = 49892, TFs = 1. Save: db/tfbs_cell/WERI-Rb-1.bed; Job process: 30.4 sec
+91 WI-38:       31216 regions, filtering [..........] row = 31216, TFs = 1. Save: db/tfbs_cell/WI-38.bed; Job process: 20.9 sec
+```
+
 
 # RegulomeDB
 

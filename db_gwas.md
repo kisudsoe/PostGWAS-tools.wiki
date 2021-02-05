@@ -8,10 +8,10 @@ The [RoadMAP project](https://egg2.wustl.edu/roadmap/web_portal/imputed.html) pr
 
 Downloading the [127 cell type](https://github.com/mdozmorov/genomerunner_web/wiki/Roadmap-cell-types)-specific Roadmap **ChmmModels** BED files (**hg19**) to designated out folder. This process takes about ~35 min depending on your internet speed.
 
-```CMD
+```bash
 # Downloading roadmap data takes ~35 min
-Rscript postgwas-exe.r ^
-  --dbdown roadmap ^
+Rscript postgwas-exe.r \
+  --dbdown roadmap \
   --out db_gwas/roadmap
 ```
 ```
@@ -36,11 +36,11 @@ Filtering the Roadmap data by "Enhancers" (e.g., 13_EnhA1, 14_EnhA2, 15_EnhAF, 1
 
 The roadmap annotation code information is [here](https://egg2.wustl.edu/roadmap/web_portal/imputed.html).
 
-```CMD
-Rscript postgwas-exe.r ^
-  --dbfilt roadmap ^
-  --base db_gwas/roadmap ^
-  --out db_gwas ^
+```bash
+Rscript postgwas-exe.r \
+  --dbfilt roadmap \
+  --base db_gwas/roadmap \
+  --out db_gwas \
   --enh TRUE
 ```
 ```
@@ -72,10 +72,10 @@ Job done: 2020-02-27 23:57:08 for 2.5 min
 
 ## Enhancer total
 
-```CMD
-Rscript postgwas-exe.r ^
-  --dbfilt	 roadmap ^
-  --base	 db_gwas/roadmap ^
+```bash
+Rscript postgwas-exe.r \
+  --dbfilt	 roadmap \
+  --base	 db_gwas/roadmap \
   --out		 db_gwas
 ```
 ```
@@ -111,12 +111,12 @@ Job done: 2020-04-11 19:17:57 for 6 min
 
 ## Enhancer in each cell type
 
-```CMD
-Rscript postgwas-exe.r ^
-  --dbfilt roadmap ^
-  --base db_gwas/roadmap ^
-  --out  db_gwas/roadmap_enh ^
-  --enh  TRUE ^
+```bash
+Rscript postgwas-exe.r \
+  --dbfilt roadmap \
+  --base db_gwas/roadmap \
+  --out  db_gwas/roadmap_enh \
+  --enh  TRUE \
   --sep  TRUE
 ```
 ```
@@ -145,24 +145,25 @@ Job done: 2020-03-03 22:04:51 for 3.1 min
 
 # ENCODE Tfbs
 
-The ENCODE ChIP-seq for regulatory transcription factor binding site (Reg-TFBS) cluster data can downloaded wgEncodeRegTfbsClusteredV3 data from [UCSC FTP](http://hgdownload.cse.ucsc.edu/goldenpath/hg19/encodeDCC/wgEncodeRegTfbsClustered/) (68 MB) or [bioconductor data ("wgEncodeTfbsV3")](https://www.bioconductor.org/packages/devel/bioc/vignettes/ChIPpeakAnno/inst/doc/ChIPpeakAnno.html).
+The ENCODE ChIP-seq for regulatory transcription factor binding site (Reg-TFBS) cluster data can be downloaded with `wgEncodeRegTfbsClusteredWithCellsV3.bed` file from [UCSC FTP](http://hgdownload.cse.ucsc.edu/goldenpath/hg19/encodeDCC/wgEncodeRegTfbsClustered/) (68 MB) or [bioconductor data ("wgEncodeTfbsV3")](https://www.bioconductor.org/packages/devel/bioc/vignettes/ChIPpeakAnno/inst/doc/ChIPpeakAnno.html).
 
-Downloading `wgEncodeRegTfbsClusteredV3.bed.gz` file (81 MB) which is regulatory transcription factor binding site (Reg-TFBS) cluster data measuring ChIP-seq of 161 TFs by ENCODE project.
+Downloading `wgEncodeRegTfbsClusteredWithCellsV3.bed.gz` file (50 MB) which is regulatory transcription factor binding site (Reg-TFBS) cluster data measuring ChIP-seq of 161 TFs by ENCODE project.
 
-```CMD
-Rscript postgwas-exe.r ^
-  --dbdown encode ^
+```bash
+Rscript postgwas-exe.r \
+  --dbdown encode \
   --out db_gwas/encode
 ```
 ```
 ** Run function: db_download.r/encode_down...
-Directory generated: db_gwas/encode
-trying URL 'http://hgdownload.cse.ucsc.edu/goldenpath/hg19/encodeDCC/wgEncodeRegTfbsClustered/wgEncodeRegTfbsClusteredV3.bed.gz'
-Content type 'application/x-gzip' length 84986946 bytes (81.0 MB)
-downloaded 81.0 MB
+  Directory generated: db_gwas/encode
+trying URL 'http://hgdownload.cse.ucsc.edu/goldenpath/hg19/encodeDCC/wgEncodeRegTfbsClustered/wgEncodeRegTfbsClusteredWithCellsV3.bed.gz'
+Content type 'application/x-gzip' length 52552678 bytes (50.1 MB)
+==================================================
+downloaded 50.1 MB
 
-db_gwas/encode/wgEncodeRegTfbsClusteredV3.bed.gz
-Job done: 2020-02-27 17:01:53 for 9.2 sec
+db_gwas/encode/wgEncodeRegTfbsClusteredWithCellsV3.bed.gz
+Job done: 2021-02-05 17:20:46 for 7.4 sec
 ```
 
 
@@ -180,9 +181,9 @@ Downloading files:
 * `RegulomeDB.dbSNP132.Category2.txt.gz` (39.3 MB)
 * (optional) total dataset `RegulomeDB.dbSNP141.txt.gz` (2.8 GB)
 
-```CMD
-Rscript postgwas-exe.r ^
-  --dbdown regulome ^
+```bash
+Rscript postgwas-exe.r \
+  --dbdown regulome \
   --out db_gwas/regulome
 ```
 ```
@@ -217,10 +218,10 @@ The [Genotype-Tissue Expression (GTEx)](https://gtexportal.org/home/) project is
 
 GTEx v8 includes 17,382 samples of 54 tissues from 948 donors. See [README_eQTL_v8.txt](https://storage.googleapis.com/gtex_analysis_v8/single_tissue_qtl_data/README_eQTL_v8.txt) for a description of GTEx file format. [GTEx download homepage link](https://gtexportal.org/home/datasets)
 
-```CMD
+```bash
 # Converting gtex data takes ~1 hr
-Rscript postgwas-exe.r ^
-  --dbdown gtex ^
+Rscript postgwas-exe.r \
+  --dbdown gtex \
   --out db_gwas/gtex
 ```
 ```
@@ -261,11 +262,11 @@ Job done: 2020-02-27 19:07:32 for 52.9 min
 
 [Nominal p-values](https://gtexportal.org/home/documentationPage) from GTEx data were generated for each variant-gene pair by testing the alternative hypothesis that the slope of a linear regression model between genotype and expression deviates from 0.
 
-```CMD
-Rscript postgwas-exe.r ^
-  --dbfilt gtex ^
-  --base db_gwas/gtex/Gtex_Analysis_v8_eQTL_rsid.rds ^
-  --out db_gwas ^
+```bash
+Rscript postgwas-exe.r \
+  --dbfilt gtex \
+  --base db_gwas/gtex/Gtex_Analysis_v8_eQTL_rsid.rds \
+  --out db_gwas \
   --pval 5e-8
 ```
 ```
@@ -324,9 +325,9 @@ Human SNPs located in long non-coding RNAs (lncRNAs) are archived in [lncRNASNP2
 * `lncrnas.txt.gz` - **lncRNA list** includes the list of human lncRNAs in lncRNASNP database.
 * `lncrna-diseases_experiment.txt.gz` - **Experimental validated lncRNA-associated diseases** includes all experiment validated lncRNA-associated diseases.
 
-```CMD
-Rscript postgwas-exe.r ^
-  --dbdown lncrna ^
+```bash
+Rscript postgwas-exe.r \
+  --dbdown lncrna \
   --out db_gwas/lncrna
 ```
 ```
@@ -405,10 +406,10 @@ dbDisconnect(conn)
 
 Downloading Ensembl gene coordinates through biomaRt (hg19)
 
-```CMD
-Rscript postgwas-exe.r ^
-  --dbdown gene ^
-  --out db_gwas ^
+```bash
+Rscript postgwas-exe.r \
+  --dbdown gene \
+  --out db_gwas \
   --hg hg19
 ```
 ```
@@ -495,10 +496,10 @@ For downloading hg19 gene body regions:
 
 Compiling promoter/gene/cds regions
 
-```CMD
-Rscript postgwas-exe.r ^
-  --dbfilt ucsc ^
-  --base db_gwas/ucsc_tbBrowser_ensGene_CDS_hg19.bed db_gwas/ucsc_tbBrowser_ensGene_wholeGene_hg19.bed db_gwas/ucsc_tbBrowser_ensGene_Up2K_hg19.bed ^
+```bash
+Rscript postgwas-exe.r \
+  --dbfilt ucsc \
+  --base db_gwas/ucsc_tbBrowser_ensGene_CDS_hg19.bed db_gwas/ucsc_tbBrowser_ensGene_wholeGene_hg19.bed db_gwas/ucsc_tbBrowser_ensGene_Up2K_hg19.bed \
   --out db_gwas
 ```
 ```

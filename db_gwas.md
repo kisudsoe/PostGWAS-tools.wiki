@@ -150,9 +150,10 @@ The ENCODE ChIP-seq for regulatory transcription factor binding site (Reg-TFBS) 
 Downloading `wgEncodeRegTfbsClusteredWithCellsV3.bed.gz` file (50 MB) which is regulatory transcription factor binding site (Reg-TFBS) cluster data measuring ChIP-seq of 161 TFs by ENCODE project.
 
 ```bash
-Rscript postgwas-exe.r \
-  --dbdown encode \
-  --out db_gwas/encode
+Rscript src/enrich.r --split_tfbs \
+    --tfbs db/wgEncodeRegTfbsClusteredWithCellsV3.bed \
+    --type bed \
+    --out db/tfbs_cell
 ```
 ```
 ** Run function: db_download.r/encode_down...

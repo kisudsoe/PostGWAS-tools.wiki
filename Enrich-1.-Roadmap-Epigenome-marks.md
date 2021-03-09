@@ -154,3 +154,70 @@ Job done: 2021-02-05 03:23:00 for 6 sec
 
 # Transcription factor analysis
 
+To identify T1D enriched TFs and their cell types, run the below command:
+
+```{bash}
+f=(gwas_biomart_5892.bed overlap-1_164.bed overlap-2_585.bed)
+
+for i in {0..2}
+do
+    printf "$i. Running ${f[i]}:"
+    Rscript src/enrich.r --roadmap_perm \
+        --gwas_snp data/input_bed/${f[i]} \
+        --f_roadmap db/encode_bed \
+        --db_source encode_bed \
+        --perm_n 1000 \
+        --out data/enrich \
+        > data/enrich/log_${f[i]}.txt
+    printf " done\n"
+done
+```
+```
+0. Running gwas_biomart_5892.bed:There were 50 or more warnings (use warnings() to see the first 50)
+   done
+1. Running overlap-1_164.bed:There were 50 or more warnings (use warnings() to see the first 50)
+   done
+2. Running overlap-2_585.bed:bash:There were 50 or more warnings (use warnings() to see the first 50)
+   done
+```
+
+To merge the ENCODE permutation test results, run the below command:
+
+```{bash}
+Rscript src/enrich.r --encode_tf_summ \
+    --encode_perm_results data/enrich \
+    --out data
+```
+```
+** Run conv_dicevcf2db function in enrich.r **
+
+* In data/enrich, 9 encode_bed files found.
+
+* Convert [...] merge = [1] 539  12
+* Write file: data/encode_tf_summ.tsv
+
+Job done: 2021-02-06 18:16:00 for 0.6 sec
+```
+
+Split the `encode_tfbs.tsv` file by cell types.
+
+```{bash}
+Rscript src/enrich.r --split_tfbs \
+    --tfbs data/encode_tfbs.tsv \
+    --type tsv \
+    --out data/encode_dist
+```
+```
+** Run split_tfbs function in enrich.r **
+
+* ENCODE TFBS table = [1] 7757   11
+* 90 unique cell types are found.
+
+1 A549: 593 regions, filtering [..........] row = 593, TFs = 24. Save: data/encode_dist/A549.tsv; Job process: 0.4 sec
+2 AG04449:      73 regions, filtering [..........] row = 73, TFs = 1. Save: data/encode_dist/AG04449.tsv; Job process: 0.1 sec
+...
+89 WERI-Rb-1:   69 regions, filtering [...........] row = 69, TFs = 1. Save: data/encode_dist/WERI-Rb-1.tsv; Job process: 0.1 sec
+90 WI-38:       42 regions, filtering [..........] row = 42, TFs = 1. Save: data/encode_dist/WI-38.tsv; Job process: 0.1 sec
+
+Job done: 2021-02-06 05:50:36 for 19.9 sec
+```

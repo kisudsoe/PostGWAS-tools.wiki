@@ -54,3 +54,103 @@ Job done: 2021-02-04 03:15:41 for 47.1 sec
 | 982 enhancer & TFBS SNPs               | 164 high-probability SNPs (overlap-1)                |
 | ![](https://github.com/kisudsoe/PostGWAS-tools/blob/master/img/roadmap_summ_enh_tfbs_982.png) | ![](https://github.com/kisudsoe/PostGWAS-tools/blob/master/img/roadmap_summ_overlap1_164.png)               |
 
+
+# Enrichment test for chromatin status
+
+To generate a summary table of Roadmap ChromHMM by SNPs, run the below command function by performing GSEA.
+
+**5,892 T1D candidate SNPs**
+
+```{bash}
+Rscript src/enrich.r --roadmap_perm \
+    --gwas_snp data/input_bed/gwas_biomart_5892.bed \
+    --f_roadmap db/roadmap_bed \
+    --db_source roadmap_bed \
+    --perm_n 1000 \
+    --out data/enrich
+```
+```
+** Run perm_test function in enrich.r **
+
+* Gwas snp = [1] 5892    4
+* 127 files were found from db/roadmap_bed.
+
+1 E001: 25 [.....] Job process: 7.7 min
+2 E002: 25 [.....] Job process: 7.1 min
+...
+126 E128: 25 [.....] Job process: 8.9 min
+127 E129: 25 [.....] Job process: 9.5 min
+
+* Write file: data/enrich/roadmap_bed-gwas_biomart_5892-permn_1000-zscore.tsv
+* Write file: data/enrich/roadmap_bed-gwas_biomart_5892-permn_1000-pval.tsv
+* Write file: data/enrich/roadmap_bed-gwas_biomart_5892-permn_1000-overlap.tsv
+  There were 50 or more warnings (use warnings() to see the first 50)
+
+Job done: 2021-02-04 22:39:17 for 18.5 hr
+```
+
+**164 high-probability SNPs (overlap-1)**
+
+```{bash}
+Rscript src/enrich.r --roadmap_perm \
+    --gwas_snp data/input_bed/overlap-1_164.bed \
+    --f_roadmap db/roadmap_bed \
+    --db_source roadmap_bed \
+    --perm_n 1000 \
+    --out fig
+```
+```
+** Run perm_test function in enrich.r **
+
+* Gwas snp = [1] 164   4
+* 127 files were found from db/roadmap_bed.
+
+1 E001: 25 [.....] Job process: 9.1 min
+2 E002: 25 [.....] Job process: 8.6 min
+...
+126 E128: 25 [.....] Job process: 7 min
+127 E129: 25 [.....] Job process: 7.5 min
+
+* Write file: data/enrich/roadmap_bed-overlap-1_164-permn_1000-zscore.tsv
+* Write file: data/enrich/roadmap_bed-overlap-1_164-permn_1000-pval.tsv
+* Write file: data/enrich/roadmap_bed-overlap-1_164-permn_1000-overlap.tsv
+  There were 50 or more warnings (use warnings() to see the first 50)
+
+Job done: 2021-02-04 22:59:05 for 18.3 hr
+```
+
+Draw a merged heatmap
+
+```{bash}
+Rscript src/enrich.r --heatmap \
+    --pm_data "data/enrich/roadmap_bed-gwas_biomart_5892-permn_1000-zscore.tsv, data/enrich/roadmap_bed-overlap-1_164-permn_1000-zscore.tsv" \
+    --meta db/roadmap_meta.tsv \
+    --out fig \
+    --range -4,4 \
+    --annot BLOOD,PANCREAS,THYMUS \
+    --file_ext png
+```
+```
+** Run draw_heatmap function in enrich.r **
+
+* Read 2 file(s):
+  1 roadmap_bed-gwas_biomart_5892-permn_1000-zscore.tsv;  -> Reorder rows by Status -> done
+  2 roadmap_bed-overlap-1_164-permn_1000-zscore.tsv;      -> Reorder rows by Status -> done
+
+* [Optional] Add meta-info. table = [1] 127   9
+  Reorder meta-info -> extract ha1-> extract ha2 -> done
+* Configuration for heatmap -> set file name -> done
+* Draw heatmap: 1 2 -> done
+
+Save as data/enrich/merged_2.png
+Warning message:
+Heatmap/annotation names are duplicated: Enrich. z-score
+
+Job done: 2021-02-05 03:23:00 for 6 sec
+```
+
+![](https://github.com/kisudsoe/PostGWAS-tools/blob/master/img/merged_2.png)
+
+
+# Transcription factor analysis
+

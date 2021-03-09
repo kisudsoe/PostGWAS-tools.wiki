@@ -1,6 +1,6 @@
 # PostGWAS-tools
 
-Last update: `9/8/2020`
+Last update: `3/9/2021`
 
 ![Work flow](https://github.com/kisudsoe/PostGWAS-tools/blob/master/img/Fig%201.%20workflow.png)
 
@@ -35,6 +35,10 @@ See details in [[Usage]] page.
 * [[Analysis 1. Functional annotations]]
 * [[Analysis 2. Summary table]]
 * [[Analysis 3. Additional analysis]]
+
+# 3. Enrichment analysis
+
+* [[Enrich 1. Roadmap Epigenome marks]]
 
 # Additional information
 

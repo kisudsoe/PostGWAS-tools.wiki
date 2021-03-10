@@ -1,11 +1,18 @@
-Annotating RegulomeDB evidences:
+# Run docker container
+
+Run the latest "kisudsoe/postgwas" docker container. You will work on this environment for this analysis.
 
 ```CMD
-docker run --rm -v "your\project\folder\path:/data" ^
-  kisudsoe/postgwas Rscript postgwas-exe.r ^
-  --dbfilt  regulome ^
-  --base    /data/20.08-Preterm_birth/gwas_hg19_biomart_2613.bed ^
-  --out     /data/20.08-Preterm_birth ^
+docker run -it -v "your\project\folder\path:/data" kisudsoe/postgwas
+```
+
+# Annotating RegulomeDB evidences:
+
+```CMD
+Rscript postgwas-exe.r \
+  --dbfilt  regulome \
+  --base    /data/20.08-Preterm_birth/gwas_hg19_biomart_2613.bed \
+  --out     /data/20.08-Preterm_birth \
   --regulm  /data/db_gwas/regulome
 ```
 ```

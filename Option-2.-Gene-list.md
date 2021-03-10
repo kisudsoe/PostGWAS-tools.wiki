@@ -1,3 +1,13 @@
+**This page is a draft version. We will update soon.**
+
+# Run docker container
+
+Run the latest "kisudsoe/postgwas" docker container. You will work on this environment for this analysis.
+
+```CMD
+docker run -it -v "your\project\folder\path:/data" kisudsoe/postgwas
+```
+
 # Search age-related gene
 
 Prepare input file `util-GTEx_age/20.08-PHD3/input_22.tsv`

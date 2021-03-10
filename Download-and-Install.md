@@ -29,17 +29,17 @@ docker pull kisudsoe/postgwas:latest
 
 Download `db_gwas.zip`: DB files from google drive share point.
 
-* [db_gwas.zip](https://drive.google.com/file/d/1D6CVKi7-83a-g6Gd8X0UhVrYHCcph-wl/view?usp=sharing): see details of [[db_gwas]]
+* [db_gwas.zip](https://drive.google.com/file/d/1zXA5oZ5FJus2SKATgQXMMrmAesfaaiyY/view?usp=sharing): see details of [[db_gwas]]
 * Uncompress and place the db files into your project folder.
 
 ## In Linux:
 
-Using pip gdown function, Ref: https://medium.com/@acpanjan/download-google-drive-files-using-wget-3c2c025a8b99
+Using pip gdown function, [See post](https://medium.com/@acpanjan/download-google-drive-files-using-wget-3c2c025a8b99)
 
 ```bash
 yum -y install python-pip
 pip install gdown --user
-gdown https://drive.google.com/uc?id=1D6CVKi7-83a-g6Gd8X0UhVrYHCcph-wl
+gdown https://drive.google.com/uc?id=1zXA5oZ5FJus2SKATgQXMMrmAesfaaiyY
 ```
 
 Unzip the file

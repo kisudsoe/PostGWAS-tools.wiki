@@ -8,7 +8,7 @@ docker run -it -v "your\project\folder\path:/data" kisudsoe/postgwas
 
 # Run enhancer merge
 
-```CMD
+```bash
 Rscript postgwas-exe.r \
   --dbfilt dist \
   --base   /data/20.08-Preterm_birth/roadmap_dist/roadmap_enh_merge.tsv \
@@ -27,9 +27,9 @@ Write file: /data/20.08-Preterm_birth/summary/snp_roadmap_enh_merge_614.bed
 Job done: 2020-08-14 19:23:27 for 0.5 sec
 ```
 
-Group cell types by following meta-information
+# Group cell types by following meta-information
 
-```CMD
+```bash
 Rscript postgwas-exe.r \
   --dbfilt dist \
   --base   /data/20.08-Preterm_birth/roadmap_dist \
@@ -68,6 +68,34 @@ Job process: 0.1 sec
 
 [BREAK] roadmap_enh_merge.tsv is not existing in meta file.
 Job done: 2020-08-15 04:44:17 for 12.5 sec
+```
+
+# Summary total roadmap annotations
+
+```bash
+Rscript postgwas-exe.r \
+  --dbvenn summ \
+  --base   /data/20.08-Preterm_birth/roadmap_over \
+  --out    /data/20.08-Preterm_birth/summary \
+  --sub_dir FALSE \
+  --uni_save TRUE
+```
+```
+...
+```
+
+# Summary sub-total roadmap annotations
+
+```bash
+Rscript postgwas-exe.r \
+  --dbvenn summ \
+  --base   /data/20.08-Preterm_birth/roadmap_over \
+  --out    /data/20.08-Preterm_birth/summary \
+  --sub_dir TRUE \
+  --uni_save TRUE
+```
+```
+...
 ```
 
 Move to either of these pages:

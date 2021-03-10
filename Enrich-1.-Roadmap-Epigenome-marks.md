@@ -1,3 +1,5 @@
+Before you start enrichment analysis, you should check your results are produced from the latest `ann-analysis.sh` and `summ-analysis.sh` bash files.
+
 # Roadmap ChromHMM data
 
 ## Get a summary table
@@ -199,25 +201,13 @@ Rscript src/enrich.r --encode_tf_summ \
 Job done: 2021-02-06 18:16:00 for 0.6 sec
 ```
 
-Split the `encode_tfbs.tsv` file by cell types.
+Draw boxplot from the transformed permutation result table
 
 ```{bash}
-Rscript src/enrich.r --split_tfbs \
-    --tfbs data/encode_tfbs.tsv \
-    --type tsv \
-    --out data/encode_dist
+Rscript src/enrich.r --encode_tf_boxplot \
+    --encode_summ data/encode_tf_enrich_tissue.tsv \
+    --out fig \
+    --file_ext png
 ```
 ```
-** Run split_tfbs function in enrich.r **
-
-* ENCODE TFBS table = [1] 7757   11
-* 90 unique cell types are found.
-
-1 A549: 593 regions, filtering [..........] row = 593, TFs = 24. Save: data/encode_dist/A549.tsv; Job process: 0.4 sec
-2 AG04449:      73 regions, filtering [..........] row = 73, TFs = 1. Save: data/encode_dist/AG04449.tsv; Job process: 0.1 sec
-...
-89 WERI-Rb-1:   69 regions, filtering [...........] row = 69, TFs = 1. Save: data/encode_dist/WERI-Rb-1.tsv; Job process: 0.1 sec
-90 WI-38:       42 regions, filtering [..........] row = 42, TFs = 1. Save: data/encode_dist/WI-38.tsv; Job process: 0.1 sec
-
-Job done: 2021-02-06 05:50:36 for 19.9 sec
 ```

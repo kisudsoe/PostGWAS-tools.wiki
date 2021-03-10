@@ -210,4 +210,11 @@ Rscript src/enrich.r --encode_tf_boxplot \
     --file_ext png
 ```
 ```
+...
 ```
+
+| File name | Plot |
+|--|--|
+| encode-total_SNP_n.png | ![](https://github.com/kisudsoe/PostGWAS-tools/blob/master/img/encode-total_SNP_n.png) |
+| encode-total_TF_Pval.png | ![](https://github.com/kisudsoe/PostGWAS-tools/blob/master/img/encode-total_TF_Pval.png) |
+| encode-total_TF_Zscore.png | ![](https://github.com/kisudsoe/PostGWAS-tools/blob/master/img/encode-total_TF_Zscore.png) |

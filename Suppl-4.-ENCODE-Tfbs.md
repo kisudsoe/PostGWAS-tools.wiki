@@ -1,11 +1,40 @@
-Annotating TF binding motifs to SNPs
+# Run docker container
+
+Run the latest "kisudsoe/postgwas" docker container. You will work on this environment for this analysis.
 
 ```CMD
-docker run --rm ^
-  -v "your\project\folder\path:/data" ^
-  kisudsoe/postgwas Rscript postgwas-exe.r ^
-  --dbfilt dist ^
-  --base   /data/20.08-Preterm_birth/genome_dist/encode_tfbs.tsv ^
+docker run -it -v "your\project\folder\path:/data" kisudsoe/postgwas
+```
+
+# Split TF binding sites by cell types
+
+```bash
+Rscript src/enrich.r --split_tfbs \
+  --tfbs   /data/20.08-Preterm_birth/encode_tfbs.tsv \
+  --type   tsv \
+  --out    /data/20.08-Preterm_birth/encode_dist \
+```
+```
+...
+```
+
+# Converting tsv files to BED format files
+
+```bash
+Rscript src/enrich.r --tfbs2bed \
+  --tfbs   /data/20.08-Preterm_birth/encode_dist \
+  --out    /data/20.08-Preterm_birth/encode_over
+```
+```
+...
+```
+
+# Annotating TF binding motifs to SNPs
+
+```bash
+Rscript postgwas-exe.r \
+  --dbfilt dist \
+  --base   /data/20.08-Preterm_birth/genome_dist/encode_tfbs.tsv \
   --out    /data/20.08-Preterm_birth/summary
 ```
 ```

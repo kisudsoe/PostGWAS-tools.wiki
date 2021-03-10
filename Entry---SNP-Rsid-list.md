@@ -1,3 +1,11 @@
+# Run docker container
+
+Run the latest "kisudsoe/postgwas" docker container. You will work on this environment for this analysis.
+
+```CMD
+docker run -it -v "your\project\folder\path:/data" kisudsoe/postgwas
+```
+
 You can start analysis from either "option 1" or "option 2".
 
 # (Option 1) Prepare Seed SNPs BED (hg19) file from Rsid list
@@ -8,12 +16,11 @@ From the downloaded GWAS Catalog data or your own interested SNPs, prepare input
 
 Run `--dbdown genebed` function to get coordinate of SNPs:
 
-```CMD
-docker run --rm -v "your\project\folder\path:/data" kisudsoe/postgwas ^
-  Rscript postgwas-exe.r ^
-  --dbdown genebed ^
-  --base   /data/20.08-Preterm_birth/input_snp_149.tsv ^
-  --out    /data/20.08-Preterm_birth ^
+```bash
+Rscript postgwas-exe.r \
+  --dbdown genebed \
+  --base   /data/20.08-Preterm_birth/input_snp_149.tsv \
+  --out    /data/20.08-Preterm_birth \
   --hg     hg19
 ```
 ```
@@ -36,11 +43,10 @@ Job done: 2020-08-12 17:09:03 for 47.9 sec
 Using the downloaded GWAS Catalog file, SNPs are needed to filter by the P-value criteria.
 
 ```CMD
-docker run --rm -v "your\project\folder\path:/data" kisudsoe/postgwas ^
-  Rscript postgwas-exe.r ^
-  --gwas filter ^
-  --base db_gwas/EFO0001359_2020-02-19.tsv ^
-  --out project ^
+Rscript postgwas-exe.r \
+  --gwas filter \
+  --base db_gwas/EFO0001359_2020-02-19.tsv \
+  --out project \
   --p.criteria 5e-8
 ```
 ```
@@ -92,11 +98,15 @@ rs10044001  EUR      rs10044001 EUR.txt
 
 Run `--ldlink down` function for downloading ld linked proxy snps.
 
-```CMD
+```bash
 # To avoid invalid cross-device link error...
-docker run --rm -v "your\project\folder\path:/data" ^
-  kisudsoe/postgwas /bin/sh -c ^
-  "mkdir /data/20.08-Preterm_birth/ldlink && Rscript postgwas-exe.r --ldlink down --base /data/20.08-Preterm_birth/gwas_biomart_132.tsv --out /data/ldlink --token [your token]"
+mkdir /data/20.08-Preterm_birth/ldlink
+
+Rscript postgwas-exe.r \
+  --ldlink down \
+  --base /data/20.08-Preterm_birth/gwas_biomart_132.tsv \
+  --out /data/ldlink \
+  --token [your token]
 ```
 ```
 ** Run function ldlink_down... ready
@@ -118,12 +128,11 @@ Filtering LD data by R2 >0.6
 `NOTE` If you don't need LD block calculation, you can disable the option by using `--blk_idx FALSE`. The default is TRUE.
 
 ```CMD
-docker run --rm -v "your\project\folder\path:/data" ^
-  kisudsoe/postgwas Rscript postgwas-exe.r ^
-  --ldlink filter ^
-  --base   /data/20.08-Preterm_birth/gwas_biomart_132.tsv ^
-  --ldpath /data/20.08-Preterm_birth/ldlink ^
-  --out    /data/20.08-Preterm_birth ^
+Rscript postgwas-exe.r \
+  --ldlink filter \
+  --base   /data/20.08-Preterm_birth/gwas_biomart_132.tsv \
+  --ldpath /data/20.08-Preterm_birth/ldlink \
+  --out    /data/20.08-Preterm_birth \
   --r2     0.6
 ```
 ```
@@ -170,10 +179,9 @@ Write file: /data/20.08-Preterm_birth/gwas_biomart_2613.tsv
 `NOTE` Before you run this function, you should fill the `NA` coordinates in hg19 columns as much as you can.
 
 ```CMD
-docker run --rm -v "your\project\folder\path:/data" kisudsoe/postgwas ^
-  Rscript postgwas-exe.r ^
-  --ldlink  bed ^
-  --base    /data/20.08-Preterm_birth/gwas_biomart_ld_2613.tsv ^
+Rscript postgwas-exe.r \
+  --ldlink  bed \
+  --base    /data/20.08-Preterm_birth/gwas_biomart_ld_2613.tsv \
   --out     /data/20.08-Preterm_birth
 ```
 ```

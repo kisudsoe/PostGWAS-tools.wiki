@@ -42,5 +42,3 @@ Move to either of these pages:
 * [[Suppl 5. RegulomeDB]]: Annotating RoadmapDB ≥2b evidences to SNPs
 * [[Suppl 6. lncRNASNP2]]: Annotating lncRNA to SNPs
 * [[Suppl 7. GTEx eQTLs]]: Annotating tissue-specific eQTL gene association to SNPs
-* [[Suppl 8. Roadmap enhancer union]]: Union the cell type-specific Roadmap enhancers as general
-* [[Suppl 9. GTEx eQTLs union]]: Union the tissue type-specific eQTLs as general

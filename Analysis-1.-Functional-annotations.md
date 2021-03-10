@@ -1,10 +1,17 @@
+# Run docker container
+
+Run the latest "kisudsoe/postgwas" docker container. You will work on this environment for this analysis.
+
+```CMD
+docker run -it -v "your\project\folder\path:/data" kisudsoe/postgwas
+```
+
 # Quick run
 
 Copy `ann-analysis.sh` file in the image to your working directory.
 
-```CMD
-docker run --rm -v "your\project\folder\path:/data" ^
-  kisudsoe/postgwas /bin/sh -c "cp /ann-analysis.sh /data"
+```bash
+cp /ann-analysis.sh /data
 ```
 
 Edit the `ann-analysis.sh` file contents for your analysis.
@@ -14,23 +21,23 @@ Edit the `ann-analysis.sh` file contents for your analysis.
 
 For example:
 
-```bash
-WORK_DIR="/data/20.08-PHD3"
-BASE_BED=$WORK_DIR"/gwas_biomart_1569.bed"
-SH_FILE="dist_20.08-PHD3.sh"
-ANN_PATH="/data/db_gwas"
+```sh
+WORK_DIR="data"
+BASE_BED=$WORK_DIR"/input_bed/gwas_biomart_5892.bed"
+SH_FILE="dist_data.sh"
+ANN_PATH="db"
 
 ROAD_FILE=$ANN_PATH"/roadmap_meta.tsv"
 REG_DIR=$ANN_PATH"/regulome"
+ENCODE_FILE=$ANN_PATH"/wgEncodeRegTfbsClusteredWithCellsV3.bed"
 ```
 
 Run `ann-analysis.sh` file to get union lits:
 
 `NOTE` Don't change your project folder path as '/data' part to other names.
 
-```CMD
-docker run --rm -v "your\project\folder\path:/data" ^
-  kisudsoe/postgwas /bin/sh -c "bash /data/ann-analysis.sh"
+```bash
+bash /data/ann-analysis.sh"
 ```
 
 From the generated log files `log_*.txt`, you can make a summary figure like this (Venn diagram and SNPsea results will generate at [[Analysis 2. Summary table]] and [[Analysis 3. Additional analysis]], respectively):

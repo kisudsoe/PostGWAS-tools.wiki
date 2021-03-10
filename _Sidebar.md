@@ -16,9 +16,9 @@
 * [[Analysis 2. Summary table]]
 * [[Analysis 3. Additional analysis]]
 
-# 3. Enrichment analysis
+# 3. Advanced analysis
 
-* [[Enrich 1. Roadmap Epigenome marks]]
+* [[Advance 1. Roadmap Epigenome marks]]
 
 # Supplementary info.
 

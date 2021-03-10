@@ -8,7 +8,7 @@ docker run -it -v "your\project\folder\path:/data" kisudsoe/postgwas
 
 # Annotating RegulomeDB evidences:
 
-```CMD
+```bash
 Rscript postgwas-exe.r \
   --dbfilt  regulome \
   --base    /data/20.08-Preterm_birth/gwas_hg19_biomart_2613.bed \

@@ -9,9 +9,14 @@ docker run -it -v "your\project\folder\path:/data" kisudsoe/postgwas
 # Generating bash script and run it:
 
 ```bash
-docker run --rm -v "your\project\folder\path:/data" ^
-  kisudsoe/postgwas /bin/sh -c ^
-  "Rscript postgwas-exe.r --utils bash --base /data/20.08-Preterm_birth/gwas_hg19_biomart_2613.bed --out /data/20.08-Preterm_birth --ann /data/db_gwas && mv dist_20.08-Preterm_birth.sh /data/dist_20.08-Preterm_birth.sh && bash /data/dist_20.08-Preterm_birth.sh"
+Rscript postgwas-exe.r \
+  --utils bash \
+  --base /data/20.08-Preterm_birth/gwas_hg19_biomart_2613.bed \
+  --out /data/20.08-Preterm_birth \
+  --ann /data/db_gwas
+
+mv dist_20.08-Preterm_birth.sh /data/dist_20.08-Preterm_birth.sh
+bash /data/dist_20.08-Preterm_birth.sh
 ```
 ```
 ** Run function: utils.r/bash_script... Ready

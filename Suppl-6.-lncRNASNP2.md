@@ -8,7 +8,7 @@ docker run -it -v "your\project\folder\path:/data" kisudsoe/postgwas
 
 # Annotating lncRNA regions:
 
-```CMD
+```bash
 Rscript postgwas-exe.r \
   --dbfilt  lnc_ovl \
   --base    /data/20.08-Preterm_birth/gwas_hg19_biomart_2613.bed \

@@ -1,4 +1,12 @@
-Generating bash script and run it:
+# Run docker container
+
+Run the latest "kisudsoe/postgwas" docker container. You will work on this environment for this analysis.
+
+```CMD
+docker run -it -v "your\project\folder\path:/data" kisudsoe/postgwas
+```
+
+# Generating bash script and run it:
 
 ```bash
 docker run --rm -v "your\project\folder\path:/data" ^

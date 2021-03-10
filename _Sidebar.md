@@ -18,7 +18,7 @@
 
 # 3. Advanced analysis
 
-* [[Advance 1. Roadmap Epigenome marks]]
+* [[Advance 1. Erichment analysis - Roadmap]]
 
 # Supplementary info.
 

@@ -8,7 +8,7 @@ docker run -it -v "your\project\folder\path:/data" kisudsoe/postgwas
 
 # Separate ucsc_annot into cds, proximal promoter, whole gene tags:
 
-```CMD
+```bash
 Rscript postgwas-exe.r \
   --dbfilt   dist \
   --base     /data/20.08-Preterm_birth/genome_dist/ucsc_annot.tsv \

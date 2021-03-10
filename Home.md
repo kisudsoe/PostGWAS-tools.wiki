@@ -30,15 +30,15 @@ See details in [[Usage]] page.
 * [[Option 2. Gene list]]
 * [[Entry - SNP Rsid list]]
 
-# 2. Running analysis
+# 2. Basic analysis
 
 * [[Analysis 1. Functional annotations]]
 * [[Analysis 2. Summary table]]
 * [[Analysis 3. Additional analysis]]
 
-# 3. Enrichment analysis
+# 3. Advanced analysis
 
-* [[Enrich 1. Roadmap Epigenome marks]]
+* [[Advance 1. Erichment analysis - Roadmap]]
 
 # Additional information
 

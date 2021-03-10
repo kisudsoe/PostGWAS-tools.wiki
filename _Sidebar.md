@@ -10,7 +10,7 @@
 * [[Option 2. Gene list]]
 * [[Entry - SNP Rsid list]]
 
-# 2. Running analysis
+# 2. Basic analysis
 
 * [[Analysis 1. Functional annotations]]
 * [[Analysis 2. Summary table]]

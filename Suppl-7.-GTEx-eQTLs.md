@@ -1,12 +1,20 @@
-If the process killed during loading GTEx dataset, check the docker system memory size (>? GB, not tested yet).
+# Run docker container
+
+Run the latest "kisudsoe/postgwas" docker container. You will work on this environment for this analysis.
 
 ```CMD
-docker run --rm ^
-  -v "your\project\folder\path:/data" ^
-  kisudsoe/postgwas Rscript postgwas-exe.r ^
-  --dbfilt  gtex_ovl ^
-  --base    /data/20.08-Preterm_birth/gwas_hg19_biomart_2613.bed ^
-  --out     /data/20.08-Preterm_birth ^
+docker run -it -v "your\project\folder\path:/data" kisudsoe/postgwas
+```
+
+# Run gtex_ovl function
+
+If the process killed during loading GTEx dataset, check the docker system memory size (>? GB, not tested yet).
+
+```bash
+Rscript postgwas-exe.r \
+  --dbfilt  gtex_ovl \
+  --base    /data/20.08-Preterm_birth/gwas_hg19_biomart_2613.bed \
+  --out     /data/20.08-Preterm_birth \
   --gtex    /data/db_gwas/db_gwas.db
 ```
 ```
@@ -21,6 +29,20 @@ Write file: /data/20.08-Preterm_birth/gtex_signif_815.tsv
 Generating BED files at "/data/20.08-Preterm_birth/gtex_eqtl" for 38 tissues.. done
 
 Job done: 2020-09-08 04:56:18 for 4.3 min
+```
+
+# Summary GTEx annotations
+
+```bash
+Rscript postgwas-exe.r \
+  --dbvenn summ \
+  --base   /data/20.08-Preterm_birth/gtex_eqtl \
+  --out    /data/20.08-Preterm_birth/gtex_eqtl \
+  --sub_dir FALSE \
+  --uni_save TRUE
+```
+```
+...
 ```
 
 Move to either of these pages:

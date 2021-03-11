@@ -213,14 +213,16 @@ Rscript src/enrich.r --encode_tf_boxplot \
 ** Run encode_tf_boxplot function in enrich.r **
 
 * data/encode_tf_enrich_tissue.tsv = [1] 539  13
-  Draw plot1: fig/encode-total_SNP_n.png
-  Draw plot2: fig/encode-total_TF_Pval.png
-  Draw plot3: fig/encode-total_TF_Zscore.png
-  Draw plot4: fig/encode-total_SNP_n.png
-  Draw plot5: fig/encode-over1_TF_Pval.png
-  Draw plot6: fig/encode-over1_TF_Zscore.png
+  Draw plot1: fig/SNP_n...gwas_biomart_5892.png
+  Draw plot2: fig/Perm_P_val...gwas_biomart_5892.png
+  Draw plot3: fig/Z.score...gwas_biomart_5892.png
+  Draw plot4: fig/SNP_n...overlap.1_164.png
+  Draw plot5: fig/Perm_P_val...overlap.1_164.png
+  Draw plot6: fig/Z.score...overlap.1_164.png
 ```
 
-| encode-total_SNP_n.png | encode-total_TF_Pval.png | encode-total_TF_Zscore.png |
+| SNP_n...gwas_biomart_5892.png | Perm_P_val...gwas_biomart_5892.png | Z.score...gwas_biomart_5892.png |
 |--|--|--|
 | ![](https://github.com/kisudsoe/PostGWAS-tools/blob/master/img/encode-total_SNP_n.png) | ![](https://github.com/kisudsoe/PostGWAS-tools/blob/master/img/encode-total_TF_Pval.png) | ![](https://github.com/kisudsoe/PostGWAS-tools/blob/master/img/encode-total_TF_Zscore.png) |
+| SNP_n...overlap.1_164.png | Perm_P_val...overlap.1_164.png | Z.score...overlap.1_164.png |
+| ![](https://github.com/kisudsoe/PostGWAS-tools/blob/master/img/encode-over1_SNP_n.png) | ![](https://github.com/kisudsoe/PostGWAS-tools/blob/master/img/encode-over1_TF_Pval.png) | ![](https://github.com/kisudsoe/PostGWAS-tools/blob/master/img/encode-over1_TF_Zscore.png) |

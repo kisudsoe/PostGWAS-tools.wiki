@@ -1,5 +1,14 @@
 Before you start enrichment analysis, you should check your results are produced from the latest `ann-analysis.sh` and `summ-analysis.sh` bash files.
 
+# Run docker container
+
+Run the latest "kisudsoe/postgwas" docker container. You will work on this environment for this analysis.
+
+```CMD
+docker run -it -v "your\project\folder\path:/data" kisudsoe/postgwas
+```
+
+
 # Roadmap ChromHMM data
 
 ## Get a summary table

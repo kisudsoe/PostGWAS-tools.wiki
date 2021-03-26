@@ -16,6 +16,7 @@ Rscript postgwas-exe.r \
   --ann /data/db_gwas
 
 mv dist_20.08-Preterm_birth.sh /data/dist_20.08-Preterm_birth.sh
+
 bash /data/dist_20.08-Preterm_birth.sh
 ```
 ```

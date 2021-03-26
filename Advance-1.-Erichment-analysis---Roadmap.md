@@ -17,7 +17,7 @@ docker run -it -v "your\project\folder\path:/data" kisudsoe/postgwas
 To generate summary table of Roadmap ChromHMM by SNPs, run below command function:
 
 ```{bash}
-Rscript src/enrich.r --pivot \
+Rscript src/roadmap_summary.r --pivot \
     --f_roadmap_dist data/roadmap_dist
 ```
 ```

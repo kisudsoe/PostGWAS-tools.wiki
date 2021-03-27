@@ -38,7 +38,7 @@ Job done for 6.7 sec
 To get ideas from the whole picture of the chromatin status of candidate SNPs, you can draw a heatmap by running the below command function:
 
 ```{bash}
-Rscript src/enrich.r --heatmap \
+Rscript src/roadmap_summary.r --heatmap \
     --f_roadmap_summ data/summary_roadmap.tsv \
     --f_meta db/roadmap_meta.tsv \
     --annot BLOOD,PANCREAS,THYMUS \

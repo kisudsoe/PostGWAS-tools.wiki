@@ -18,7 +18,8 @@ To generate summary table of Roadmap ChromHMM by SNPs, run below command functio
 
 ```{bash}
 Rscript src/roadmap_summary.r --pivot \
-    --f_roadmap_dist data/roadmap_dist
+    --f_roadmap_dist data/roadmap_dist \
+    --out data/your_work_dir
 ```
 ```
 ** Run pivot function in roadmap_summary.r **

@@ -44,7 +44,7 @@ Rscript src/roadmap_summary.r --heatmap \
     --annot BLOOD,PANCREAS,THYMUS \
     --f_snps data/summary/snp_encode_tfbs_1538.bed,data/summary/snp_roadmap_enh_merge_2234.bed,data/summary/snp_regulome2b_348.bed,data/gtex_eqtl/snp_union_gtex_eqtl_4092.bed \
     --file_ext png \
-    --out fig
+    --out data/fig
 ```
 ```
 ** Run heatmap function in roadmap_summary.r **

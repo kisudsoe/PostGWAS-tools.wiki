@@ -16,6 +16,8 @@ docker run -it -v "your\project\folder\path:/data" kisudsoe/postgwas
 
 To generate summary table of Roadmap ChromHMM by SNPs, run below command function:
 
+* To filter the data for a specific subset, you can add an option like this: `--f_snp_filt data/summary/snp_roadmap_enh_merge_2234.bed \`
+
 ```{bash}
 Rscript src/roadmap_summary.r --pivot \
     --f_roadmap_dist data/roadmap_dist \

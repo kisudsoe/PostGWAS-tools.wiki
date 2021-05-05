@@ -133,7 +133,10 @@ Rscript postgwas-exe.r \
   --base   /data/20.08-Preterm_birth/gwas_biomart_132.tsv \
   --ldpath /data/20.08-Preterm_birth/ldlink \
   --out    /data/20.08-Preterm_birth \
-  --r2     0.6
+  --r2     0.6 \
+  --blk_idx TRUE \
+  --srch_bio TRUE \
+  --hg hg19
 ```
 ```
 ** Run function ldlink_filter...

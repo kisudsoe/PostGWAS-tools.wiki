@@ -12,27 +12,6 @@ docker run -it -v "your\project\folder\path:/data" kisudsoe/postgwas
 
 # Roadmap ChromHMM data
 
-## Get a summary table
-
-To generate summary table of Roadmap ChromHMM by SNPs, run below command function:
-
-```{bash}
-Rscript src/roadmap_summary.r --pivot \
-    --f_roadmap_dist data/roadmap_dist \
-    --out data/your_work_dir
-```
-```
-** Run pivot function in roadmap_summary.r **
-
-* 127 files are found: Read [..........] = [1] 230759      4
-* File write: data/summary_roadmap.tsv
-
-* Filter enhancers [.....] = [1] 1817    3
-* File write: data/summary_roadmap_enh.tsv
-
-Job done for 6.7 sec
-```
-
 ## Heatmap for chromatin status
 
 To get ideas from the whole picture of the chromatin status of candidate SNPs, you can draw a heatmap by running the below command function:

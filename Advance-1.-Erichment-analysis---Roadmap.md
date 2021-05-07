@@ -20,7 +20,7 @@ To get ideas from the whole picture of the chromatin status of candidate SNPs, y
 
 ```{bash}
 Rscript src/roadmap_summary.r --heatmap \
-    --f_roadmap_summ data/summary_roadmap.tsv \
+    --f_roadmap_summ data/roadmap_dist/summary_roadmap.tsv \
     --f_meta db/roadmap_meta.tsv \
     --annot BLOOD,PANCREAS,THYMUS \
     --f_snps data/summary/snp_encode_tfbs_1538.bed,data/summary/snp_roadmap_enh_merge_2234.bed,data/summary/snp_regulome2b_348.bed,data/gtex_eqtl/snp_union_gtex_eqtl_4092.bed \

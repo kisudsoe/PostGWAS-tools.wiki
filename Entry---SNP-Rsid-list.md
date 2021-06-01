@@ -123,7 +123,9 @@ Job done: 2020-08-12 19:23:05 for 25.3 min
 
 Filtering LD data by R2 >0.6
 
-`NOTE` If you got an error from Ensembl biomaRt annotation, you can disable the option by using `--srch_bio FALSE`. The default is TRUE.
+`NOTE` Annotating hg19 coordinates of SNPs, please use an option `--srch_db <WORKDIR>/dbsnp151.db`. Once [[dbsnp151_hg19.db downloaded](https://seungsoo.s3.amazonaws.com/Public/dbsnp151_hg19.db.zip)], you need to unzip the file to ready to use.
+
+`NOTE` For Ensembl biomaRt annotation, you can enable the option by using `--srch_bio TRUE`. The default status is FALSE. This function is extremely unstable. I do not recommend using this function.
 
 `NOTE` If you don't need LD block calculation, you can disable the option by using `--blk_idx FALSE`. The default is TRUE.
 
@@ -135,7 +137,7 @@ Rscript postgwas-exe.r \
   --out    /data/20.08-Preterm_birth \
   --r2     0.6 \
   --blk_idx TRUE \
-  --srch_bio TRUE \
+  --srch_db /data/dbsnp151.db \
   --hg hg19
 ```
 ```

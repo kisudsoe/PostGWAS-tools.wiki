@@ -10,31 +10,34 @@ You can start analysis from either "option 1" or "option 2".
 
 # (Option 1) Prepare Seed SNPs BED (hg19) file from Rsid list
 
-From the downloaded GWAS Catalog data or your own interested SNPs, prepare input txt file format including 'Rsid' Column:
+This step requires dbSNP151 database file. Please put this file at working directory. [[dbsnp151_hg19.db downloaded](https://seungsoo.s3.amazonaws.com/Public/dbsnp151_hg19.db.zip)]
 
-`<...> <Rsid> <...>`
-
-Run `--dbdown genebed` function to get coordinate of SNPs:
+From the downloaded GWAS Catalog data or your own interested SNPs, prepare input txt file format including 'Rsid' as a list:
 
 ```bash
-Rscript postgwas-exe.r \
-  --dbdown genebed \
-  --base   /data/20.08-Preterm_birth/input_snp_149.tsv \
-  --out    /data/20.08-Preterm_birth \
-  --hg     hg19
-```
-```
-** Run function: db_download.r/gene_bed...ready
-Read, ./data/20.08-Preterm_birth/input_snp_149.tsv = [1] 146   1
-Search biomart for SNP coordinates:
-Query SNPs            = [1] 146
-Hg19 result table     = [1] 132   4
-Cytoband annotation... 132.. done
-Merged table          = [1] 132   5
+WORKDIR=<WORK DIR PATH>
+NAMEIN=<RSID FILE NAME WITHOUT EXTENSION>
 
-Write TSV file: ./data/20.08-Preterm_birth/gwas_biomart_132.tsv
-Write BED file: ./data/20.08-Preterm_birth/gwas_biomart_132.bed
-Job done: 2020-08-12 17:09:03 for 47.9 sec
+# Set configurations
+RSID=$WORKDIR/$NAMEIN.tsv
+RSTMP=$WORKDIR/$NAMEIN.tmp
+BEDOUT=$WORKDIR/$NAMEIN.bed
+
+# Extract Rsids
+cut -f1 $RSID > $RSTMP
+
+# Extract Coordinates
+sqlite3 $WORKDIR/dbsnp151.db -cmd \
+	"pragma auto_vacuum = 1;" \
+	".mode tabs" \
+	".import $RSTMP rsid" \
+	".output $BEDOUT" \
+	"select * from dbsnp151 where NAME in (select * from rsid);" \
+	".output stdout" \
+	"drop table rsid;"
+
+# Clear temp file
+rm $RSTMP
 ```
 
 

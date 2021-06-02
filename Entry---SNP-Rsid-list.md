@@ -128,7 +128,7 @@ Filtering LD data by R2 >0.6
 
 `NOTE` Annotating hg19 coordinates of SNPs, please use an option `--srch_db <WORKDIR>/dbsnp151.db`. Once [[dbsnp151_hg19.db downloaded](https://seungsoo.s3.amazonaws.com/Public/dbsnp151_hg19.db.zip)], you need to unzip the file to ready to use.
 
-`NOTE` For Ensembl biomaRt annotation, you can enable the option by using `--srch_bio TRUE`. The default status is FALSE. This function is extremely unstable. I do not recommend using this function.
+`NOTE` For Ensembl biomaRt annotation, you can enable the option by using `--srch_bio TRUE`. The default status is FALSE. This function is depending on Ensembl server which is sometimes unstable. [Check the server status here](https://useast.ensembl.org/info/website/archives/index.html)
 
 `NOTE` If you don't need LD block calculation, you can disable the option by using `--blk_idx FALSE`. The default is TRUE.
 

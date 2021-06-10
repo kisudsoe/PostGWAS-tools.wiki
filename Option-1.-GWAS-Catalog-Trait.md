@@ -26,7 +26,21 @@ Rscript postgwas-exe.r \
   --out  /data/20.08-Preterm_birth/gwascatalog
 ```
 ```text
+** Run function generate_pivot in gwas_catalog.r:
+.] = [1] 330  38   
 
+** Run trait_pivot:
+`summarise()` has grouped output by 'SNPS', 'MAPPED_GENE'. You can override using the `.groups` argument.
+`summarise()` has grouped output by 'SNPS'. You can override using the `.groups` argument.
+Write study pivot: /data/gwas/EFO_0003917-premature_birth_trait.tsv
+
+** Run snp_pivot:
+`summarise()` has grouped output by 'SNPS'. You can override using the `.groups` argument.
+Write snp pivot: /data/gwas/EFO_0003917-premature_birth_snp.tsv
+
+** Run study_pivot:
+Write traits pivot: /data/gwas/EFO_0003917-premature_birth_study.tsv
+Job done: 2021-06-10 18:03:28 for 0.5 sec
 ```
 
 Generating summary tables for multiple traits at `/data/20.08-Preterm_birth/gwascatalog` folder.

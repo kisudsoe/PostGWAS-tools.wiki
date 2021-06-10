@@ -40,29 +40,7 @@ sqlite3 $WORKDIR/dbsnp151.db -cmd \
 rm $RSTMP
 ```
 
-
-# (Option 2) Prepare Seed SNPs BED (hg19) file from GWAS Catalog file
-
-Using the downloaded GWAS Catalog file, SNPs are needed to filter by the P-value criteria.
-
-```CMD
-Rscript postgwas-exe.r \
-  --gwas filter \
-  --base db_gwas/EFO0001359_2020-02-19.tsv \
-  --out project \
-  --p.criteria 5e-8
-```
-```
-** Run function gwas_filt:
- gwas dim              = [1] 330  38
- gwas (5e-08)          = [1] 192  38
-Write gwas filter:      /data/project /gwas_5e-08_152.tsv
-```
-
-
-# Incorporate LD linked SNPs (R<sup>2</sup>>0.6)
-
-To expand the seed SNPs to the neighbor SNPs within the LD block, LD associated SNPs from the seed SNPs are downloaded from the LDlink DB (Machiela et al, 2015, Bioinformatics, pmid 26139635).
+Manually prepare LDlink input file with SNP population information
 
 `NOTE` 1000 Genome project populations: See details at https://www.internationalgenome.org/category/population/
 
@@ -84,12 +62,6 @@ Select populations from 7 studies of 3 traits
 6. **Zhang G (28877031)**: European
 7. **Zhang H (25599974)**: European, African American, Hispanic
 
-Download from LDlink DB by calculating with AMR, EUR populations.
-
-`NOTE` LDlink downloading takes a long time. If your query number is over 200, please split the query and submit separately.
-
-`NOTE` If you get "error: Concurrent API requests restricted", please hold a moment (10 min ~ 1 hr), and try again.
-
 `NOTE` The query have to have three columns: 'Rsid', 'Pops', and 'File'. And save as `Tab` delimited text format.
 
 ```
@@ -98,6 +70,56 @@ rs10014469  EUR      rs10014469 EUR.txt
 rs10043829  EUR AFR  rs10043829 EUR AFR.txt
 rs10044001  EUR      rs10044001 EUR.txt
 ```
+
+
+# (Option 2) Prepare Seed SNPs BED (hg19) file from GWAS Catalog file
+
+Prepare study population table as follow format (TSV file)
+
+```
+<PMID>      <Population>
+28672053	EUR AFR CHB CHS CDX EAS
+30552108	EUR AFR
+29695241	EUR
+31537649	EUR
+24595857	EUR
+```
+
+
+Using the GWAS snp pivot table (generated from [option 1](Option 1. GWAS Catalog Trait)), SNPs are needed to annotate populations and filter by the P-value criteria.
+
+```CMD
+Rscript postgwas-exe.r \
+  --ldlink input \
+  --base /data/gwas/EFO0001359_2020-02-19_snp.tsv \
+  --popul /data/gwas/population.tsv \
+  --p.criteria 5e-8 \
+  --out /data
+```
+```
+* Run function ldlink_input...
+Read, /data/gwas/EFO0001359_2020-02-19_snp.tsv = [1] 464   6
+Read, /data/gwas/population.tsv = [1] 28  2
+
+Filter by <5e-8 = [1] 277   6
+Prepare input file = [1] 152   5
+Write file: /data/rsid_pops-5e-08-152.tsv
+Job done: 2021-06-10 20:27:43 for 0.3 sec
+```
+
+
+# Incorporate LD linked SNPs (R<sup>2</sup>>0.6)
+
+To expand the seed SNPs to the neighbor SNPs within the LD block, LD associated SNPs from the seed SNPs are downloaded from the LDlink DB (Machiela et al, 2015, Bioinformatics, pmid 26139635).
+
+
+
+Download from LDlink DB by calculating with AMR, EUR populations.
+
+`NOTE` LDlink downloading takes a long time. If your query number is over 200, please split the query and submit separately.
+
+`NOTE` If you get "error: Concurrent API requests restricted", please hold a moment (10 min ~ 1 hr), and try again.
+
 
 Run `--ldlink down` function for downloading ld linked proxy snps.
 

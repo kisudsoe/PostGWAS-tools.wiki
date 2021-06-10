@@ -86,7 +86,7 @@ Refer to Table 1 above (1000 Genome project populations), manually prepare the b
 ```
 
 
-Using the GWAS snp pivot table (generated from [option 1](Option 1. GWAS Catalog Trait)), SNPs are needed to annotate populations and filter by the P-value criteria.
+Using the GWAS snp pivot table (generated from [[Option 1. GWAS Catalog Trait]], SNPs are needed to annotate populations and filter by the P-value criteria.
 
 ```CMD
 Rscript postgwas-exe.r \

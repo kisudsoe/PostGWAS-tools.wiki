@@ -42,7 +42,7 @@ rm $RSTMP
 
 Manually prepare LDlink input file with SNP population information
 
-`NOTE` 1000 Genome project populations: See details at https://www.internationalgenome.org/category/population/
+`NOTE` Table 1. 1000 Genome project populations: See details at https://www.internationalgenome.org/category/population/
 
 | Population (ALL)            | Subpopulations              |
 | --------------------- | --------------------------- |
@@ -74,7 +74,7 @@ rs10044001  EUR      rs10044001 EUR.txt
 
 # (Option 2) Prepare Seed SNPs BED (hg19) file from GWAS Catalog file
 
-Prepare study population table as follow format (TSV file)
+Refer to Table 1 above (1000 Genome project populations), manually prepare the below pmid-population table by following the format (TSV file).
 
 ```
 <PMID>      <Population>

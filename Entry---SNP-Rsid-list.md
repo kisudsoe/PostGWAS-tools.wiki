@@ -42,7 +42,7 @@ rm $RSTMP
 
 Manually prepare LDlink input file with SNP population information
 
-`NOTE` Table 1. 1000 Genome project populations: See details at https://www.internationalgenome.org/category/population/
+`NOTE` Table 1. 1000 Genome project populations: [[See details](https://github.com/igsr/1000Genomes_data_indexes/blob/master/README_populations.md)]
 
 | Population (ALL)            | Subpopulations              |
 | --------------------- | --------------------------- |

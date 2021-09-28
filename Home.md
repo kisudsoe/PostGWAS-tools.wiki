@@ -43,3 +43,9 @@ See details in [[Usage]] page.
 # Additional information
 
 * About [[db_gwas]]
+
+# Citation
+
+* Kim, Seung-Soo, et al. "A comprehensive integrated post-GWAS analysis of Type 1 diabetes reveals enhancer-based immune dysregulation." PloS one 16.9 (2021): e0257265. Doi: 
+[10.1371/journal.pone.0257265](
+https://doi.org/10.1371/journal.pone.0257265)

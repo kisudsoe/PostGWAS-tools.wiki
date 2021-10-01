@@ -1,10 +1,17 @@
+# Run docker container
+
+Run the latest "kisudsoe/postgwas" docker container. You will work on this environment for this analysis.
+
+```CMD
+docker run -it -v "your\project\folder\path:/data" kisudsoe/postgwas
+```
+
 # Generating summary tables
 
 Copy `summ-analysis.sh` file in the image to your working directory.
 
-```CMD
-docker run --rm -v "your\project\folder\path:/data" ^
-  kisudsoe/postgwas /bin/sh -c "cp /summ-analysis.sh /data"
+```bash
+cp /summ-analysis.sh /data
 ```
 
 Edit the `summ-analysis.sh` file for your analysis. For example:
@@ -21,8 +28,7 @@ ANN_GTEX=$WORK_DIR"/gtex_signif_1159.tsv"
 Run `summ-analysis.sh` file:
 
 ```bash
-docker run --rm -v "your\project\folder\path:/data" ^
-  kisudsoe/postgwas /bin/sh -c "bash /data/summ-analysis.sh"
+bash /data/ann-analysis.sh
 ```
 
 Check result and log file.
@@ -98,9 +104,7 @@ From the result tsv file, you can make a heatmap plot like below:
 Enhancer SNPs from Roadmap & ENCODE
 
 ```CMD
-docker run --rm ^
-  -v "your\project\folder\path:/data" ^
-  kisudsoe/postgwas Rscript /src/venn_analysis.r --fig ^
+script /src/venn_analysis.r --fig ^
   --base /data/20.08-PHD3/summary/snp_encode_tfbs_195.bed /data/20.08-PHD3/summary/snp_roadmap_enh_merge_245.bed ^
   --out  /data/20.08-PHD3
 ```
@@ -116,9 +120,7 @@ Manually generate Roadmap Enhancer & Encode TFBS overlapped SNPs BED file.
 Then, Run below code to generate Venn diagram for SNPs from Enhancer-TFBS / RegulomeDB / GTEx eQTLs.
 
 ```CMD
-docker run --rm ^
-  -v "your\project\folder\path:/data" ^
-  kisudsoe/postgwas Rscript /src/venn_analysis.r --fig ^
+Rscript /src/venn_analysis.r --fig ^
   --base /data/20.08-PHD3/Enhancer-TFBS_53.bed /data/20.08-PHD3/summary/snp_regulome2b_51.bed /data/20.08-PHD3/gtex_eqtl/snp_union_gtex_eqtl_1159.bed ^
   --out  /data/20.08-PHD3
 ```

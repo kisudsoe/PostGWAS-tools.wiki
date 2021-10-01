@@ -28,7 +28,7 @@ ANN_GTEX=$WORK_DIR"/gtex_signif_1159.tsv"
 Run `summ-analysis.sh` file:
 
 ```bash
-bash /data/ann-analysis.sh
+bash /data/summ-analysis.sh
 ```
 
 Check result and log file.

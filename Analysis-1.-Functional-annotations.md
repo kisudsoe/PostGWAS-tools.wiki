@@ -44,7 +44,7 @@ From the generated log files `log_*.txt`, you can make a summary figure like thi
 
 Summary diagram example 1:
 
-![Summary](https://github.com/kisudsoe/PostGWAS-tools/blob/master/img/Fig%203.%20New%20summary.png)
+![Summary](https://github.com/kisudsoe/PostGWAS-tools/blob/master/img/Fig%202.%20Summary.png)
 
 Summary diagram example 2:
 

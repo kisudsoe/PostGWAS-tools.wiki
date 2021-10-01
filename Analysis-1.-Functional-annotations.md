@@ -37,7 +37,7 @@ Run `ann-analysis.sh` file to get union lits:
 `NOTE` Don't change your project folder path as '/data' part to other names.
 
 ```bash
-bash /data/ann-analysis.sh"
+bash /data/ann-analysis.sh
 ```
 
 From the generated log files `log_*.txt`, you can make a summary figure like this (Venn diagram and SNPsea results will generate at [[Analysis 2. Summary table]] and [[Analysis 3. Additional analysis]], respectively):

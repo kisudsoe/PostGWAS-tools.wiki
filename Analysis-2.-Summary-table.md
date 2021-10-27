@@ -104,12 +104,30 @@ From the result tsv file, you can make a heatmap plot like below:
 Enhancer SNPs from Roadmap & ENCODE
 
 ```CMD
-script /src/venn_analysis.r --fig ^
-  --base /data/20.08-PHD3/summary/snp_encode_tfbs_195.bed /data/20.08-PHD3/summary/snp_roadmap_enh_merge_245.bed ^
-  --out  /data/20.08-PHD3
+# Draw venn diagram and generate binary table
+Rscript /src/venn_analysis.r --venndi \
+    --base /data/20.08-PHD3/summary/snp_union_roadmap_over_2950.bed /data/20.08-PHD3/encode_dist/snp_encode_tfbs_2022.bed \
+    --out  /data/20.08-PHD3
+
+# Convert the binary table to BED format
+Rscript /src/venn_analysis.r --venn2bed \
+    --bed /data/20.08-PHD3/t1d_gwas_p5e-8_ld6_rsid_7843.bed \
+    --tsv /data/20.08-PHD3/venn_snp_union_roadmap_over_2950_snp_encode_tfbs_2022.tsv \
+    --outname /data/20.08-PHD3/enh-tfbs
 ```
 ```
-Figure draw: /data/20.08-PHD3/venn_snp_encode_tfbs_195_snp_roadmap_enh_merge_245.png
+** Run venn_analysis function **
+
+Figure draw: /skim/postgwas/t1d/venn_snp_union_roadmap_over_2950_snp_encode_tfbs_2022.png
+File write: /skim/postgwas/t1d/venn_snp_union_roadmap_over_2950_snp_encode_tfbs_2022.tsv
+
+** Run venn2bed function **
+
+Read file: /skim/postgwas/t1d/t1d_gwas_p5e-8_ld6_rsid_7843.bed = [1] 7843    4
+Read file: /skim/postgwas/t1d/venn_snp_union_roadmap_over_2950_snp_encode_tfbs_2022.tsv = [1] 3710    3
+Extract overlap ids  = [1] 1262    4
+
+Write file: /skim/postgwas/t1d/enh-tfbs_1262.bed done
 ```
 
 ![Enh-Tfbs](https://github.com/kisudsoe/PostGWAS-tools/blob/master/img/Fig%204b.%20Enh-Tfbs.png)

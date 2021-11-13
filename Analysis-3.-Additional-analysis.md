@@ -1,3 +1,34 @@
+# Ensembl Variant Effect Predictor (VEP)
+
+* Ref (hg19): http://grch37.ensembl.org/Homo_sapiens/Tools/VEP?db=core
+* Identifiers: https://useast.ensembl.org/info/genome/variation/prediction/predicted_data.html#consequence_type_table
+
+Through Ensembl VEP, you can get various mutation residing information.
+
+## Summary VEP result by using the postgwas-tools
+
+* Using VEP meta file in `db_gwas`: "vep_consequences_meta.tsv"
+
+```R
+Rscript postgwas-exe.r --utils vep \
+    --vep /data/ensembl_vep/gwas_biomart_32711.vep.gz \
+    --meta /data/db_gwas/vep_consequences_meta.tsv \
+    --out /data/ensembl_vep
+```
+```Text
+** Run function: utils.r/summ_vep **
+
+Read file: /data/gwas_biomart_32711.vep.gz = 674795 -> ENSG: 303725 -> trim columns = [1] 83741     5
+Read file: /data/db_gwas/vep_consequences_meta.tsv = [1] 36  8
+
+Iteration: 28824 [..........] = [1] 28824     5
+
+Write file: /data/ensembl_vep/summ_vep_28824.tsv
+Write file: /data/ensembl_vep/summ_vep_table.tsv
+Job done for 3.5 min
+```
+
+
 # SNP-nexus
 
 Ref: https://www.snp-nexus.org/v4/
@@ -5,14 +36,6 @@ Ref: https://www.snp-nexus.org/v4/
 SNPnexus is a web-based variant annotation tool designed to simplify and assist in the selection and prioritisation of known and novel genomic alterations. SNPnexus does not require any installation or registration and is free to use for everyone.
 
 Through using SNP-nexus, you can get the CDS mutation information and so on.
-
-
-# Ensembl Variant Effect Predictor (VEP)
-
-* Ref (hg19): http://grch37.ensembl.org/Homo_sapiens/Tools/VEP?db=core
-* Identifiers: https://useast.ensembl.org/info/genome/variation/prediction/predicted_data.html#consequence_type_table
-
-Through Ensembl VEP, you can get various mutation residing information.
 
 
 # SNPsea

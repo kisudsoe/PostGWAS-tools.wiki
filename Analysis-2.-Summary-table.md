@@ -1,4 +1,103 @@
-# Run docker container
+# Draw UpSet plots
+
+Summary stats for variant prioritization by drawing the UpSet plot
+
+```bash
+Rscript postgwas-exe.r --dbvenn upset \
+    --base /data/gwas_biomart_32711.bed,/data/summary_bed/roadmap_25-enh_8926.bed,/data/summary_bed/snp_encode_tfbs_6389.bed,/data/summary_bed/snp_regulome2b_581.bed,/data/summary_bed/gtex_eqtl_4245.bed \
+    --names candidate_32711,Roadmap_enhancer_8926,Encode_tfbs_6389,RegulomeDB_2b_581,GTEx_eQTLs_4245 \
+    --wh_size 8.5,3.5 \
+    --out /data/candidate_snp_32711
+```
+```text
+** Run function: db_venn.r/draw_upset function **
+
+[1] "/data/2019-06_Longevity_subthreshold/postgwas-Jiping2/gwas_biomart_32711.bed"
+[2] "/data/2019-06_Longevity_subthreshold/postgwas-Jiping2/summary_bed/roadmap_25-enh_8926.bed" 
+[3] "/data/2019-06_Longevity_subthreshold/postgwas-Jiping2/summary_bed/snp_encode_tfbs_6389.bed"
+[4] "/data/2019-06_Longevity_subthreshold/postgwas-Jiping2/summary_bed/snp_regulome2b_581.bed"  
+[5] "/data/2019-06_Longevity_subthreshold/postgwas-Jiping2/summary_bed/gtex_eqtl_4245.bed"      
+5 File(s) is/are input.
+
+Write file: /data/2019-06_Longevity_subthreshold/postgwas-Jiping2/candidate_snp_32711.tsv
+
+A combination matrix with 5 sets and 16 combinations.
+  ranges of combination set size: c(12, 17604).      
+  mode for the combination size: distinct.
+  sets are on rows.
+
+Top 8 combination sets are:
+  candidate_32711 Roadmap_enhancer_8926 Encode_tfbs_6389 RegulomeDB_2b_581 GTEx_eQTLs_4245  code  size
+                x                                                                          10000 17604
+                x                     x                                                    11000  5264
+                x                                      x                                   10100  2792
+                x                                                                        x 10001  2736
+                x                     x                x                                   11100  2380
+                x                     x                                                  x 11001   635
+                x                                      x                                 x 10101   389
+                x                     x                x                                 x 11101   330
+
+Sets are:
+                    set  size
+        candidate_32711 32711
+  Roadmap_enhancer_8926  8926
+       Encode_tfbs_6389  6389
+      RegulomeDB_2b_581   581
+        GTEx_eQTLs_4245  4245
+Draw plot: /data/2019-06_Longevity_subthreshold/postgwas-Jiping2/candidate_snp_32711.png
+
+Job done: 2021-11-13 19:20:14 for 4.7 sec
+```
+
+![](https://github.com/kisudsoe/PostGWAS-tools/blob/master/img/candidate_snp_32711.png)
+
+
+Summary stats for prioritized Overlap-1 and Overlap-2 variants
+
+```bash
+Rscript postgwas-exe.r --dbvenn upset \
+    --base /data/summary_bed/overlap-1_277.bed,/data/summary_bed/overlap-2_2987.bed \
+    --names Overlap-1_277,Overlap-2_2987 \
+    --wh_size 4,3 \
+    --out /data/Overlaps
+```
+```text
+** Run function: db_venn.r/draw_upset function **
+
+[1] "/data/2019-06_Longevity_subthreshold/postgwas-Jiping2/summary_bed/overlap-1_277.bed" 
+[2] "/data/2019-06_Longevity_subthreshold/postgwas-Jiping2/summary_bed/overlap-2_2987.bed"
+2 File(s) is/are input.
+
+Write file: /data/2019-06_Longevity_subthreshold/postgwas-Jiping2/Overlaps.tsv
+
+A combination matrix with 2 sets and 2 combinations.
+  ranges of combination set size: c(277, 2710).     
+  mode for the combination size: distinct.
+  sets are on rows.
+
+Combination sets are:
+  Overlap-1_277 Overlap-2_2987 code size
+              x              x   11  277
+                             x   01 2710
+
+Sets are:
+             set size
+   Overlap-1_277  277
+  Overlap-2_2987 2987
+Draw plot: /data/2019-06_Longevity_subthreshold/postgwas-Jiping2/Overlaps.png
+
+Job done: 2021-11-13 19:35:05 for 4.7 sec
+```
+
+![](https://github.com/kisudsoe/PostGWAS-tools/blob/master/img/Overlaps.png)
+
+Move to [[Analysis 3. Additional analysis]].
+
+---
+
+# Legacy description
+
+## Run docker container
 
 Run the latest "kisudsoe/postgwas" docker container. You will work on this environment for this analysis.
 
@@ -6,7 +105,7 @@ Run the latest "kisudsoe/postgwas" docker container. You will work on this envir
 docker run -it -v "your\project\folder\path:/data" kisudsoe/postgwas
 ```
 
-# Generating summary tables
+## Generating summary tables
 
 Copy `summ-analysis.sh` file in the image to your working directory.
 
@@ -98,8 +197,7 @@ From the result tsv file, you can make a heatmap plot like below:
 
 ![Annotation heatmap](https://github.com/kisudsoe/PostGWAS-tools/blob/master/img/Fig%204a.%20Annotation%20result.png)
 
-
-# Venn analysis
+## Venn analysis
 
 Enhancer SNPs from Roadmap & ENCODE
 
@@ -162,6 +260,3 @@ Figure draw: /data/20.08-PHD3/venn_Enhancer-TFBS_53_snp_regulome2b_51.png
 ```
 
 ![Enh-Tfbs-RegulomeDB-GTEx](https://github.com/kisudsoe/PostGWAS-tools/blob/master/img/Fig%204c.%20Enh-Tfbs-RegulomeDB-GTEx.png)
-
-
-Move to [[Analysis 3. Additional analysis]].

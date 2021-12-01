@@ -9,12 +9,15 @@ The [RoadMAP project](https://egg2.wustl.edu/roadmap/web_portal/imputed.html) pr
 Downloading the [127 cell type](https://github.com/mdozmorov/genomerunner_web/wiki/Roadmap-cell-types)-specific Roadmap **ChmmModels** BED files (**hg19**) to designated out folder. This process takes about ~35 min depending on your internet speed.
 
 ```bash
+cp /git/PostGWAS-tools/src/db_download.r /src/
 # Downloading roadmap data takes ~35 min
 Rscript postgwas-exe.r \
   --dbdown roadmap \
-  --out db_gwas/roadmap
+  --type 15-state \
+  --out /data/\(common\)_Postgwas_v3/db_gwas/roadmap_15_bed
 ```
-```
+
+```text
 ** Run function: db_download.r/roadmap_down...
 Directory generated: db_gwas/roadmap
 trying URL 'https://egg2.wustl.edu/roadmap/data/byFileType/chromhmmSegmentations/ChmmModels/imputed12marks/jointModel/final/E001_25_imputed12marks_dense.bed.gz'
@@ -43,6 +46,7 @@ Rscript postgwas-exe.r \
   --out db_gwas \
   --enh TRUE
 ```
+
 ```
 ** Run function: db_filter.r/roadmap_filt...
 Reading files..
@@ -69,7 +73,6 @@ Write file: db_gwas/roadmap_enh.bed
 Job done: 2020-02-27 23:57:08 for 2.5 min
 ```
 
-
 ## Enhancer total
 
 ```bash
@@ -78,6 +81,7 @@ Rscript postgwas-exe.r \
   --base	 db_gwas/roadmap \
   --out		 db_gwas
 ```
+
 ```
 ** Run function: db_filter.r/roadmap_filt...
 Reading files..
@@ -119,6 +123,7 @@ Rscript postgwas-exe.r \
   --enh  TRUE \
   --sep  TRUE
 ```
+
 ```
 ** Run function: db_filter.r/roadmap_filt...
 Directory generated: db_gwas/roadmap_enh
@@ -142,7 +147,6 @@ Finished processing 129 files.
 Job done: 2020-03-03 22:04:51 for 3.1 min
 ```
 
-
 # ENCODE Tfbs
 
 The ENCODE ChIP-seq for regulatory transcription factor binding site (Reg-TFBS) cluster data can be downloaded with `wgEncodeRegTfbsClusteredWithCellsV3.bed` file from [UCSC FTP](http://hgdownload.cse.ucsc.edu/goldenpath/hg19/encodeDCC/wgEncodeRegTfbsClustered/) (68 MB) or [bioconductor data ("wgEncodeTfbsV3")](https://www.bioconductor.org/packages/devel/bioc/vignettes/ChIPpeakAnno/inst/doc/ChIPpeakAnno.html).
@@ -155,6 +159,7 @@ Rscript src/enrich.r --split_tfbs \
     --type bed \
     --out db/tfbs_cell
 ```
+
 ```
 ** Run function: db_download.r/encode_down...
   Directory generated: db_gwas/encode
@@ -176,6 +181,7 @@ Rscript src/enrich.r --splittfbs \
     --tfbs db_gwas/wgEncodeRegTfbsClusteredWithCellsV3.bed \
     --out db_gwas/encode_bed
 ```
+
 ```
 ** Run split_tfbs function in enrich.r **
 
@@ -188,7 +194,6 @@ Rscript src/enrich.r --splittfbs \
 90 WERI-Rb-1:   49892 regions, filtering [..........] row = 49892, TFs = 1. Save: db/tfbs_cell/WERI-Rb-1.bed; Job process: 30.4 sec
 91 WI-38:       31216 regions, filtering [..........] row = 31216, TFs = 1. Save: db/tfbs_cell/WI-38.bed; Job process: 20.9 sec
 ```
-
 
 # RegulomeDB
 
@@ -209,6 +214,7 @@ Rscript postgwas-exe.r \
   --dbdown regulome \
   --out db_gwas/regulome
 ```
+
 ```
 ** Run function: db_download.r/regulome_down...
 Directory exists: db_gwas/regulome
@@ -229,10 +235,6 @@ File write: db_gwas/regulome/dbSNP132.Category2.txt.gz.rds
 Job done: 2020-02-27 17:07:17 for 34.7 sec
 ```
 
-
-
-
-
 # Gtex
 
 The [Genotype-Tissue Expression (GTEx)](https://gtexportal.org/home/) project is a public resource to study tissue-specific gene expression and its regulation by eQTLs.
@@ -247,6 +249,7 @@ Rscript postgwas-exe.r \
   --dbdown gtex \
   --out db_gwas/gtex
 ```
+
 ```
 ** Run function: db_download.r/gtex_down...
 Directory exists: db_gwas/gtex
@@ -280,7 +283,6 @@ Saving a compiled RDS file..  db_gwas/gtex/Gtex_Analysis_v8_eQTL_rsid.rds
 Job done: 2020-02-27 19:07:32 for 52.9 min
 ```
 
-
 ## Filter data by p-value <5e-8
 
 [Nominal p-values](https://gtexportal.org/home/documentationPage) from GTEx data were generated for each variant-gene pair by testing the alternative hypothesis that the slope of a linear regression model between genotype and expression deviates from 0.
@@ -292,6 +294,7 @@ Rscript postgwas-exe.r \
   --out db_gwas \
   --pval 5e-8
 ```
+
 ```
 ** Run function: db_filter.r/gtex_filt...
 P-value threshold     = [1] 5e-08
@@ -337,7 +340,6 @@ dbGetQuery(conn, "SELECT * FROM gtex LIMIT 10")
 dbDisconnect(conn)
 ```
 
-
 # lncRNASNP2
 
 ## Download and Convert as RDS files
@@ -353,6 +355,7 @@ Rscript postgwas-exe.r \
   --dbdown lncrna \
   --out db_gwas/lncrna
 ```
+
 ```
 ** Run function: db_download.r/regulome_down...
 Directory exists: db_gwas/lncrna
@@ -424,7 +427,6 @@ dbGetQuery(conn, my_query) %>% print
 dbDisconnect(conn)
 ```
 
-
 # Ensembl Genes
 
 Downloading Ensembl gene coordinates through biomaRt (hg19)
@@ -435,6 +437,7 @@ Rscript postgwas-exe.r \
   --out db_gwas \
   --hg hg19
 ```
+
 ```
 ** Run function: db_download.r/biomart_gene...
 BiomaRt table, dim    = [1] 63677     5
@@ -445,7 +448,6 @@ File write: db_gwas/ensembl_gene_hg19.bed
 
 Job done: 2020-02-28 00:38:13 for 6 sec
 ```
-
 
 # Gene from UCSC table browser
 
@@ -525,7 +527,8 @@ Rscript postgwas-exe.r \
   --base db_gwas/ucsc_tbBrowser_ensGene_CDS_hg19.bed db_gwas/ucsc_tbBrowser_ensGene_wholeGene_hg19.bed db_gwas/ucsc_tbBrowser_ensGene_Up2K_hg19.bed \
   --out db_gwas
 ```
-```
+
+```text
 ** Run function: db_filter.r/lncrna_overlap... ready
 Read CDS file, dim            = [1] 753667      6
 Read Gene file, dim           = [1] 204940     12
@@ -536,3 +539,18 @@ Compile the three UCSC data... [1] 1163547       4
 Write a BED file: db_gwas/ucsc_annot.bed
 Job done: 2020-03-19 21:23:11 for 1.2 min
 ```
+
+# ENCODE - Candidate cis-Regulatory Elements (cCREs)
+
+The Registry contains 1,063,878 human cCREs in GRCh38 (see details at https://screen.wenglab.org/).
+
+* Moore, Jill E., et al. "Expanded encyclopaedias of DNA elements in the human and mouse genomes." *Nature* 583.7818 (2020): 699-710. Doi: [10.1038/s41586-020-2493-4](https://doi.org/10.1038/s41586-020-2493-4)
+
+Registry of cCREs V3 was downloaded from https://api.wenglab.org/screen_v13/fdownloads/V3/GRCh38-cCREs.bed
+
+* All human cCREs are 1,063,878 from 1,518 cell types (BED format).
+* Among the columns: <chr> <start> <end> <rDHS_accession> <cCRE_accession> <group>
+  * Remain the columns: <chr> <start> <end> <group>
+  * By using awk function: `zcat encode-cCREs_hg38.bed.gz | awk '{print $1"\t"$2"\t"$3"\t"$6}' > encode-cCREs_hg38.bed`
+* LiftOver (https://genome.ucsc.edu/cgi-bin/hgLiftOver); the data was converted to hg19.
+* Set the file name as `encode-cCREs_hg19lift.bed.gz`

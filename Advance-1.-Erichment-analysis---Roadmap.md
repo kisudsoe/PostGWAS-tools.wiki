@@ -17,11 +17,13 @@ docker run -it -v "your\project\folder\path:/data" kisudsoe/postgwas
 To get ideas from the whole picture of the chromatin status of candidate SNPs, you can draw a heatmap by running the below command function:
 
 * To filter the data for a specific subset, you can add an option like this: `--f_snp_filt data/summary/snp_roadmap_enh_merge_2234.bed \`
+* You should put which stauts of chromhmm data that you used: at **--chromhmm** option `25status` / `18status` / `15status`.
 
 ```{bash}
 Rscript src/roadmap_summary.r --heatmap \
     --f_roadmap_summ data/roadmap_dist/summary_roadmap.tsv \
     --f_meta db/roadmap_meta.tsv \
+    --chromhmm 25status \
     --annot BLOOD,PANCREAS,THYMUS \
     --f_snps data/summary/snp_encode_tfbs_1538.bed,data/summary/snp_roadmap_enh_merge_2234.bed,data/summary/snp_regulome2b_348.bed,data/gtex_eqtl/snp_union_gtex_eqtl_4092.bed \
     --file_ext png \

@@ -2,6 +2,8 @@
 
 Summary stats for variant prioritization by drawing the UpSet plot
 
+Three results from Roadmap are roadmap_25-enh_prom_#, roadmap_18-enh_prom_#, and roadmap_15-enh_prom_#. Default is using the `roadmap_18-enh_prom_#`.
+
 ```bash
 Rscript postgwas-exe.r --dbvenn upset \
     --base /data/gwas_biomart_32711.bed,/data/summary_bed/roadmap_25-enh_8926.bed,/data/summary_bed/snp_encode_tfbs_6389.bed,/data/summary_bed/snp_regulome2b_581.bed,/data/summary_bed/gtex_eqtl_4245.bed \
@@ -53,6 +55,9 @@ Job done: 2021-11-13 19:20:14 for 4.7 sec
 
 
 Summary stats for prioritized Overlap-1 and Overlap-2 variants
+
+* Overlap-1 = Roadmap_enhancer_promoter (Default: 18 status) + Encode_tfbs + RegulomeDB_2b
+* Overlap-2 = Roadmap_enhancer_promoter (Default: 18 status) + Encode_tfbs + GTEx_eQTLs
 
 ```bash
 Rscript postgwas-exe.r --dbvenn upset \

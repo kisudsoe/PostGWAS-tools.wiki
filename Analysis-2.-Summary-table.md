@@ -2,7 +2,7 @@
 
 Summary stats for variant prioritization by drawing the UpSet plot
 
-Three results from Roadmap are roadmap_25-enh_prom_#, roadmap_18-enh_prom_#, and roadmap_15-enh_prom_#. Default is using the `roadmap_18-enh_prom_#`.
+Three results from Roadmap are `roadmap_25-enh_prom_#`, `roadmap_18-enh_prom_#`, and `roadmap_15-enh_prom_#`. Default is using the `roadmap_18-enh_prom_#`.
 
 ```bash
 Rscript postgwas-exe.r --dbvenn upset \

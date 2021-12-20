@@ -7,6 +7,17 @@ Through Ensembl VEP, you can get various mutation residing information.
 
 ## Summary VEP result by using the postgwas-tools
 
+* Download the result with VEP format (Tab-delimited text) as below example `gwas_biomart_32711.vep.gz`:
+
+```text
+<#Uploaded_Variation> <Location> <Allele> <Consequence> <IMPACT> <...>
+rs772776562	1:962994-962994	A	upstream_gene_variant	MODIFIER	...
+rs772776562	1:962994-962994	C	upstream_gene_variant	MODIFIER	...
+rs772776562	1:962994-962994	T	upstream_gene_variant	MODIFIER	...
+rs772776562	1:962994-962994	A	intron_variant	MODIFIER	...
+...
+``` 
+
 * Using VEP meta file in `db_gwas`: "vep_consequences_meta.tsv"
 
 ```R

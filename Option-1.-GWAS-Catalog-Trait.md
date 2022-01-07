@@ -17,7 +17,7 @@ docker run -it -v "your\project\folder\path:/data" kisudsoe/postgwas
 
 # Generating pivot tables
 
-Generating summary tables for EFO_0003917.
+[Scenario 1] Generating summary tables for EFO_0003917.
 
 ```bash
 Rscript postgwas-exe.r \
@@ -43,7 +43,7 @@ Write traits pivot: /data/gwas/EFO_0003917-premature_birth_study.tsv
 Job done: 2021-06-10 18:03:28 for 0.5 sec
 ```
 
-Generating summary tables for multiple traits at `/data/20.08-Preterm_birth/gwascatalog` folder.
+[Scenario 2] Generating summary tables for multiple traits at `/data/20.08-Preterm_birth/gwascatalog` folder.
 
 ```bash
 Rscript postgwas-exe.r \

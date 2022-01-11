@@ -7,7 +7,7 @@ Through Ensembl VEP, you can get various mutation residing information.
 
 ## Summary VEP result by using the postgwas-tools
 
-* Download the result with VEP format (Tab-delimited text) as below example `gwas_biomart_32711.vep.gz`:
+* Download the result with TEXT format (Tab-delimited) as below example `gwas_biomart_32711.txt.gz`:
 
 ```text
 <#Uploaded_Variation> <Location> <Allele> <Consequence> <IMPACT> <...>
@@ -22,7 +22,7 @@ rs772776562	1:962994-962994	A	intron_variant	MODIFIER	...
 
 ```R
 Rscript postgwas-exe.r --utils vep \
-    --vep /data/ensembl_vep/gwas_biomart_32711.vep.gz \
+    --vep /data/ensembl_vep/gwas_biomart_32711.txt.gz \
     --meta /data/db_gwas/vep_consequences_meta.tsv \
     --out /data/ensembl_vep
 ```

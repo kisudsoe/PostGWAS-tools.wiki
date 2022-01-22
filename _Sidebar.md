@@ -19,6 +19,7 @@
 # 3. Advanced analysis
 
 * [[Advance 1. Erichment analysis - Roadmap]]
+* [[Advance 2. Gene-set analysis]]
 
 # Supplementary info.
 

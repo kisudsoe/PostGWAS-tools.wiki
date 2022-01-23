@@ -22,9 +22,9 @@ docker run -it -v "your\project\folder\path:/data" kisudsoe/postgwas
 To select high-expressed genes from gene expression patterns, you can draw a heatmap by running the below command function:
 
 * Select DBs at **--db_name** option between `gtex` / `dice`.
-* For heatmap colors, set **--col_range** option. For example, "-1,1,3,5" for black, cornflowerblue, yellow, and red colors, respectively.
-* For hClust criteria, set **--clust_cut** option. For example, "7,7" for row cluster cut and column cluster cut, respectively.
-* For plot width and height, set **--wh_size** option. For example, "15,15" for width and height sizes (inches), respectively.
+* For heatmap colors, set **--col_range** option. For example, `-1,1,3,5` for black, cornflowerblue, yellow, and red colors, respectively.
+* For hClust criteria, set **--clust_cut** option. For example, `7,7` for row cluster cut and column cluster cut, respectively.
+* For plot width and height, set **--wh_size** option. For example, `15,15` for width and height sizes (inches), respectively.
 * For plot format, set **--file_ext** option between `png` / `svg`.
 
 ```{bash}

@@ -15,7 +15,7 @@ docker run -it -v "your\project\folder\path:/data" kisudsoe/postgwas
 ## Prepare gene list from eQTL data
 
 * From postgwas program generated `genome_tsv/gtex-signif_#.tsv` file, you can extract Ensgid list.
-* Prepare a tab delimited text file including <Ensgid> column with/without annotation(s).
+* Prepare a tab delimited text file including `<Ensgid>` column with/without annotation(s).
 
 ## Heatmap for GTEx/DICE TPM data
 

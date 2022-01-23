@@ -1,10 +1,11 @@
-Before you start enrichment analysis, you should check your results are produced from the latest `ann-analysis.sh` and `summ-analysis.sh` bash files.
+Before you start enrichment analysis, you should check your results are produced from the latest `run-analysis.sh` bash file.
 
 # Run docker container
 
 Run the latest "kisudsoe/postgwas" docker container. You will work on this environment for this analysis.
 
 ```CMD
+docker pull kisudsoe/postgwas
 docker run -it -v "your\project\folder\path:/data" kisudsoe/postgwas
 ```
 

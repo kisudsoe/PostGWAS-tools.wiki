@@ -1,0 +1,52 @@
+Before you start enrichment analysis, you should check your results are produced from the latest `run-analysis.sh` bash file.
+
+# Run docker container
+
+Run the latest "kisudsoe/postgwas" docker container. You will work on this environment for this analysis.
+
+```CMD
+docker pull kisudsoe/postgwas
+docker run -it -v "your\project\folder\path:/data" kisudsoe/postgwas
+```
+
+
+# GTEx/DICE gene expression data 
+
+## Heatmap for GTEx/DICE TPM data
+
+To select high-expressed genes from gene expression patterns, you can draw a heatmap by running the below command function:
+
+* Select DBs at **--db_name** option between `gtex` / `dice`.
+* For heatmap colors, set **--col_range** option. For example, "-1,1,3,5" for black, cornflowerblue, yellow, and red colors, respectively.
+* For hClust criteria, set **--clust_cut** option. For example, "7,7" for row cluster cut and column cluster cut, respectively.
+* For plot width and height, set **--wh_size** option. For example, "15,15" for width and height sizes (inches), respectively.
+* For plot format, set **--file_ext** option between `png` / `svg`.
+
+```{bash}
+Rscript src/gene_analysis.r --heatmap \
+    --ensgid    data/eqtl_genes_58.txt \
+    --db_name   gtex \
+    --db_path   db_gwas/gene_tpm \
+    --col_range -1,1,3,5 \
+    --clust_cut 7,7 \
+    --wh_size   15,15 \
+    --file_ext  svg \
+    --out       data/genes
+```
+```
+** Run heatmap function in gene_analysis.r **
+
+Input genes = 58
+Read TPM data: gtex = [1] 56200    56
+Extract TPM data = [1] 57 54
+* Heatmap will not include genes, ENSG00000264198
+Set columns -> done
+After remove NA from TPM = [1] 57 54
+Annot data = [1] 57  1
+* Set configurations -> done
+* Draw heatmap: data/genes/eqtl_genes_58-gtex.svg
+
+Job done for 11.8 sec
+```
+
+![](https://github.com/kisudsoe/PostGWAS-tools/blob/master/img/eqtl_genes_58-gtex.svg)

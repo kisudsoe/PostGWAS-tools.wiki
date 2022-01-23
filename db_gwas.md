@@ -147,6 +147,8 @@ Finished processing 129 files.
 Job done: 2020-03-03 22:04:51 for 3.1 min
 ```
 
+
+
 # ENCODE Tfbs
 
 The ENCODE ChIP-seq for regulatory transcription factor binding site (Reg-TFBS) cluster data can be downloaded with `wgEncodeRegTfbsClusteredWithCellsV3.bed` file from [UCSC FTP](http://hgdownload.cse.ucsc.edu/goldenpath/hg19/encodeDCC/wgEncodeRegTfbsClustered/) (68 MB) or [bioconductor data ("wgEncodeTfbsV3")](https://www.bioconductor.org/packages/devel/bioc/vignettes/ChIPpeakAnno/inst/doc/ChIPpeakAnno.html).
@@ -195,6 +197,8 @@ Rscript src/enrich.r --splittfbs \
 91 WI-38:       31216 regions, filtering [..........] row = 31216, TFs = 1. Save: db/tfbs_cell/WI-38.bed; Job process: 20.9 sec
 ```
 
+
+
 # RegulomeDB
 
 ## Download data
@@ -235,7 +239,9 @@ File write: db_gwas/regulome/dbSNP132.Category2.txt.gz.rds
 Job done: 2020-02-27 17:07:17 for 34.7 sec
 ```
 
-# Gtex
+
+
+# Gtex eQTLs
 
 The [Genotype-Tissue Expression (GTEx)](https://gtexportal.org/home/) project is a public resource to study tissue-specific gene expression and its regulation by eQTLs.
 
@@ -340,6 +346,84 @@ dbGetQuery(conn, "SELECT * FROM gtex LIMIT 10")
 dbDisconnect(conn)
 ```
 
+
+
+# GTEx Transcirpt TPM by tissue
+
+## Download data
+
+Downloaded from https://gtexportal.org/home/datasets: Median gene-level TPM by tissue. Median expression was calculated from the file GTEx_Analysis_2017-06-05_v8_RNASeQCv1.1.9_gene_tpm.gct.gz.
+
+* [GTEx_Analysis_2017-06-05_v8_RNASeQCv1.1.9_gene_median_tpm.gct.gz](https://storage.googleapis.com/gtex_analysis_v8/rna_seq_data/GTEx_Analysis_2017-06-05_v8_RNASeQCv1.1.9_gene_median_tpm.gct.gz) (6.7 MB)
+* Changed the file name to `gene_tpm/GTEx_v8_gene_median_tpm.gct.gz`
+
+## Prepare Ensgid and tissue names
+
+Remove version number from the Ensgid
+
+```R
+library(dplyr)
+gtex = read.delim('GTEx_v8_gene_median_tpm.gct.gz',skip=2)
+
+# Remover version numbers
+ensgid = lapply(gtex$Name, function(x) { strsplit(x,'[.]')[[1]][1] }) %>% unlist
+gtex$Name = ensgid
+
+# Cleaning tissue names
+tissues = colnames(gtex)
+tissues = gsub('\\.\\.\\.'," - ",tissues)
+tissues = gsub('\\.\\.'," (",tissues)
+tissues = gsub('\\.$',")",tissues)
+tissues = gsub('\\.'," ",tissues)
+colnames(gtex) = tissues
+
+# Save as tsv file
+write.table(gtex,'GTEx_v8_gene_median_tpm.tsv',sep='\t',row.names=F,quote=F)
+```
+
+Save the result file as `gene_tpm/GTEx_v8_gene_median_tpm.tsv.gz`
+
+
+
+# DICE Gene Expression Mean TPM by cell types
+
+## Download data
+
+Downloaded from https://dice-database.org/downloads#expression_download: RNA expression data for each cell type reported as transcripts per million (TPM). Each row contains the expression value for the gene indicated in column A, and starting in column D are individual replicates from different donors. Replicates from the same donor are not necessarily in the same column.
+
+* [All cell types (Mean TPM)](https://dice-database.org/download/mean_tpm_merged.csv) (10.5 MB)
+* Changed the file name to `DICE_mean_tpm_merged.csv.gz`
+
+## Add gene symbols
+
+```R
+library(dplyr)
+dice = read.csv('DICE_mean_tpm_merged.csv.gz')
+colnames(dice)[1] = 'Ensgid'
+ensg_bed = read.delim('../ensembl_gene_hg19.bed.gz',header=F)
+colnames(ensg_bed) = c('Chr','Start','End','Name')
+
+# Split the Name by '//'
+ensgid_li = lapply(ensg_bed$Name, function(x) {
+    x1 = strsplit(x, '//')[[1]]
+    data.frame(Ensgid=x1[1], Symbol=x1[2])
+})
+ensgid_df = data.table::rbindlist(ensgid_li)
+
+# Merge the symbol to DICE TPM table by Ensgid
+dice_merge = merge(ensgid_df,dice, by='Ensgid', all.y=T)
+
+# Cleaning tissue names
+colnames(dice_merge) = c("Ensgid","Symbol","T cell, CD4, naive [activated]","NK cell, CD56dim CD16+","T cell, CD4, TFH","T cell, CD4, memory TREG","T cell, CD4, TH1/17","B cell, naive","T cell, CD4, TH2","T cell, CD4, TH1","T cell, CD4, naive","T cell, CD4, TH17","Monocyte, classical","Monocyte, non-classical","T cell, CD4, naive TREG","T cell, CD8, naive","T cell, CD8, naive [activated]")
+
+# Save as tsv file
+write.table(dice_merge,'DICE_mean_tpm_merged.tsv',sep='\t',row.names=F,quote=F)
+```
+
+Save the result file as `gene_tpm/DICE_mean_tpm_merged.tsv.gz`
+
+
+
 # lncRNASNP2
 
 ## Download and Convert as RDS files
@@ -427,6 +511,8 @@ dbGetQuery(conn, my_query) %>% print
 dbDisconnect(conn)
 ```
 
+
+
 # Ensembl Genes
 
 Downloading Ensembl gene coordinates through biomaRt (hg19)
@@ -448,6 +534,8 @@ File write: db_gwas/ensembl_gene_hg19.bed
 
 Job done: 2020-02-28 00:38:13 for 6 sec
 ```
+
+
 
 # Gene from UCSC table browser
 
@@ -539,6 +627,8 @@ Compile the three UCSC data... [1] 1163547       4
 Write a BED file: db_gwas/ucsc_annot.bed
 Job done: 2020-03-19 21:23:11 for 1.2 min
 ```
+
+
 
 # ENCODE - Candidate cis-Regulatory Elements (cCREs)
 

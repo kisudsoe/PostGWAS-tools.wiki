@@ -40,6 +40,17 @@ Run `run-analysis.sh` file to get union lits:
 bash /data/run-analysis.sh
 ```
 
+Results:
+
+* `log-*.txt` files: Logging messages from the program with brief summary of each step.
+* `genome_tsv/` folder: Containing intersect results with TSV format from the basic data.
+* `summary_bed/` folder: Containing intersect results with BED format the basic data.
+* `custom_tsv/` folder: Containing intersect results with TSV format from the Corces et al., 2020, Nott et al., 2020 data, and any additional data by the user.
+* `roadmap_*/` folders: Containing intersect results with BED format from the Roadmap data by tissue/cell types.
+* `encode_*/` folders: Containing intersect results with BED/TSV formats from the ENCODE data by cell types.
+* `gtex_eqtl/` folder: Containing intersect results with BED format from the GTEx data by tissue types.
+
+
 
 From the generated log files `log_*.txt`, you can make a summary figure like this (Venn diagram and SNPsea results will generate at [[Basic 2. Summary plots]] and [[Basic 3. Variant effect analysis]], respectively):
 

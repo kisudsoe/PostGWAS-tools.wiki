@@ -24,3 +24,4 @@
 # Supplementary info.
 
 * [[db_gwas]]
+* [[Legacy codes]]

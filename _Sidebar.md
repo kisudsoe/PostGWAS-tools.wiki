@@ -12,9 +12,9 @@
 
 # 2. Basic analysis
 
-* [[Analysis 1. Functional annotations]]
-* [[Analysis 2. Summary table]]
-* [[Analysis 3. Additional analysis]]
+* [[Basic 1. Functional annotations]]
+* [[Basic 2. Summary plots]]
+* [[Basic 3. Variant effect analysis]]
 
 # 3. Advanced analysis
 

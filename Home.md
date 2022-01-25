@@ -32,13 +32,14 @@ See details in [[Usage]] page.
 
 # 2. Basic analysis
 
-* [[Analysis 1. Functional annotations]]
-* [[Analysis 2. Summary table]]
-* [[Analysis 3. Additional analysis]]
+* [[Basic 1. Functional annotations]]
+* [[Basic 2. Summary plots]]
+* [[Basic 3. Variant effect analysis]]
 
 # 3. Advanced analysis
 
 * [[Advance 1. Erichment analysis - Roadmap]]
+* [[Advance 2. Gene-set analysis]]
 
 # Additional information
 

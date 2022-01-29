@@ -11,6 +11,7 @@ Rscript postgwas-exe.r --dbvenn upset \
     --base /data/gwas_biomart_32711.bed,/data/summary_bed/roadmap_25-enh_8926.bed,/data/summary_bed/snp_encode_tfbs_6389.bed,/data/summary_bed/snp_regulome2b_581.bed,/data/summary_bed/gtex_eqtl_4245.bed \
     --names candidate_32711,Roadmap_enhancer_8926,Encode_tfbs_6389,RegulomeDB_2b_581,GTEx_eQTLs_4245 \
     --wh_size 8.5,3.5 \
+    --file_ext png \
     --out /data/candidate_snp_32711
 ```
 ```text

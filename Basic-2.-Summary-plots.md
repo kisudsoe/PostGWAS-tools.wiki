@@ -67,6 +67,7 @@ Rscript postgwas-exe.r --dbvenn upset \
     --base /data/summary_bed/overlap-1_277.bed,/data/summary_bed/overlap-2_2987.bed \
     --names Overlap-1_277,Overlap-2_2987 \
     --wh_size 4,3 \
+    --file_ext png \
     --out /data/Overlaps
 ```
 ```text

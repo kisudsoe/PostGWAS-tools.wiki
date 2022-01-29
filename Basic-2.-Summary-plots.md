@@ -4,6 +4,8 @@ Summary stats for variant prioritization by drawing the UpSet plot
 
 Three results from Roadmap are `roadmap_25-enh_prom_#`, `roadmap_18-enh_prom_#`, and `roadmap_15-enh_prom_#`. Default is using the `roadmap_18-enh_prom_#`.
 
+If you want to change the format of plot, use `--file_ext` option to choose between `png` or `svg`.
+
 ```bash
 Rscript postgwas-exe.r --dbvenn upset \
     --base /data/gwas_biomart_32711.bed,/data/summary_bed/roadmap_25-enh_8926.bed,/data/summary_bed/snp_encode_tfbs_6389.bed,/data/summary_bed/snp_regulome2b_581.bed,/data/summary_bed/gtex_eqtl_4245.bed \

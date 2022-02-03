@@ -222,4 +222,12 @@ Write file:     /data/20.08-Preterm_birth/gwas_hg38_biomart_2615.bed
 Job done: 2020-08-12 20:41:24 for 2.9 sec
 ```
 
-Using SNP list BED file, move to [[Analysis 1. Functional annotations]] page.
+Using SNP list BED file, move to [[Basic 1. Functional annotations]] page.
+
+---
+
+## Get cytoband information (hg19)
+
+```{r}
+Rscript src/utils.r --cytoband --base data/gwas_biomart_17510_sort.bed –out data
+```

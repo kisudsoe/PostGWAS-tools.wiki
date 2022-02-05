@@ -20,9 +20,9 @@ rs772776562	1:962994-962994	A	intron_variant	MODIFIER	...
 
 * Using VEP meta file in `db_gwas`: "vep_consequences_meta.tsv"
 
-```R
-Rscript postgwas-exe.r --utils vep \
-    --vep /data/ensembl_vep/gwas_biomart_32711.txt.gz \
+```R 
+Rscript src/utils.r --vep \
+    --base /data/ensembl_vep/gwas_biomart_32711.txt.gz \
     --meta /data/db_gwas/vep_consequences_meta.tsv \
     --out /data/ensembl_vep
 ```

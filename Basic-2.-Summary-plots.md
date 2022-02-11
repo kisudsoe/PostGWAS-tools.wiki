@@ -7,7 +7,7 @@ Three results from Roadmap are `roadmap_25-enh_prom_#`, `roadmap_18-enh_prom_#`,
 If you want to change the format of plot, use `--file_ext` option to choose between `png` or `svg`.
 
 ```bash
-Rscript postgwas-exe.r --dbvenn upset \
+Rscript src/db_summ.r --upset \
     --base /data/gwas_biomart_32711.bed,/data/summary_bed/roadmap_25-enh_8926.bed,/data/summary_bed/snp_encode_tfbs_6389.bed,/data/summary_bed/snp_regulome2b_581.bed,/data/summary_bed/gtex_eqtl_4245.bed \
     --names candidate_32711,Roadmap_enhancer_8926,Encode_tfbs_6389,RegulomeDB_2b_581,GTEx_eQTLs_4245 \
     --wh_size 8.5,3.5 \
@@ -15,7 +15,7 @@ Rscript postgwas-exe.r --dbvenn upset \
     --out /data/candidate_snp_32711
 ```
 ```text
-** Run function: db_venn.r/draw_upset function **
+** Run function: src/db_summ.r/draw_upset function **
 
 [1] "/data/2019-06_Longevity_subthreshold/postgwas-Jiping2/gwas_biomart_32711.bed"
 [2] "/data/2019-06_Longevity_subthreshold/postgwas-Jiping2/summary_bed/roadmap_25-enh_8926.bed" 
@@ -63,7 +63,7 @@ Summary stats for prioritized Overlap-1 and Overlap-2 variants
 * Overlap-2 = Roadmap_enhancer_promoter (Default: 18 status) + Encode_tfbs + GTEx_eQTLs
 
 ```bash
-Rscript postgwas-exe.r --dbvenn upset \
+Rscript src/db_summ.r --upset \
     --base /data/summary_bed/overlap-1_277.bed,/data/summary_bed/overlap-2_2987.bed \
     --names Overlap-1_277,Overlap-2_2987 \
     --wh_size 4,3 \
@@ -71,7 +71,7 @@ Rscript postgwas-exe.r --dbvenn upset \
     --out /data/Overlaps
 ```
 ```text
-** Run function: db_venn.r/draw_upset function **
+** Run function: src/db_summ.r/draw_upset function **
 
 [1] "/data/2019-06_Longevity_subthreshold/postgwas-Jiping2/summary_bed/overlap-1_277.bed" 
 [2] "/data/2019-06_Longevity_subthreshold/postgwas-Jiping2/summary_bed/overlap-2_2987.bed"

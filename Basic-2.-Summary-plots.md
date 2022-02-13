@@ -1,3 +1,12 @@
+# Run docker container
+
+Run the latest "kisudsoe/postgwas" docker container. You will work on this environment for this analysis.
+
+```CMD
+docker pull kisudsoe/postgwas:latest # Update to latest image
+docker run -it --rm -v "your\project\folder\path:/data" kisudsoe/postgwas
+```
+
 # Draw UpSet plots
 
 Summary stats for variant prioritization by drawing the UpSet plot

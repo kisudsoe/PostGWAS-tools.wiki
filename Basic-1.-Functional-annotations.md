@@ -3,8 +3,8 @@
 Run the latest "kisudsoe/postgwas" docker container. You will work on this environment for this analysis.
 
 ```CMD
-docker pull kisudsoe/postgwas # Update latest image before you start
-docker run -it -v "your\project\folder\path:/data" kisudsoe/postgwas
+docker pull kisudsoe/postgwas:latest # Update to latest image
+docker run -it --rm -v "your\project\folder\path:/data" kisudsoe/postgwas
 ```
 
 Copy `run-analysis.sh` file in the image to your working directory.

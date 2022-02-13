@@ -5,7 +5,8 @@
 Run the latest "kisudsoe/postgwas" docker container. You will work on this environment for this analysis.
 
 ```CMD
-docker run -it -v "your\project\folder\path:/data" kisudsoe/postgwas
+docker pull kisudsoe/postgwas:latest # Update to latest image
+docker run -it --rm -v "your\project\folder\path:/data" kisudsoe/postgwas
 ```
 
 # Search age-related gene

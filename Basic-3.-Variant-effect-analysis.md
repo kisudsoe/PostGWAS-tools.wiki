@@ -18,9 +18,16 @@ rs772776562	1:962994-962994	A	intron_variant	MODIFIER	...
 ...
 ``` 
 
+* Run docker container
+
+```CMD
+docker pull kisudsoe/postgwas:latest # Update to latest image
+docker run -it --rm -v "your\project\folder\path:/data" kisudsoe/postgwas
+```
+
 * Using VEP meta file in `db_gwas`: "vep_consequences_meta.tsv"
 
-```R 
+```bash
 Rscript src/utils.r --vep \
     --base /data/ensembl_vep/gwas_biomart_32711.txt.gz \
     --meta /data/db_gwas/vep_consequences_meta.tsv \

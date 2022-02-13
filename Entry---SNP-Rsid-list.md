@@ -229,5 +229,5 @@ Using SNP list BED file, move to [[Basic 1. Functional annotations]] page.
 ## Get cytoband information (hg19)
 
 ```{r}
-Rscript src/utils.r --cytoband --base data/gwas_biomart_17510_sort.bed –out data
+Rscript src/utils.r --cytoband --base data/gwas_biomart_17510_sort.bed --out data
 ```

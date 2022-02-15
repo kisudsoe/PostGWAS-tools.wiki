@@ -55,3 +55,46 @@ Job done for 11.8 sec
 ```
 
 ![](https://github.com/kisudsoe/PostGWAS-tools/blob/master/img/eqtl_genes_58-gtex.svg)
+
+
+
+```{bash}
+Rscript src/gene_analysis.r --heatmap \
+    --ensgid    data/eqtl_genes_58.txt \
+    --db_name   gtex \
+    --db_path   db_gwas/gene_tpm \
+    --col_range -1,1,3,5 \
+    --clust_cut 7,7 \
+    --wh_size   15,15 \
+    --file_ext  svg \
+    --out       data/genes
+Rscript src/gene_analysis.r --heatmap \
+    --ensgid    data/hic_eqtl_gene_80.tsv \
+    --annotate  FALSE \
+    --db_name   dice \
+    --db_path   db_gwas/gene_tpm \
+    --col_range -1,1,2,3 \
+    --clust_cut 4,9.5 \
+    --wh_size   8,18 \
+    --file_ext  png \
+    --out       data
+```
+```
+** Run heatmap function in gene_analysis.r **
+
+  Input genes = 80
+  Read TPM data: dice = [1] 57773    17
+  Extract TPM data = [1] 79 15
+  * Heatmap will not include gene(s), ENSG00000276778
+  Set columns -> done
+  After remove NA from TPM = [1] 77 15
+  * Genes have NA values, ENSG00000225765_AC068535.3
+  * Genes have NA values, ENSG00000230971_AC005703.3
+  Annot data = [1] 77  2
+  * Show annotations = FALSE
+  * Set configurations -> done
+  * Draw heatmap: h1 -> done
+  * /skim/Syncthing/Suh-Lab-Work/2020-09_Preterm_birth/gtex_heatmap/hic_eqtl_gene_80-dice.svg
+```
+
+Example plot will be added soon.

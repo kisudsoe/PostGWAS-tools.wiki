@@ -36,7 +36,7 @@ Rscript src/gene_analysis.r --heatmap \
     --clust_cut 7,7 \
     --wh_size   15,15 \
     --file_ext  svg \
-    --out       data/genes
+    --out       data/heatmap
 ```
 ```
 ** Run heatmap function in gene_analysis.r **
@@ -57,17 +57,9 @@ Job done for 11.8 sec
 ![](https://github.com/kisudsoe/PostGWAS-tools/blob/master/img/eqtl_genes_58-gtex.svg)
 
 
+Generate heatmap for DICE 
 
 ```{bash}
-Rscript src/gene_analysis.r --heatmap \
-    --ensgid    data/eqtl_genes_58.txt \
-    --db_name   gtex \
-    --db_path   db_gwas/gene_tpm \
-    --col_range -1,1,3,5 \
-    --clust_cut 7,7 \
-    --wh_size   15,15 \
-    --file_ext  svg \
-    --out       data/genes
 Rscript src/gene_analysis.r --heatmap \
     --ensgid    data/hic_eqtl_gene_80.tsv \
     --annotate  FALSE \
@@ -77,7 +69,7 @@ Rscript src/gene_analysis.r --heatmap \
     --clust_cut 4,9.5 \
     --wh_size   8,18 \
     --file_ext  png \
-    --out       data
+    --out       data/heatmap
 ```
 ```
 ** Run heatmap function in gene_analysis.r **
@@ -97,4 +89,43 @@ Rscript src/gene_analysis.r --heatmap \
   * data/hic_eqtl_gene_80-dice.svg
 ```
 
-Example plot will be added soon.
+<img src="https://github.com/kisudsoe/PostGWAS-tools/blob/master/img/hic_eqtl_gene_80-dice.png" width="50%;" />
+
+
+# Heatmap for eQTL slope table
+
+From the `genome_tsv/summary_bed_gtex_slope_pivot.tsv`, you can draw a heatmap by running below command function:
+
+* `Optional` For filter genes by Ensgid, add **--filt_gene** option with path of tab delimited text file including `<Engsid>` column.
+
+```{bash}
+Rscript src/gene_analysis.r --slope \
+    --slope_table data/genome_tsv/summary_bed_gtex_slope_pivot.tsv \
+    --wh_size     11,14 \
+    --file_ext    png \
+    --out         data/heatmap
+
+Rscript src/gene_analysis.r --slope \
+    --slope_table $WORKDIR/test_summary_bed_gtex_slope_pivot.tsv \
+    --filt_gene   $WORKDIR/hic_eqtl_gene_30.tsv \
+    --wh_size     11,7 \
+    --file_ext    png \
+    --out         $WORKDIR
+```
+```
+** Run gtex_slope function in gene_analysis.r **
+
+  Input data/genome_tsv/test_summary_bed_gtex_slope_pivot.tsv = [1] 63 48
+  Input data/hic_eqtl_gene_30.tsv = [1] 30
+  Filter by ensgid = [1] 30 48
+  Extract slopes -> Set row names -> done
+  Arrange: rows -> columns -> done
+  Set heatmap configures -> done
+  Draw heatmp: data/heatmap/test_summary_bed_gtex_slope_pivot-test_summary_bed_gtex_slope_pivot-slope.png
+
+Job done: 2022-02-15 04:15:31 for 3 sec
+```
+
+<img src="https://github.com/kisudsoe/PostGWAS-tools/blob/master/img/summary_bed_gtex_slope_pivot-gene_30-slope.png" width="75%;" />
+
+

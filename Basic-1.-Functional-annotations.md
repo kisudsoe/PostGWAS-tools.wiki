@@ -73,11 +73,12 @@ Below this description is for step by step analysis.
 * [[Suppl 6. lncRNASNP2]]: Annotating lncRNA to SNPs
 * [[Suppl 7. GTEx eQTLs]]: Annotating tissue-specific eQTL gene association to SNPs
 
+
 Code for run the summary step
 
 ```bash
 Rscript src/db_summ.r --summ \
-    --base     data/summary_bed data/gtex_eqtl \
+    --base     data/summary_bed,data/gtex_eqtl \
     --out      data/genome_tsv \
     --sub_dir  FALSE \
     --ann_gwas data/candidate_snps.tsv \

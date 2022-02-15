@@ -72,3 +72,16 @@ Below this description is for step by step analysis.
 * [[Suppl 5. RegulomeDB]]: Annotating RoadmapDB ≥2b evidences to SNPs
 * [[Suppl 6. lncRNASNP2]]: Annotating lncRNA to SNPs
 * [[Suppl 7. GTEx eQTLs]]: Annotating tissue-specific eQTL gene association to SNPs
+
+Code for run the summary step
+
+```bash
+Rscript src/db_summ.r --summ \
+    --base     data/summary_bed data/gtex_eqtl \
+    --out      data/genome_tsv \
+    --sub_dir  FALSE \
+    --ann_gwas data/candidate_snps.tsv \
+    --ann_encd data/genome_tsv/encode_tfbs.tsv \
+    --ann_near data/genome_tsv/nearest_gene.tsv \
+    --ann_gtex data/genome_tsv/gtex_signif_#.tsv
+```

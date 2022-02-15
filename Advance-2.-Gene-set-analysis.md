@@ -94,7 +94,7 @@ Rscript src/gene_analysis.r --heatmap \
   * Show annotations = FALSE
   * Set configurations -> done
   * Draw heatmap: h1 -> done
-  * /skim/Syncthing/Suh-Lab-Work/2020-09_Preterm_birth/gtex_heatmap/hic_eqtl_gene_80-dice.svg
+  * data/hic_eqtl_gene_80-dice.svg
 ```
 
 Example plot will be added soon.

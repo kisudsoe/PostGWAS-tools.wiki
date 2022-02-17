@@ -61,20 +61,14 @@ Summary diagram example 1:
 Move to [[basic 2. Summary plots]].
 
 
-# (Optional) Run function step by step
+# (Optional) Run the summary step
 
-Below this description is for step by step analysis.
+Summary function will generate multiple TSV files.
 
-* [[Suppl 1. Measuring distance by bedtools]]: Using `bedtools`, measuring the distance from query SNPs to the epigenomic annotations. Automatic generate bash script and run it
-* [[Suppl 2. UCSC tags separation]]: Separating `ucsc_annot` into `cds`, `proximal promoter`, `whole gene tags`.
-* [[Suppl 3. Roadmap merge and cell type]]: Annotating merged enhancers and cell type-specific enhancers by following meta-information, `db_gwas/roadmap_meta.tsv`
-* [[Suppl 4. ENCODE Tfbs]]: Annotating TF binding motifs to SNPs
-* [[Suppl 5. RegulomeDB]]: Annotating RoadmapDB ≥2b evidences to SNPs
-* [[Suppl 6. lncRNASNP2]]: Annotating lncRNA to SNPs
-* [[Suppl 7. GTEx eQTLs]]: Annotating tissue-specific eQTL gene association to SNPs
-
-
-Code for run the summary step
+* `--ann_encd <genome_tsv/encode_tsbs.tsv>`: Will generate summary table (SNP-TF pairs) of ENCODE TFBS data.
+* `--ann_near <genome_tsv/nearest_gene.tsv>`: Will generate summary table (SNP-nearest gene pairs) of ENSEMBL nearest genes.
+* `--ann_gtex <genome_tsv/gtex_signif_#.tsv>`: Will generate summary table (eQTL-gene-tissue triplets) of GTEx eQTL data.
+* `--ann_gwas <candidate_snps.tsv>`: Will generate GWAS summary table with all annotations that you input.
 
 ```bash
 Rscript src/db_summ.r --summ \
@@ -86,3 +80,38 @@ Rscript src/db_summ.r --summ \
     --ann_near data/genome_tsv/nearest_gene.tsv \
     --ann_gtex data/genome_tsv/gtex_signif_#.tsv
 ```
+
+# (Optional) If you want to merge or intersect bed files,
+
+* `--intersect <default:FALSE>`: for intersected result, you should set as `TRUE`.
+
+```bash
+Rscript src/db_summ.r --uniset \
+    --base      data/summary_bed/roadmap_18-enh_prom_1284.bed,data/summary_bed/snp_encode_tfbs_367.bed \
+    --out       data/test/enh_prom_tfbs \
+    --out_bed   data/test/enh_prom_tfbs \
+    --intersect TRUE
+```
+
+# (Optional) If you want to find gene symbols and names by Ensgids,
+
+* `--ensgid <path for ensgids file>`: A file including a single column of Ensgids without column name.
+
+```bash
+Rscript src/db_summ.r --qry_ensgid \
+    --ensgid  data/ \
+    --out     data/test/ensgid
+```
+
+
+# (Optional) Run function step by step
+
+Below this description is for step by step analysis.
+
+* [[Suppl 1. Measuring distance by bedtools]]: Using `bedtools`, measuring the distance from query SNPs to the epigenomic annotations. Automatic generate bash script and run it
+* [[Suppl 2. UCSC tags separation]]: Separating `ucsc_annot` into `cds`, `proximal promoter`, `whole gene tags`.
+* [[Suppl 3. Roadmap merge and cell type]]: Annotating merged enhancers and cell type-specific enhancers by following meta-information, `db_gwas/roadmap_meta.tsv`
+* [[Suppl 4. ENCODE Tfbs]]: Annotating TF binding motifs to SNPs
+* [[Suppl 5. RegulomeDB]]: Annotating RoadmapDB ≥2b evidences to SNPs
+* [[Suppl 6. lncRNASNP2]]: Annotating lncRNA to SNPs
+* [[Suppl 7. GTEx eQTLs]]: Annotating tissue-specific eQTL gene association to SNPs

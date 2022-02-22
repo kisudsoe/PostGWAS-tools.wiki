@@ -11,7 +11,7 @@ docker run -it --rm -v "your\project\folder\path:/data" kisudsoe/postgwas
 
 
 
-# Roadmap ChromHMM data
+# 1-1. Roadmap ChromHMM data
 
 ## Heatmap for chromatin status
 
@@ -52,7 +52,7 @@ Job done: 2021-02-04 03:15:41 for 47.1 sec
 | ![](https://github.com/kisudsoe/PostGWAS-tools/blob/master/img/roadmap_summ_enh_tfbs_982.png) | ![](https://github.com/kisudsoe/PostGWAS-tools/blob/master/img/roadmap_summ_overlap1_164.png)               |
 
 
-# Enrichment test for chromatin status
+# 1-2. Enrichment test for chromatin status
 
 To generate a summary table of Roadmap ChromHMM by SNPs, run the below command function by performing GSEA.
 
@@ -149,7 +149,7 @@ Job done: 2021-02-05 03:23:00 for 6 sec
 ![](https://github.com/kisudsoe/PostGWAS-tools/blob/master/img/merged_2.png)
 
 
-# Transcription factor analysis
+# 1-3. Transcription factor analysis
 
 To identify T1D enriched TFs and their cell types, run the below command:
 

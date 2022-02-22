@@ -154,7 +154,7 @@ Rscript gene_analysis.r --locuszoom \
     --tissue Brain_Caudate_basal_ganglia \
     --pop EUR \
     --source 1000G_March2012 \
-    --out /skim/postgwas/locuszoom/examples
+    --out data/lzplot
 ```
 
 If you want to change lz plot options (e.g., --flank, etc.) in manual, run below code.
@@ -162,8 +162,9 @@ If you want to change lz plot options (e.g., --flank, etc.) in manual, run below
 * See details at https://genome.sph.umich.edu/wiki/LocusZoom_Standalone
 
 ```bash
-python2 bin/locuszoom \
-    --metal examples/gtex_ENSG00000122477_Brain_Cerebellum.metal \
+cd data/lzplot # You should locate at working directory
+python2 data/lz_path/locuszoom \
+    --metal data/lzplot/gtex_ENSG00000122477_Brain_Cerebellum.metal \
     --refgene LRRC39 \
     --refsnp rs11166389 \
     --flank 200kb \

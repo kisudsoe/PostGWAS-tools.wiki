@@ -130,3 +130,46 @@ Job done: 2022-02-15 04:15:31 for 3 sec
 <img src="https://github.com/kisudsoe/PostGWAS-tools/blob/master/img/summary_bed_gtex_slope_pivot-gene_30-slope.png" width="75%;" />
 
 
+# LocusZoom plot for GTEx eQTL
+
+Once you selected the best candidates, You can draw a locusZoom plot for GTEx eQTL(s).
+
+* `--db_path`: Path for gtex_eqtl_metal.db file, required.
+* `--lz_path`: Path for locusZoom program.
+* `--ensgid`: Ensgid for extracting METAL data from GTEx eQTL, required.
+* `--refsnp`: Rsid for reference SNP, required.
+* `--add_refsnps`: [Rsid1,Rsid2,...] Additional Rsid(s) for locusZoom plot, optional.
+* `--tissue`: GTEx tissue name, required.
+* `--pop`: Population for LD data, default: EUR. See the list at https://genome.sph.umich.edu/wiki/LocusZoom_Standalone#Specifying%20LD%20source/population/build
+* `--source`: Folder name for LD data, default: 1000G_March2012. See the list at https://genome.sph.umich.edu/wiki/LocusZoom_Standalone#Specifying%20LD%20source/population/build
+* `--out`: Target directory for output files, required. This function will generate tissue folder.
+
+```bash
+Rscript gene_analysis.r --locuszoom \
+    --db_path data/GTEx_Analysis_v8_eQTL \
+    --lz_path data/locuszoom/bin \
+    --ensgid ENSG00000117245 \
+    --refsnp rs646786 \
+    --add_refsnps rs609880,rs10916855 \
+    --tissue Brain_Caudate_basal_ganglia \
+    --pop EUR \
+    --source 1000G_March2012 \
+    --out /skim/postgwas/locuszoom/examples
+```
+
+If you want to change lz plot options (e.g., --flank, etc.) in manual, run below code.
+
+* See details at https://genome.sph.umich.edu/wiki/LocusZoom_Standalone
+
+```bash
+python2 bin/locuszoom \
+    --metal examples/gtex_ENSG00000122477_Brain_Cerebellum.metal \
+    --refgene LRRC39 \
+    --refsnp rs11166389 \
+    --flank 200kb \
+    --pop EUR \
+    --build hg19 \
+    --source 1000G_March2012
+```
+
+<img src="https://github.com/kisudsoe/PostGWAS-tools/blob/master/img/lz-rs646786.png" width="75%;" />

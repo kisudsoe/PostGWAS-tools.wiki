@@ -348,6 +348,41 @@ dbDisconnect(conn)
 
 
 
+## Convert pre-METAL format for locuszoom
+
+Prepare SQLite file, gtex_eqtl_metal.db for locusZoom plot generation.
+
+```R
+library(dplyr)
+library(RSQLite)
+
+workdir = '/skim/postgwas/GTEx_Analysis_v8_eQTL'
+f_rds = paste0(workdir,'/Gtex_Analysis_v8_eQTL_rsid.rds')
+f_db  = paste0(workdir,'/gtex_eqtl_metal.db')
+
+# Read original gtex RDS file
+gtex = readRDS(f_rds) %>% as.data.frame
+
+# Make slim for METAL format
+gtex$ensgid = lapply(gtex$gene_id %>% as.character, function(x) { strsplit(x,'[.]')[[1]][1] }) %>% unlist
+gtex_metal = gtex[,c(9,10,3,6)] %>% unique
+colnames(gtex_metal) = c("MarkerName","Ensgid","P-value","Tissue")
+
+# Generate SQLite db
+conn = dbConnect(SQLite(), f_db)
+dbWriteTable(conn, "eqtl", gtex_metal)
+
+# Check db list
+dbListTables(conn)
+dbGetQuery(conn, "SELECT * FROM eqtl LIMIT 10")
+
+dbDisconnect(conn)
+```
+
+
+
+
+
 # GTEx Transcirpt TPM by tissue
 
 ## Download data

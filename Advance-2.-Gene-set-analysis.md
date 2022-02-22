@@ -10,7 +10,7 @@ docker run -it --rm -v "your\project\folder\path:/data" kisudsoe/postgwas
 ```
 
 
-# GTEx/DICE gene expression data 
+# 2-1. GTEx/DICE gene expression data 
 
 ## Prepare gene list from eQTL data
 
@@ -93,7 +93,7 @@ Rscript src/gene_analysis.r --heatmap \
 <img src="https://github.com/kisudsoe/PostGWAS-tools/blob/master/img/hic_eqtl_gene_80-dice.png" width="50%;" />
 
 
-# Heatmap for eQTL slope table
+# 2-2. Heatmap for eQTL slope table
 
 From the `genome_tsv/summary_bed_gtex_slope_pivot.tsv`, you can draw a heatmap by running below command function:
 
@@ -130,7 +130,7 @@ Job done: 2022-02-15 04:15:31 for 3 sec
 <img src="https://github.com/kisudsoe/PostGWAS-tools/blob/master/img/summary_bed_gtex_slope_pivot-gene_30-slope.png" width="75%;" />
 
 
-# LocusZoom plot for GTEx eQTL
+# 2-3. LocusZoom plot for GTEx eQTL
 
 Once you selected the best candidates, You can draw a locusZoom plot for GTEx eQTL(s).
 

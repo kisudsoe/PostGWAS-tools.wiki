@@ -173,4 +173,4 @@ python2 data/lz_path/locuszoom \
     --source 1000G_March2012
 ```
 
-<img src="https://github.com/kisudsoe/PostGWAS-tools/blob/master/img/lz-rs646786.png" width="75%;" />
+<img src="https://github.com/kisudsoe/PostGWAS-tools/blob/master/img/lz-rs646786.png" width="85%;" />

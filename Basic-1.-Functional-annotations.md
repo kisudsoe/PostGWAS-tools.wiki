@@ -73,7 +73,7 @@ Summary function will generate multiple TSV files.
 ```bash
 Rscript src/db_summ.r --summ \
     --base     data/summary_bed,data/gtex_eqtl \
-    --out      data/genome_tsv \
+    --out      data/genome_tsv/summ \
     --sub_dir  FALSE \
     --ann_gwas data/candidate_snps.tsv \
     --ann_encd data/genome_tsv/encode_tfbs.tsv \

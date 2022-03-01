@@ -65,6 +65,7 @@ Move to [[basic 2. Summary plots]].
 
 Summary function will generate multiple TSV files.
 
+* `--out <path+prefix>`: Will generate below summary tables at path with prefix of file name.
 * `--ann_encd <genome_tsv/encode_tsbs.tsv>`: Will generate summary table (SNP-TF pairs) of ENCODE TFBS data.
 * `--ann_near <genome_tsv/nearest_gene.tsv>`: Will generate summary table (SNP-nearest gene pairs) of ENSEMBL nearest genes.
 * `--ann_gtex <genome_tsv/gtex_signif_#.tsv>`: Will generate summary table (eQTL-gene-tissue triplets) of GTEx eQTL data.

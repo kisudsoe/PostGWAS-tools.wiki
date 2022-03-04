@@ -58,3 +58,10 @@ printf 'done\n'
 # Step 4-1: Rscript gtex-exe.r --viol --geneage $OUTDIR/age_bonf0.05_ann.rds --ensgid ENSG00000139631,ENSG00000131389,ENSG00000144644,ENSG00000167741,ENSG00000136881 --organrank 1 --out $OUTDIR
 # Step 4-2: Rscript gtex-exe.r --viol --geneage $OUTDIR/age_bonf0.05_ann.rds --ensgid ENSG00000197299 --organrank 2 --out $OUTDIR
 ```
+
+
+![](https://github.com/kisudsoe/PostGWAS-tools/blob/master/img/venn_input_28_Age-correlated%20genes_Bonf0.05.png)
+![](https://github.com/kisudsoe/PostGWAS-tools/blob/master/img/hist_bonf0.05.png)
+![](https://github.com/kisudsoe/PostGWAS-tools/blob/master/img/beta_organ_bonf0.05_over_1.png)
+![](https://github.com/kisudsoe/PostGWAS-tools/blob/master/img/BIN1_Adipose_Visceral_(Omentum)_scatter.png)
+![](https://github.com/kisudsoe/PostGWAS-tools/blob/master/img/BIN1_Adipose_Visceral_(Omentum)_violin.png)

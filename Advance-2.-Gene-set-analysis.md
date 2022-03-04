@@ -134,7 +134,7 @@ Job done: 2022-02-15 04:15:31 for 3 sec
 
 Once you selected the best candidates, You can draw a locusZoom plot for GTEx eQTL(s).
 
-* `--db_path`: Path for gtex_eqtl_metal.db file, required.
+* `--db_path`: You need to download [gtex_eqtl_metal.db.gz](https://seungsoo.s3.amazonaws.com/Public/gtex_eqtl_metal.db.gz), unzip, and put the path at this option, required.
 * `--lz_path`: Path for locusZoom program.
 * `--ensgid`: Ensgid for extracting METAL data from GTEx eQTL, required.
 * `--refsnp`: Rsid for reference SNP, required.

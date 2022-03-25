@@ -131,7 +131,7 @@ Rscript src/utils.r --bash_custom \
     --ann db_gwas/catlas_bed_hg38 \
     --out data/data_Catlas_hg38
 
-cat $WORKDIR/data_Catlas_hg38.sh | parallel
+cat data/data_Catlas_hg38.sh | parallel
 ```
 
 # (Optional) Run function step by step

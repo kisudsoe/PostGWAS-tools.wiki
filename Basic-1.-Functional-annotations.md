@@ -61,15 +61,19 @@ Summary diagram example 1:
 Move to [[basic 2. Summary plots]].
 
 
-# (Optional) Run the summary step
+# (Optional) If you want to run the summary step again or independently,
 
-Summary function will generate multiple TSV files.
+Run `--summ` function with below options:
 
+* `--base <A path of target file or folder>`: Base BED file path or their folder is required.
 * `--out <path+prefix>`: Will generate below summary tables at path with prefix of file name.
+* `--sub_dir  <TRUE/FALSE>`: Whether the 'summ' function gets file paths grouped by the subfolder, optional. [default: FALSE]
 * `--ann_encd <genome_tsv/encode_tsbs.tsv>`: Will generate summary table (SNP-TF pairs) of ENCODE TFBS data.
 * `--ann_near <genome_tsv/nearest_gene.tsv>`: Will generate summary table (SNP-nearest gene pairs) of ENSEMBL nearest genes.
 * `--ann_gtex <genome_tsv/gtex_signif_#.tsv>`: Will generate summary table (eQTL-gene-tissue triplets) of GTEx eQTL data.
 * `--ann_gwas <candidate_snps.tsv>`: Will generate GWAS summary table with all annotations that you input.
+
+Summary function will generate multiple TSV files.
 
 ```bash
 Rscript src/db_summ.r --summ \
@@ -84,6 +88,10 @@ Rscript src/db_summ.r --summ \
 
 # (Optional) If you want to merge or intersect bed files,
 
+Run `--uniset` function with below option:
+
+* `--base <Path>`: Two BED file paths with "," splitter.
+* `--out  <Path>`: Out folder path
 * `--intersect <default:FALSE>`: for intersected result, you should set as `TRUE`.
 
 ```bash
@@ -96,14 +104,35 @@ Rscript src/db_summ.r --uniset \
 
 # (Optional) If you want to find gene symbols and names by Ensgids,
 
-* `--ensgid <path for ensgids file>`: A file including a single column of Ensgids without column name.
+Run `--qry_ensgid` function with below arguments:
+
+* `--ensgid <ensgids file path>`: A file including a single column of Ensgids without column name.
+* `--out <out folder path>`: A path for out folder, required.
 
 ```bash
 Rscript src/db_summ.r --qry_ensgid \
     --ensgid  data/ \
-    --out     data/test/ensgid
+    --out     data/ensgid
 ```
 
+# (Optional) If you want to use bedtools with target BED files in a folder,
+
+Run `--bash_custom` function with below arguments:
+
+* `--base <Path>`: A path for input BED file, required.
+* `--bedtools <default: intersect>`: Choose bedtools function between `intersect/closest`, optional.
+* `--ann <Path>`: db_gwas folder path
+* `--out <Path>`: A path for out folder
+
+```bash
+Rscript src/utils.r --bash_custom \
+    --base data/gwas_biomart_17472_hg38.bed.gz \
+    --bedtools intersect \
+    --ann db_gwas/catlas_bed_hg38 \
+    --out data/data_Catlas_hg38
+
+cat $WORKDIR/data_Catlas_hg38.sh | parallel
+```
 
 # (Optional) Run function step by step
 

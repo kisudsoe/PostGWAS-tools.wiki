@@ -90,8 +90,9 @@ Rscript src/db_summ.r --summ \
 
 Run `src/db_summ.r --uniset` function with below arguments:
 
-* `--base <Path>`: Two BED file paths with "," splitter.
-* `--out  <Path>`: Out folder path
+* `--base <Paths>`: Two or more BED file paths with "," splitter.
+* `--out  <Path+prefix>`: Out folder path for pivot table
+* `--out_bed <Path+prefix>`: Out folder path for result BED file
 * `--intersect <default:FALSE>`: for intersected result, you should set as `TRUE`.
 
 ```bash

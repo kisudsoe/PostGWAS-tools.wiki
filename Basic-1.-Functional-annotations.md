@@ -61,7 +61,7 @@ Summary diagram example 1:
 Move to [[basic 2. Summary plots]].
 
 
-# (Optional) If you want to run the summary step again or independently,
+# (Optional 1) If you want to run the summary step again or independently,
 
 Run `--summ` function with below options:
 
@@ -86,9 +86,9 @@ Rscript src/db_summ.r --summ \
     --ann_gtex data/genome_tsv/gtex_signif_#.tsv
 ```
 
-# (Optional) If you want to merge or intersect bed files,
+# (Optional 2) If you want to merge or intersect bed files,
 
-Run `--uniset` function with below option:
+Run `src/db_summ.r --uniset` function with below arguments:
 
 * `--base <Path>`: Two BED file paths with "," splitter.
 * `--out  <Path>`: Out folder path
@@ -102,9 +102,23 @@ Rscript src/db_summ.r --uniset \
     --intersect TRUE
 ```
 
-# (Optional) If you want to find gene symbols and names by Ensgids,
+# (Optional 3) If you want to convert bedtools result TSV files to BED format,
 
-Run `--qry_ensgid` function with below arguments:
+Run `src/utils.r --tsv2bed` function with below arguments:
+
+* `--tsv <Path>`: Directory with bedtools out TSV files
+* `--out <Path>`: Out folder path
+
+```bash
+Rscript src/utils.r --tsv2bed \
+    --tsv data/catlas_hg38 \
+    --out data/catlas_hg38_bed
+```
+
+
+# (Optional 4) If you want to find gene symbols and names by Ensgids,
+
+Run `src/db_summ.r --qry_ensgid` function with below arguments:
 
 * `--ensgid <ensgids file path>`: A file including a single column of Ensgids without column name.
 * `--out <out folder path>`: A path for out folder, required.
@@ -115,9 +129,9 @@ Rscript src/db_summ.r --qry_ensgid \
     --out     data/ensgid
 ```
 
-# (Optional) If you want to use bedtools with target BED files in a folder,
+# (Optional 5) If you want to use bedtools with target BED files in a folder,
 
-Run `--bash_custom` function with below arguments:
+Run `src/utils.r --bash_custom` function with below arguments:
 
 * `--base <Path>`: A path for input BED file, required.
 * `--bedtools <default: intersect>`: Choose bedtools function between `intersect/closest`, optional.
@@ -134,7 +148,7 @@ Rscript src/utils.r --bash_custom \
 cat data/data_Catlas_hg38.sh | parallel
 ```
 
-# (Optional) Run function step by step
+# (Optional 6) Run function step by step
 
 Below this description is for step by step analysis.
 

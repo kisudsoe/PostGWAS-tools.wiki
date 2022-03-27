@@ -11,7 +11,7 @@ You can start analysis from either "option 1" or "option 2".
 
 # (Option 1) Prepare Seed SNPs BED (hg19) file from Rsid list
 
-This step requires dbSNP151 database file. Please put this file at working directory. [[dbsnp151_hg19.db downloaded (13.2 GB)](https://seungsoo.s3.amazonaws.com/Public/dbsnp151_hg19.db.zip)]
+This step requires dbSNP151 database file. Please put this file at working directory. [[dbsnp151_hg19.db downloaded (13.2 GB, decompressed 37.8 GB)](https://seungsoo.s3.amazonaws.com/Public/dbsnp151_hg19.db.zip)]
 
 From the downloaded GWAS Catalog data or your own interested SNPs, prepare input txt file format including 'Rsid' as a list:
 

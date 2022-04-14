@@ -130,7 +130,36 @@ Job done: 2022-02-15 04:15:31 for 3 sec
 <img src="https://github.com/kisudsoe/PostGWAS-tools/blob/master/img/summary_bed_gtex_slope_pivot-gene_30-slope.png" width="75%;" />
 
 
-# 2-3. LocusZoom plot for GTEx eQTL
+# 2-3. Gene overrepresentation test
+
+Prepare Entrez Gene IDs from Ensgid/Symbol/RefGeneID.
+
+* `--f_ids Input_ids.txt` includes ids without column name.
+* `--ID_type`: Choose among [ensembl_gene_id/gene_symbol/refseq_id].
+
+```bash
+Rscript src/gene_analysis.r --conv2Entrez \
+    --f_ids Input_ids.txt \
+    --ID_type ensembl_gene_id
+```
+
+Run gene overrepresentation tests on GO/KEGG/MsigDB/Mesh
+
+* `--f_entrez EntrezGeneID.txt` includes Entrez Gene IDs without column name.
+* `--pvalCut`: Set p-value cutoff threshold.
+* `--padjust`: Choose among [fdr/bonferroni/...].
+* `--out`: out_dir + file prefix
+
+```bash
+Rscript src/gene_analysis.r --run_overrep \
+    --f_entrez EntrezGeneID.txt \
+    --pvalCut 0.05 \
+    --padjust fdr \
+    --out out_dir/prefix
+```
+
+
+# 2-4. LocusZoom plot for GTEx eQTL
 
 Once you selected the best candidates, You can draw a locusZoom plot for GTEx eQTL(s).
 

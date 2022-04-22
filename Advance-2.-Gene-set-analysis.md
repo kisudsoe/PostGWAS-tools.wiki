@@ -139,7 +139,7 @@ Prepare Entrez Gene IDs from Ensgid/Symbol/RefGeneID.
 
 ```bash
 Rscript src/gene_analysis.r --conv2Entrez \
-    --f_ids Input_ids.txt \
+    --f_ids dir_path/Input_ids.txt \
     --id_type ensembl_gene_id \
     --out out_dir
 ```
@@ -153,7 +153,7 @@ Run gene overrepresentation tests on GO/KEGG/MsigDB/Mesh
 
 ```bash
 Rscript src/gene_analysis.r --run_overrep \
-    --f_entrez EntrezGeneID.txt \
+    --f_entrez dir_path/EntrezGeneID.txt \
     --pvalCut 0.05 \
     --padjust fdr \
     --out out_dir/name

@@ -135,12 +135,13 @@ Job done: 2022-02-15 04:15:31 for 3 sec
 Prepare Entrez Gene IDs from Ensgid/Symbol/RefGeneID.
 
 * `--f_ids Input_ids.txt` includes ids without column name.
-* `--ID_type`: Choose among [ensembl_gene_id/gene_symbol/refseq_id].
+* `--id_type`: Choose among [ensembl_gene_id/gene_symbol/refseq_id].
 
 ```bash
 Rscript src/gene_analysis.r --conv2Entrez \
     --f_ids Input_ids.txt \
-    --ID_type ensembl_gene_id
+    --id_type ensembl_gene_id \
+    --out out_dir
 ```
 
 Run gene overrepresentation tests on GO/KEGG/MsigDB/Mesh
@@ -148,14 +149,14 @@ Run gene overrepresentation tests on GO/KEGG/MsigDB/Mesh
 * `--f_entrez EntrezGeneID.txt` includes Entrez Gene IDs without column name.
 * `--pvalCut`: Set p-value cutoff threshold.
 * `--padjust`: Choose among [fdr/bonferroni/...].
-* `--out`: out_dir + file prefix
+* `--out`: out_dir + file name
 
 ```bash
 Rscript src/gene_analysis.r --run_overrep \
     --f_entrez EntrezGeneID.txt \
     --pvalCut 0.05 \
     --padjust fdr \
-    --out out_dir/prefix
+    --out out_dir/name
 ```
 
 

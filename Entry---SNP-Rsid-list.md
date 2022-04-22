@@ -13,11 +13,12 @@ You can start analysis from either "option 1" or "option 2".
 
 This step requires dbSNP151 database file. Please put this file at working directory. [[dbsnp151_hg19.db downloaded (13.2 GB, decompressed 37.8 GB)](https://seungsoo.s3.amazonaws.com/Public/dbsnp151_hg19.db.zip)]
 
-From the downloaded GWAS Catalog data or your own interested SNPs, prepare input txt file format including 'Rsid' as a list:
+From the downloaded GWAS Catalog data or your own interested SNPs, prepare input txt file format including `<Rsid>` at a first column:
 
 ```bash
-WORKDIR=<WORK DIR PATH>
-NAMEIN=<RSID FILE NAME WITHOUT EXTENSION>
+DBDIR=data/db_gwas
+WORKDIR=data/<work directory>
+NAMEIN=data/<input txt file name>
 
 # Set configurations
 RSID=$WORKDIR/$NAMEIN.tsv
@@ -28,7 +29,7 @@ BEDOUT=$WORKDIR/$NAMEIN.bed
 cut -f1 $RSID > $RSTMP
 
 # Extract Coordinates
-sqlite3 $WORKDIR/dbsnp151.db -cmd \
+sqlite3 $DBDIR/dbsnp151.db -cmd \
 	"pragma auto_vacuum = 1;" \
 	".mode tabs" \
 	".import $RSTMP rsid" \
@@ -39,6 +40,9 @@ sqlite3 $WORKDIR/dbsnp151.db -cmd \
 
 # Clear temp file
 rm $RSTMP
+
+# Sort BED file
+sortBed -i $BEDOUT > ${NAMEIN}_sorted.bed
 ```
 
 Manually prepare LDlink input file with SNP population information

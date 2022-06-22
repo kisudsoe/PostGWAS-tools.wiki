@@ -149,6 +149,34 @@ Rscript src/utils.r --bash_custom \
 cat data/data_Catlas_hg38.sh | parallel
 ```
 
+Summary of the result TSV files
+
+```bash
+Rscript src/db_summ.r --uniset \
+	--base data/catlas_tsv \
+	--out data/genome_tsv/catlas \
+	--out_bed data/summary_bed/catlas \
+	--intersect FALSE
+
+Rscript src/db_summ.r --uniset \
+	--base data/summary_bed/catlas_419.bed,data/summary_bed/enh_prom_tfbs_294.bed \
+	--out datagenome_tsv/atac_enh_prom_tfbs \
+	--out_bed data/summary_bed/atac_enh_prom_tfbs \
+	--intersect TRUE
+
+Rscript src/db_summ.r --uniset \
+	--base data/summary_bed/catlas_419.bed,data/summary_bed/overlap-1_59.bed \
+	--out data/genome_tsv/atac_overlap-1 \
+	--out_bed data/summary_bed/atac_overlap-1 \
+	--intersect TRUE
+
+Rscript src/db_summ.r --uniset \
+	--base data/summary_bed/catlas_419.bed,data/summary_bed/overlap-2_249.bed \
+	--out data/genome_tsv/atac_overlap-2 \
+	--out_bed data/summary_bed/atac_overlap-2 \
+	--intersect TRUE
+```
+
 # (Optional 6) Run function step by step
 
 Below this description is for step by step analysis.
